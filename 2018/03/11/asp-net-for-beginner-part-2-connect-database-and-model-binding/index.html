@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.1">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/theme/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/theme/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/theme/avatar.png" color="#222">
+  <meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+  <meta name="yandex-verification" content="92d8d8e521a054f7">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"huntertran.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":false,"codeblock":{"theme":{"light":"default","dark":"github-dark"},"prism":{"light":"prism-vsc-dark-plus","dark":"prism-vsc-dark-plus"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":true,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="In the previous part you got a basic idea of the MVC pattern. Building on that, we’ll continue with the database and the related topics.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[ASP.NET for Beginner] - Part 2 - Connect Database and Model Binding">
+<meta property="og:url" content="https://huntertran.github.io/blog/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:description" content="In the previous part you got a basic idea of the MVC pattern. Building on that, we’ll continue with the database and the related topics.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/4774/38937566770_e203e7c169_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/4782/40705936652_1e3d6b551d_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/4779/25877724937_7bfed1c8d7_o.png">
+<meta property="article:published_time" content="2018-03-11T16:11:47.000Z">
+<meta property="article:modified_time" content="2026-12-19T18:58:36.364Z">
+<meta property="article:author" content="Hunter Tran">
+<meta property="article:tag" content="core">
+<meta property="article:tag" content="database">
+<meta property="article:tag" content="entity framework">
+<meta property="article:tag" content="model">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://huntertran.github.io/images/flickr/4774/38937566770_e203e7c169_o.png">
+
+
+<link rel="canonical" href="https://huntertran.github.io/blog/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://huntertran.github.io/blog/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/","path":"2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/","title":"[ASP.NET for Beginner] - Part 2 - Connect Database and Model Binding"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>[ASP.NET for Beginner] - Part 2 - Connect Database and Model Binding | Hunter Tran's Blog</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-174401878-1"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"UA-174401878-1","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script size="300" alpha="0.6" zIndex="-1" src="https://cdn.jsdelivr.net/npm/ribbon.js@1.0.2/dist/ribbon.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js" integrity="sha256-bKrTFt2ZHyT4AE4LnBnAVctYKf9l6XP77kBvltgbjn4=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha256-AjM0J5XIbiB590BrznLEgZGLnOQWrt62s3BEq65Q/I0=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha256-9cmf7tcLdXpKsPi/2AWE93PbZpTp4M4tqzFk+lWomjU=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@next-theme/pjax@0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+<script src="/js/comments.js" defer></script><script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.5.0/dist/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"none","js":{"url":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Hunter Tran's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Hunter Tran's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">Share to be shared</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-tools"><a href="/tools/" rel="section"><i class="fa fa-toolbox fa-fw"></i>Tools</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-Picking-a-database"><span class="nav-text">1. Picking a database</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-1-SQL-Server"><span class="nav-text">1.1. SQL Server</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1-2-The-others"><span class="nav-text">1.2. The others</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-Entity-Framework"><span class="nav-text">2. Entity Framework</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-Creating-the-Model-and-the-Database"><span class="nav-text">3. Creating the Model and the Database</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#3-1-Creating-the-Phone-model"><span class="nav-text">3.1. Creating the Phone model</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-2-Creating-the-Database-Context"><span class="nav-text">3.2. Creating the Database Context</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-3-Setting-up-the-Connection-String"><span class="nav-text">3.3. Setting up the Connection String</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-4-Setting-up-the-connection"><span class="nav-text">3.4. Setting up the connection</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-5-Creating-the-first-Migration"><span class="nav-text">3.5. Creating the first Migration</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-Model-Binding"><span class="nav-text">4. Model Binding</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#4-1-Creating-the-Controller"><span class="nav-text">4.1. Creating the Controller</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-2-The-nugets-you-need"><span class="nav-text">4.2. The nugets you need</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-3-Scaffolding"><span class="nav-text">4.3. Scaffolding</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5-Model-Binding"><span class="nav-text">5. Model Binding</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Hunter Tran"
+      src="/images/theme/avatar.png">
+  <p class="site-author-name" itemprop="name">Hunter Tran</p>
+  <div class="site-description" itemprop="description">Programming, technologies, computer tips and life thoughts</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">133</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">29</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">240</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/huntertran" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;huntertran" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/huntertrantuan" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;huntertrantuan" rel="noopener me" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://stackoverflow.com/users/4506315/tuan-tran" title="StackOverflow → https:&#x2F;&#x2F;stackoverflow.com&#x2F;users&#x2F;4506315&#x2F;tuan-tran" rel="noopener me" target="_blank"><i class="fab fa-stack-overflow fa-fw"></i>StackOverflow</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://huntertran.github.io/blog/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/theme/avatar.png">
+      <meta itemprop="name" content="Hunter Tran">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Hunter Tran's Blog">
+      <meta itemprop="description" content="Programming, technologies, computer tips and life thoughts">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="[ASP.NET for Beginner] - Part 2 - Connect Database and Model Binding | Hunter Tran's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          [ASP.NET for Beginner] - Part 2 - Connect Database and Model Binding<a href="https://github.com/huntertran/blog/edit/master/source/_posts/20180311-asp-net-for-beginner-part-2-connect-database-and-model-binding.md" class="post-edit-link" title="Edit this post" rel="noopener" target="_blank"><i class="fa fa-pen-nib"></i></a>
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2018-03-11 12:11:47" itemprop="dateCreated datePublished" datetime="2018-03-11T12:11:47-04:00">2018-03-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-19 13:58:36" itemprop="dateModified" datetime="2026-12-19T13:58:36-05:00">2026-12-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/CSharp/" itemprop="url" rel="index"><span itemprop="name">CSharp</span></a>
+        </span>
+          , 
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/CSharp/ASP-NET/" itemprop="url" rel="index"><span itemprop="name">ASP.NET</span></a>
+        </span>
+    </span>
+
+  
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Disqus: </span>
+    
+    <a title="disqus" href="/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>In the previous part you got a basic idea of the MVC pattern. Building on that, we’ll continue with the database and the related topics.</p>
+<span id="more"></span>
+
+<blockquote>
+<p>See the posts in this series</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://huntertran.ca/2018/03/04/asp-net-for-beginner-part-1-mvc/">Part 1: The MVC pattern</a></li>
+<li><a target="_blank" rel="noopener" href="https://huntertran.ca/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/">Part 2: Connecting the Database and Model Binding</a></li>
+<li><a target="_blank" rel="noopener" href="https://huntertran.ca/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/">Part 3: Which front end framework</a></li>
+<li><a target="_blank" rel="noopener" href="https://huntertran.ca/2018/03/25/aspnet-for-beginner-part-4-crud-va-data-validation/">Part 4: CRUD and Data Validation</a></li>
+</ul>
+</blockquote>
+<p><em><strong>Table of Contents</strong></em></p>
+<!-- TOC -->
+
+<ul>
+<li><a href="#1-picking-a-database">1. Picking a database</a><ul>
+<li><a href="#11-sql-server">1.1. SQL Server</a></li>
+<li><a href="#12-the-others">1.2. The others</a></li>
+</ul>
+</li>
+<li><a href="#2-entity-framework">2. Entity Framework</a></li>
+<li><a href="#3-creating-the-model-and-the-database">3. Creating the Model and the Database</a><ul>
+<li><a href="#31-creating-the-phone-model">3.1. Creating the Phone model</a></li>
+<li><a href="#32-creating-the-database-context">3.2. Creating the Database Context</a></li>
+<li><a href="#33-setting-up-the-connection-string">3.3. Setting up the Connection String</a></li>
+<li><a href="#34-setting-up-the-connection">3.4. Setting up the connection</a></li>
+<li><a href="#35-creating-the-first-migration">3.5. Creating the first Migration</a></li>
+</ul>
+</li>
+<li><a href="#4-model-binding">4. Model Binding</a><ul>
+<li><a href="#41-creating-the-controller">4.1. Creating the Controller</a></li>
+<li><a href="#42-the-nugets-you-need">4.2. The nugets you need</a></li>
+<li><a href="#43-scaffolding">4.3. Scaffolding</a></li>
+</ul>
+</li>
+<li><a href="#5-model-binding">5. Model Binding</a></li>
+</ul>
+<!-- /TOC -->
+
+<p>You can think of the database as the app’s heart and asp.net as its brain. Designing a database properly takes quite a lot of study + practice before your skills come up.</p>
+<p>Another very good way is to get your hands on a real project. If you followed the previous part, you probably have a sample project named mvcbasic.</p>
+<p>Overall you’ll have a project like this: <a target="_blank" rel="noopener" href="https://github.com/huntertran/mvcbasic/releases/tag/0.1">MVC Basic 0.1 on Github</a></p>
+<h1 id="1-Picking-a-database"><a href="#1-Picking-a-database" class="headerlink" title="1. Picking a database"></a>1. Picking a database</h1><p><a id="markdown-l%E1%BB%B1a-ch%E1%BB%8Dn-database" name="l%E1%BB%B1a-ch%E1%BB%8Dn-database"></a></p>
+<p>There are rather a lot of database management systems fighting it out on the market. Here I’ll go briefly over a few popular ones</p>
+<h2 id="1-1-SQL-Server"><a href="#1-1-SQL-Server" class="headerlink" title="1.1. SQL Server"></a>1.1. SQL Server</h2><p><a id="markdown-sql-server" name="sql-server"></a></p>
+<p>Home-grown, free for individual users, high performance, powerful, a relational database system. Sql Server has proven its stability to every dev.</p>
+<h2 id="1-2-The-others"><a href="#1-2-The-others" class="headerlink" title="1.2. The others"></a>1.2. The others</h2><p><a id="markdown-the-others" name="the-others"></a></p>
+<p>Overall, Microsoft supports quite a few other database systems like MySQL, PostgreSQL and SQLite, but if you pick those, you’ll have to figure out quite a lot of problems yourself that are mostly already solved when using SQL Server</p>
+<h1 id="2-Entity-Framework"><a href="#2-Entity-Framework" class="headerlink" title="2. Entity Framework"></a>2. Entity Framework</h1><p><a id="markdown-entity-framework" name="entity-framework"></a></p>
+<p>One of ASP.NET’s strengths is Entity Framework (EF). In the core version there is also EF Core. Roughly speaking, EF is a toolset that lets you connect to a database and query, add, delete, edit and so on without needing to know how to write SQL.</p>
+<p>Every upside has a downside: many people judge EF to be rather….slow. This has been and is being improved a lot in the new version shipping with ASP.NET Core, Entity Framework Core.</p>
+<p>You need to install</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.microsoft.com/en-us/sql-server/sql-server-editions-express">SQL Server Express</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms">SQL Server Management Studio</a> (optional)</li>
+</ul>
+<p>Installing the nuget packages</p>
+<p>Open the mvcbasic project in vscode</p>
+<p>Type the following commands one by one in the terminal</p>
+<pre><code class="highlight s">dotnet add package Microsoft.EntityFrameworkCore.SqlServer
+dotnet add package Microsoft.VisualStudio.Web.CodeGeneration.Design</code></pre>
+
+<p>Then open the mvcbasic.csproj file and add the following</p>
+<pre><code class="highlight xml"><span class="tag">&lt;<span class="name">ItemGroup</span>&gt;</span>
+  <span class="tag">&lt;<span class="name">DotNetCliToolReference</span> <span class="attr">Include</span>=<span class="string">&quot;Microsoft.EntityFrameworkCore.Tools.DotNet&quot;</span> <span class="attr">Version</span>=<span class="string">&quot;2.0.0&quot;</span> /&gt;</span>
+<span class="tag">&lt;/<span class="name">ItemGroup</span>&gt;</span></code></pre>
+
+<p>then type in the terminal</p>
+<pre><code class="highlight s">dotnet restore</code></pre>
+
+<h1 id="3-Creating-the-Model-and-the-Database"><a href="#3-Creating-the-Model-and-the-Database" class="headerlink" title="3. Creating the Model and the Database"></a>3. Creating the Model and the Database</h1><p><a id="markdown-t%E1%BA%A1o-model-v%C3%A0-database" name="t%E1%BA%A1o-model-v%C3%A0-database"></a></p>
+<p>There are 2 ways to start working with a database in asp.net core: Code first and Database first.</p>
+<p>Briefly, Code first lets you write the code first (creating the model classes), and the models you create get pushed to the database through <code>migration</code>s. Database first is the traditional way we’ve always had: create the database first, and your code is responsible for ‘connecting’ to that database.</p>
+<p>You can read more here: <a target="_blank" rel="noopener" href="https://huntertran.ca/2017/01/06/asp-net-mvc-code-first-vs-database-first/">Code first vs Database first</a></p>
+<h2 id="3-1-Creating-the-Phone-model"><a href="#3-1-Creating-the-Phone-model" class="headerlink" title="3.1. Creating the Phone model"></a>3.1. Creating the Phone model</h2><p><a id="markdown-t%E1%BA%A1o-model-phone" name="t%E1%BA%A1o-model-phone"></a></p>
+<p>right click the Models folder &gt; new file &gt; Phone.cs</p>
+<pre><code class="highlight cs"><span class="keyword">namespace</span> <span class="title">mvcbasic.Models</span>
+&#123;
+    <span class="keyword">public</span> <span class="keyword">class</span> <span class="title">Phone</span>
+    &#123;
+        <span class="keyword">public</span> <span class="built_in">int</span> Id &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;
+        <span class="keyword">public</span> <span class="built_in">string</span> Name &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;
+    &#125;
+&#125;</code></pre>
+
+<h2 id="3-2-Creating-the-Database-Context"><a href="#3-2-Creating-the-Database-Context" class="headerlink" title="3.2. Creating the Database Context"></a>3.2. Creating the Database Context</h2><p><a id="markdown-t%E1%BA%A1o-database-context" name="t%E1%BA%A1o-database-context"></a></p>
+<p>You can think of the Database Context as a tool that lets your app connect to the Database and do the add&#x2F;delete&#x2F;edit work.</p>
+<p>Create a new folder in the root named ‘Data’</p>
+<p>Right click the Data folder &gt; new file &gt; MvcBasicDbContext.cs</p>
+<pre><code class="highlight cs"><span class="keyword">namespace</span> <span class="title">mvcbasic.Data</span>
+&#123;
+    <span class="keyword">using</span> Models;
+    <span class="keyword">using</span> Microsoft.EntityFrameworkCore;
+ 
+    <span class="keyword">public</span> <span class="keyword">class</span> <span class="title">MvcBasicDbContext</span> : <span class="title">DbContext</span>
+    &#123;
+        <span class="function"><span class="keyword">public</span> <span class="title">MvcBasicDbContext</span>(<span class="params">DbContextOptions&lt;MvcBasicDbContext&gt; options</span>) : <span class="title">base</span>(<span class="params">options</span>)</span>
+        &#123;
+        &#125;
+ 
+        <span class="keyword">public</span> DbSet&lt;Phone&gt; Phones &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;
+    &#125;
+&#125;</code></pre>
+
+<h2 id="3-3-Setting-up-the-Connection-String"><a href="#3-3-Setting-up-the-Connection-String" class="headerlink" title="3.3. Setting up the Connection String"></a>3.3. Setting up the Connection String</h2><p><a id="markdown-c%C3%A0i-%C4%91%E1%BA%B7t-connection-string" name="c%C3%A0i-%C4%91%E1%BA%B7t-connection-string"></a></p>
+<p>To connect to the database, Entity Framework needs information like the username, password, database name and the server hosting that database. All of those settings get merged into one string, and the world calls it the <code>connection string</code></p>
+<p>Open the appsettings.json file and add the following json</p>
+<pre><code class="highlight json"><span class="attr">&quot;ConnectionStrings&quot;</span> <span class="punctuation">:</span> <span class="punctuation">&#123;</span> <span class="attr">&quot;PhoneDbConnectionString&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Server=(localdb)\\\\mssqllocaldb;Database=PhoneDb;Trusted\_Connection=True;&quot;</span> <span class="punctuation">&#125;</span></code></pre>
+
+<blockquote>
+<p>The connection string above means: Server: LocalDb (a kind of local database available in newer SQL Server versions), Database: PhoneDb, connecting to the database with Windows Authentication</p>
+</blockquote>
+<p>You may have to reconfigure this connection string to match your working environment</p>
+<h2 id="3-4-Setting-up-the-connection"><a href="#3-4-Setting-up-the-connection" class="headerlink" title="3.4. Setting up the connection"></a>3.4. Setting up the connection</h2><p><a id="markdown-c%C3%A0i-%C4%91%E1%BA%B7t-k%E1%BA%BFt-n%E1%BB%91i" name="c%C3%A0i-%C4%91%E1%BA%B7t-k%E1%BA%BFt-n%E1%BB%91i"></a></p>
+<p>Open the Startup.cs file, find the <code>ConfigureServices</code> method and add the following line</p>
+<pre><code class="highlight cs">services.AddDbContext&lt;MvcBasicDbContext&gt;(options =&gt; options.UseSqlServer(Configuration.GetConnectionString(<span class="string">&quot;PhoneDbConnectionString&quot;</span>)));</code></pre>
+
+<p>and remember to add 2 more usings</p>
+<pre><code class="highlight cs"><span class="keyword">using</span> Microsoft.EntityFrameworkCore;
+<span class="keyword">using</span> mvcbasic.Data;</code></pre>
+
+<h2 id="3-5-Creating-the-first-Migration"><a href="#3-5-Creating-the-first-Migration" class="headerlink" title="3.5. Creating the first Migration"></a>3.5. Creating the first Migration</h2><p><a id="markdown-t%E1%BA%A1o-migration-%C4%91%E1%BA%A7u-ti%C3%AAn" name="t%E1%BA%A1o-migration-%C4%91%E1%BA%A7u-ti%C3%AAn"></a></p>
+<p>Once all the preparation is done, it’s time to create your first migration</p>
+<p>In the terminal, type</p>
+<pre><code class="highlight s">dotnet ef migrations add InitialCreate</code></pre>
+
+<p>VSCode automatically creates a folder named Migrations and adds a number of files to it</p>
+<p><a href="/images/flickr/4784/40748059781_d2b5740095_o.png">new files</a></p>
+<p>Then type</p>
+<pre><code class="highlight s">dotnet ef database update</code></pre>
+
+<p>and those migrations get executed, and the database is created</p>
+<p><img src="/images/flickr/4774/38937566770_e203e7c169_o.png" alt="database created"></p>
+<blockquote>
+<p>To check, you can use Microsoft SQL Server Management Studio with the following settings</p>
+<ul>
+<li><strong>Server Name</strong>: (LocalDb)\MSSQLLocalDB</li>
+<li><strong>Authentication</strong>: Windows Authentication</li>
+</ul>
+<p>MSSQLLocalDB is your instance name; it may differ if you didn’t pick the default when installing SQL Server</p>
+</blockquote>
+<h1 id="4-Model-Binding"><a href="#4-Model-Binding" class="headerlink" title="4. Model Binding"></a>4. Model Binding</h1><p><a id="markdown-model-binding" name="model-binding"></a></p>
+<p>After the steps above, your web app can basically connect to the database. But to do the add&#x2F;delete&#x2F;edit work you also need a Controller</p>
+<blockquote>
+<p>You can download the project completed through step 3 <a target="_blank" rel="noopener" href="https://github.com/huntertran/mvcbasic/releases/tag/0.2">here</a></p>
+</blockquote>
+<h2 id="4-1-Creating-the-Controller"><a href="#4-1-Creating-the-Controller" class="headerlink" title="4.1. Creating the Controller"></a>4.1. Creating the Controller</h2><p><a id="markdown-t%E1%BA%A1o-controller" name="t%E1%BA%A1o-controller"></a></p>
+<p>VSCode also helps you automatically create the controller you want without writing much code (actually it isn’t VSCode helping, but a tool called the .NET Cli tools plus a few nuget packages that let you do this — but for now let’s just take it as is)</p>
+<p>The Controller name, following the asp.net convention I mentioned in part 1, takes the form <code>[Name]Controller</code>, in this case <code>PhoneController</code>.</p>
+<blockquote>
+<p>A common naming rule is</p>
+<ul>
+<li>Table name -&gt; plural: Phones</li>
+<li>Model name -&gt; singular: Phone</li>
+<li>Controller name: PhoneController</li>
+<li>View names: Create, Delete, Details, Edit and Index</li>
+</ul>
+</blockquote>
+<h2 id="4-2-The-nugets-you-need"><a href="#4-2-The-nugets-you-need" class="headerlink" title="4.2. The nugets you need"></a>4.2. The nugets you need</h2><p><a id="markdown-c%C3%A1c-nuget-c%E1%BA%A7n-thi%E1%BA%BFt" name="c%C3%A1c-nuget-c%E1%BA%A7n-thi%E1%BA%BFt"></a></p>
+<p>To create a controller you need a few more tools</p>
+<p>Open mvcbasic.csproj and add the following lines</p>
+<pre><code class="highlight xml">...
+<span class="tag">&lt;<span class="name">PackageReference</span> <span class="attr">Include</span>=<span class="string">&quot;Microsoft.VisualStudio.Web.CodeGeneration.Design&quot;</span> <span class="attr">Version</span>=<span class="string">&quot;2.0.2&quot;</span> /&gt;</span>
+...
+<span class="tag">&lt;<span class="name">DotNetCliToolReference</span> <span class="attr">Include</span>=<span class="string">&quot;Microsoft.VisualStudio.Web.CodeGeneration.Tools&quot;</span> <span class="attr">Version</span>=<span class="string">&quot;2.0.2&quot;</span> /&gt;</span>
+...</code></pre>
+
+<p>Overall, the csproj file looks like this</p>
+<pre><code class="highlight xml"><span class="tag">&lt;<span class="name">Project</span> <span class="attr">Sdk</span>=<span class="string">&quot;Microsoft.NET.Sdk.Web&quot;</span>&gt;</span>
+ 
+  <span class="tag">&lt;<span class="name">PropertyGroup</span>&gt;</span>
+    <span class="tag">&lt;<span class="name">TargetFramework</span>&gt;</span>netcoreapp2.0<span class="tag">&lt;/<span class="name">TargetFramework</span>&gt;</span>
+  <span class="tag">&lt;/<span class="name">PropertyGroup</span>&gt;</span>
+ 
+  <span class="tag">&lt;<span class="name">ItemGroup</span>&gt;</span>
+    <span class="tag">&lt;<span class="name">PackageReference</span> <span class="attr">Include</span>=<span class="string">&quot;Microsoft.AspNetCore.All&quot;</span> <span class="attr">Version</span>=<span class="string">&quot;2.0.5&quot;</span> /&gt;</span>
+    <span class="tag">&lt;<span class="name">PackageReference</span> <span class="attr">Include</span>=<span class="string">&quot;Microsoft.EntityFrameworkCore.SqlServer&quot;</span> <span class="attr">Version</span>=<span class="string">&quot;2.0.1&quot;</span> /&gt;</span>
+    <span class="tag">&lt;<span class="name">PackageReference</span> <span class="attr">Include</span>=<span class="string">&quot;Microsoft.EntityFrameworkCore.SqlServer.Design&quot;</span> <span class="attr">Version</span>=<span class="string">&quot;1.1.5&quot;</span> /&gt;</span>
+    <span class="tag">&lt;<span class="name">PackageReference</span> <span class="attr">Include</span>=<span class="string">&quot;Microsoft.VisualStudio.Web.CodeGeneration.Design&quot;</span> <span class="attr">Version</span>=<span class="string">&quot;2.0.2&quot;</span> /&gt;</span>
+  <span class="tag">&lt;/<span class="name">ItemGroup</span>&gt;</span>
+ 
+  <span class="tag">&lt;<span class="name">ItemGroup</span>&gt;</span>
+    <span class="tag">&lt;<span class="name">DotNetCliToolReference</span> <span class="attr">Include</span>=<span class="string">&quot;Microsoft.EntityFrameworkCore.Tools.DotNet&quot;</span> <span class="attr">Version</span>=<span class="string">&quot;2.0.1&quot;</span> /&gt;</span>
+    <span class="tag">&lt;<span class="name">DotNetCliToolReference</span> <span class="attr">Include</span>=<span class="string">&quot;Microsoft.VisualStudio.Web.CodeGeneration.Tools&quot;</span> <span class="attr">Version</span>=<span class="string">&quot;2.0.2&quot;</span> /&gt;</span>
+  <span class="tag">&lt;/<span class="name">ItemGroup</span>&gt;</span>
+ 
+<span class="tag">&lt;/<span class="name">Project</span>&gt;</span></code></pre>
+
+<h2 id="4-3-Scaffolding"><a href="#4-3-Scaffolding" class="headerlink" title="4.3. Scaffolding"></a>4.3. Scaffolding</h2><p><a id="markdown-scaffolding" name="scaffolding"></a></p>
+<p>Open the terminal and type the following</p>
+<pre><code class="highlight s">dotnet restore
+dotnet build
+ 
+dotnet aspnet-codegenerator controller -name PhoneController -m Phone -dc MvcBasicDbContext --relativeFolderPath Controllers --useDefaultLayout --referenceScriptLibraries</code></pre>
+
+<p>Looking at that command you can probably guess what it does: “Hey dotnet, create me a new controller named <code>PhoneController</code>, using the <code>Phone</code> model, Data Context <code>MvcBasicDbContext</code>, in the folder named <code>Controllers</code>, with the default layout, and oh, with the scripts included”</p>
+<p>The first 2 commands actually install the nugets and build the project once to make sure no errors crept in, and clear the temp files that are no longer needed</p>
+<p><img src="/images/flickr/4782/40705936652_1e3d6b551d_o.png" alt="create new controller"></p>
+<p>then type <code>dotnet run</code> to run the app</p>
+<p><img src="/images/flickr/4779/25877724937_7bfed1c8d7_o.png" alt="app with phone controller"></p>
+<p>you can poke around with the links asp.net core generated for you — create new, edit, delete, details, whatever</p>
+<h1 id="5-Model-Binding"><a href="#5-Model-Binding" class="headerlink" title="5. Model Binding"></a>5. Model Binding</h1><p><a id="markdown-model-binding" name="model-binding"></a></p>
+<p>Open the PhoneController file and you’ll see there is already code in it; not very pretty, but overall it works fine</p>
+<p>Look at the Details method</p>
+<pre><code class="highlight cs"><span class="comment">// GET: Phone/Details/5</span>
+<span class="function"><span class="keyword">public</span> <span class="keyword">async</span> Task&lt;IActionResult&gt; <span class="title">Details</span>(<span class="params"><span class="built_in">int</span>? id</span>)</span>
+&#123;
+    <span class="keyword">if</span> (id == <span class="literal">null</span>)
+    &#123;
+        <span class="keyword">return</span> NotFound();
+    &#125;
+ 
+    <span class="keyword">var</span> phone = <span class="keyword">await</span> _context.Phones
+                              .SingleOrDefaultAsync(m =&gt; m.Id == id);
+    <span class="keyword">if</span> (phone == <span class="literal">null</span>)
+    &#123;
+        <span class="keyword">return</span> NotFound();
+    &#125;
+ 
+    <span class="keyword">return</span> View(phone);
+&#125;</code></pre>
+
+<p>This method takes one nullable int parameter named id; when you hit the url Phone&#x2F;Details&#x2F;5 (as in the comment above it), that 5 is understood as the Id. That is model binding</p>
+<p>Next, look at the Create method with the <code>[HttpPost]</code> attribute</p>
+<pre><code class="highlight cs"><span class="comment">// POST: Phone/Create</span>
+<span class="comment">// To protect from overposting attacks, please enable the specific properties you want to bind to, for </span>
+<span class="comment">// more details see http://go.microsoft.com/fwlink/?LinkId=317598.</span>
+[<span class="meta">HttpPost</span>]
+[<span class="meta">ValidateAntiForgeryToken</span>]
+<span class="function"><span class="keyword">public</span> <span class="keyword">async</span> Task&lt;IActionResult&gt; <span class="title">Create</span>(<span class="params">[Bind(<span class="string">&quot;Id,Name&quot;</span></span>)] Phone phone)</span>
+&#123;
+    <span class="keyword">if</span> (ModelState.IsValid)
+    &#123;
+        _context.Add(phone);
+        <span class="keyword">await</span> _context.SaveChangesAsync();
+        <span class="keyword">return</span> RedirectToAction(<span class="keyword">nameof</span>(Index));
+    &#125;
+    <span class="keyword">return</span> View(phone);
+&#125;</code></pre>
+
+<p>Model binding is magical in another way too: if you use a whole class as the parameter, ASP.NET figures out the properties in that class on its own and assigns each value correctly</p>
+<p>You can delete <code>[Bind(&quot;Id,Name&quot;)]</code> and the code still works fine, but as Microsoft warned, to protect you from over posting attacks you should spell out which properties get bound</p>
+<p>This method corresponds to Views &gt; Phone &gt; Create.cshtml</p>
+<pre><code class="highlight html"><span class="comment">&lt;!--line 17--&gt;</span>
+<span class="tag">&lt;<span class="name">input</span> <span class="attr">asp-for</span>=<span class="string">&quot;Name&quot;</span> <span class="attr">class</span>=<span class="string">&quot;form-control&quot;</span> /&gt;</span></code></pre>
+
+<p>the <code>asp-for</code> keyword says that Name is the property that gets sent to the server, and the server “binds” it into the Create method’s phone model</p>
+<blockquote>
+<p>Why is there no Id? Because Id is treated by default as the Phone table’s Key, and a key isn’t needed when creating a new row, since the database generates it</p>
+</blockquote>
+<p>Next, open Views &gt; Phone &gt; Index.cshtml and you’ll see this code</p>
+<pre><code class="highlight cs">@foreach (<span class="keyword">var</span> item <span class="keyword">in</span> Model)
+&#123;
+    &lt;tr&gt;
+        &lt;td&gt;
+            @Html.DisplayFor(modelItem =&gt; item.Name)
+        &lt;/td&gt;
+        &lt;td&gt;
+            &lt;a asp-action=<span class="string">&quot;Edit&quot;</span> asp-route-id=<span class="string">&quot;@item.Id&quot;</span>&gt;Edit&lt;/a&gt; |
+            &lt;a asp-action=<span class="string">&quot;Details&quot;</span> asp-route-id=<span class="string">&quot;@item.Id&quot;</span>&gt;Details&lt;/a&gt; |
+            &lt;a asp-action=<span class="string">&quot;Delete&quot;</span> asp-route-id=<span class="string">&quot;@item.Id&quot;</span>&gt;Delete&lt;/a&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&#125;</code></pre>
+
+<blockquote>
+<p>Huh, a foreach inside html? This language is called Razor; it lets you run some C# code inside html, helping render the html tags you want.</p>
+</blockquote>
+<p>Razor is smart enough to figure out on its own which part is html code and which part is Razor code, with extremely simple rules</p>
+<ul>
+<li>Every piece of razor code starts with <code>@</code></li>
+<li>Right after <code>{</code> or <code>(</code> you don’t need <code>@</code></li>
+</ul>
+<p>There is much more to say about databases and Model binding. For now let’s leave it there</p>
+<p>Stay tuned for part 3 😃</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="reward-container">
+  <div>Buy me a coffee</div>
+  <button>
+    Donate
+  </button>
+  <div class="post-reward">
+      <div>
+        <img src="/images/theme/paypal.png" alt="Hunter Tran PayPal">
+        <span>PayPal</span>
+      </div>
+
+  </div>
+</div>
+
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>Post author:  </strong>Hunter Tran
+  </li>
+  <li class="post-copyright-link">
+      <strong>Post link: </strong>
+      <a href="https://huntertran.github.io/blog/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/" title="[ASP.NET for Beginner] - Part 2 - Connect Database and Model Binding">https://huntertran.github.io/blog/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+  </li>
+</ul>
+</div>
+
+          <div class="followme">
+  <span>Welcome to my other publishing channels</span>
+
+  <div class="social-list">
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="https://twitter.com/huntertrantuan">
+            <span class="icon">
+              <i class="fab fa-twitter"></i>
+            </span>
+
+            <span class="label">Twitter</span>
+          </a>
+      </div>
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+      </div>
+  </div>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/core/" rel="tag"># core</a>
+              <a href="/tags/database/" rel="tag"># database</a>
+              <a href="/tags/entity-framework/" rel="tag"># entity framework</a>
+              <a href="/tags/model/" rel="tag"># model</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2018/03/04/asp-net-for-beginner-part-1-mvc/" rel="prev" title="[ASP.NET for Beginner] - Part 1 - MVC">
+                  <i class="fa fa-angle-left"></i> [ASP.NET for Beginner] - Part 1 - MVC
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/" rel="next" title="[ASP.NET for Beginner] - Part 3 - Front end framework nào?">
+                  [ASP.NET for Beginner] - Part 3 - Front end framework nào? <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+      <div class="tabs tabs-comment">
+        <ul class="nav-tabs">
+            <li class="tab"><a href="#comment-disqus">disqus</a></li>
+            <li class="tab"><a href="#comment-utterances">utterances</a></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane disqus" id="comment-disqus">
+              
+  <div class="comments" id="disqus_thread">
+    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+  </div>
+  
+            </div>
+            <div class="tab-pane utterances" id="comment-utterances">
+              <div class="comments utterances-container"></div>
+            </div>
+        </div>
+      </div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2011 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Hunter Tran</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"huntertran-blog","count":true,"i18n":{"disqus":"disqus"}}</script>
+<script src="/js/third-party/comments/disqus.js" defer></script>
+<script class="next-config" data-name="utterances" type="application/json">{"enable":true,"repo":"huntertran/huntertran-blog-comments","issue_term":"pathname","theme":"github-dark"}</script>
+<script src="/js/third-party/comments/utterances.js" defer></script>
+<script>
+  document.querySelectorAll('.menu-item a[href="/tools/"]').forEach(function(el) {
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener');
+  });
+</script>
+
+</body>
+</html>

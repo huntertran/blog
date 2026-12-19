@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.1">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/theme/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/theme/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/theme/avatar.png" color="#222">
+  <meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+  <meta name="yandex-verification" content="92d8d8e521a054f7">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"huntertran.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":false,"codeblock":{"theme":{"light":"default","dark":"github-dark"},"prism":{"light":"prism-vsc-dark-plus","dark":"prism-vsc-dark-plus"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":true,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="In this part 3 we’ll look at the front end frameworks that are popular right now">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[ASP.NET for Beginner] - Part 3 - Front end framework nào?">
+<meta property="og:url" content="https://huntertran.github.io/blog/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:description" content="In this part 3 we’ll look at the front end frameworks that are popular right now">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2018-03-18T10:46:24.000Z">
+<meta property="article:modified_time" content="2026-12-19T18:58:36.364Z">
+<meta property="article:author" content="Hunter Tran">
+<meta property="article:tag" content="css">
+<meta property="article:tag" content="framework">
+<meta property="article:tag" content="frontend">
+<meta property="article:tag" content="jquery">
+<meta property="article:tag" content="scss">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://huntertran.github.io/blog/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://huntertran.github.io/blog/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/","path":"2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/","title":"[ASP.NET for Beginner] - Part 3 - Front end framework nào?"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>[ASP.NET for Beginner] - Part 3 - Front end framework nào? | Hunter Tran's Blog</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-174401878-1"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"UA-174401878-1","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script size="300" alpha="0.6" zIndex="-1" src="https://cdn.jsdelivr.net/npm/ribbon.js@1.0.2/dist/ribbon.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js" integrity="sha256-bKrTFt2ZHyT4AE4LnBnAVctYKf9l6XP77kBvltgbjn4=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha256-AjM0J5XIbiB590BrznLEgZGLnOQWrt62s3BEq65Q/I0=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha256-9cmf7tcLdXpKsPi/2AWE93PbZpTp4M4tqzFk+lWomjU=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@next-theme/pjax@0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+<script src="/js/comments.js" defer></script><script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.5.0/dist/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"none","js":{"url":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Hunter Tran's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Hunter Tran's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">Share to be shared</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-tools"><a href="/tools/" rel="section"><i class="fa fa-toolbox fa-fw"></i>Tools</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-CSS"><span class="nav-text">1. CSS</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-1-CSS-Framework"><span class="nav-text">1.1. CSS Framework</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-1-Bootstrap"><span class="nav-text">1.1.1. Bootstrap</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-2-MaterializeCSS"><span class="nav-text">1.1.2. MaterializeCSS</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-3-The-Grid-Systems"><span class="nav-text">1.1.3. The Grid Systems</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1-2-CSS-Language-Preprocessor"><span class="nav-text">1.2. CSS Language Preprocessor</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-2-1-SCSS"><span class="nav-text">1.2.1. SCSS</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-2-2-LESS"><span class="nav-text">1.2.2. LESS</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-Javascript"><span class="nav-text">2. Javascript</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#2-1-jQuery"><span class="nav-text">2.1. jQuery</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-2-The-trend"><span class="nav-text">2.2. The trend</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-HTML"><span class="nav-text">3. HTML</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Which-one-is-best"><span class="nav-text">Which one is best?</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Hunter Tran"
+      src="/images/theme/avatar.png">
+  <p class="site-author-name" itemprop="name">Hunter Tran</p>
+  <div class="site-description" itemprop="description">Programming, technologies, computer tips and life thoughts</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">133</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">29</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">240</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/huntertran" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;huntertran" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/huntertrantuan" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;huntertrantuan" rel="noopener me" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://stackoverflow.com/users/4506315/tuan-tran" title="StackOverflow → https:&#x2F;&#x2F;stackoverflow.com&#x2F;users&#x2F;4506315&#x2F;tuan-tran" rel="noopener me" target="_blank"><i class="fab fa-stack-overflow fa-fw"></i>StackOverflow</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://huntertran.github.io/blog/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/theme/avatar.png">
+      <meta itemprop="name" content="Hunter Tran">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Hunter Tran's Blog">
+      <meta itemprop="description" content="Programming, technologies, computer tips and life thoughts">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="[ASP.NET for Beginner] - Part 3 - Front end framework nào? | Hunter Tran's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          [ASP.NET for Beginner] - Part 3 - Front end framework nào?<a href="https://github.com/huntertran/blog/edit/master/source/_posts/20180318-asp-net-for-beginner-part-3-front-end-framework-nao.md" class="post-edit-link" title="Edit this post" rel="noopener" target="_blank"><i class="fa fa-pen-nib"></i></a>
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2018-03-18 06:46:24" itemprop="dateCreated datePublished" datetime="2018-03-18T06:46:24-04:00">2018-03-18</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-19 13:58:36" itemprop="dateModified" datetime="2026-12-19T13:58:36-05:00">2026-12-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/CSharp/" itemprop="url" rel="index"><span itemprop="name">CSharp</span></a>
+        </span>
+          , 
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/CSharp/ASP-NET/" itemprop="url" rel="index"><span itemprop="name">ASP.NET</span></a>
+        </span>
+    </span>
+
+  
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Disqus: </span>
+    
+    <a title="disqus" href="/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>In this part 3 we’ll look at the front end frameworks that are popular right now</p>
+<span id="more"></span>
+
+<blockquote>
+<p>See the posts in this series</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://huntertran.ca/2018/03/04/asp-net-for-beginner-part-1-mvc/">Part 1: The MVC pattern</a></li>
+<li><a target="_blank" rel="noopener" href="https://huntertran.ca/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/">Part 2: Connecting the Database and Model Binding</a></li>
+<li><a target="_blank" rel="noopener" href="https://huntertran.ca/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/">Part 3: Which front end framework</a></li>
+<li><a target="_blank" rel="noopener" href="https://huntertran.ca/2018/03/25/aspnet-for-beginner-part-4-crud-va-data-validation/">Part 4: CRUD and Data Validation</a></li>
+</ul>
+</blockquote>
+<!-- TOC -->
+
+<ul>
+<li><a href="#1-css">1. CSS</a><ul>
+<li><a href="#11-css-framework">1.1. CSS Framework</a><ul>
+<li><a href="#111-bootstrap">1.1.1. Bootstrap</a></li>
+<li><a href="#112-materializecss">1.1.2. MaterializeCSS</a></li>
+<li><a href="#113-the-grid-systems">1.1.3. The Grid Systems</a></li>
+</ul>
+</li>
+<li><a href="#12-css-language-preprocessor">1.2. CSS Language Preprocessor</a><ul>
+<li><a href="#121-scss">1.2.1. SCSS</a></li>
+<li><a href="#122-less">1.2.2. LESS</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#2-javascript">2. Javascript</a><ul>
+<li><a href="#21-jquery">2.1. jQuery</a></li>
+<li><a href="#22-the-trend">2.2. The trend</a></li>
+</ul>
+</li>
+<li><a href="#3-html">3. HTML</a></li>
+<li><a href="#4-which-one-is-best">4. Which one is best?</a></li>
+</ul>
+<!-- /TOC -->
+
+<p>A web app splits into 2 main parts: the Front-end and the Back-end. On the back end there are a billion languages and technologies that can build it. ASP.NET is one of them. And all these technologies &#x2F; languages serve one ultimate purpose: producing the front end</p>
+<p>Meanwhile, there is only one Front end, built from 3 languages: <code>HTML</code>, <code>CSS</code> and <code>Javascript</code></p>
+<blockquote>
+<p>If you don’t know the basics of HTML, Javascript and CSS yet, go learn them right now</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.w3schools.com/html/default.asp">Learn HTML</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.w3schools.com/css/">Learn CSS</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.w3schools.com/js/">Learn Javascript</a></li>
+</ul>
+</blockquote>
+<p>These 3 languages, in my subjective opinion, are like instant noodles. The organization is fairly messy, and the standards get applied differently across different browsers</p>
+<blockquote>
+<p><strong>The HTML standard</strong></p>
+<p>HTML has a standard that tells browser developers exactly what to do when rendering HTML’s tags in the browser</p>
+</blockquote>
+<p>To make life less painful, developers around the world have together built extra frameworks and languages supporting these three</p>
+<h1 id="1-CSS"><a href="#1-CSS" class="headerlink" title="1. CSS"></a>1. CSS</h1><p><a id="markdown-css" name="css"></a></p>
+<h2 id="1-1-CSS-Framework"><a href="#1-1-CSS-Framework" class="headerlink" title="1.1. CSS Framework"></a>1.1. CSS Framework</h2><p><a id="markdown-css-framework" name="css-framework"></a></p>
+<p>How do you split a page into flexible columns? How do you make the page show the right components when the browser size changes? How do you make a page readable on a mobile phone?</p>
+<p>Dozens of questions like that pop into your head while building some website. To solve that, we have ready-made CSS Frameworks that do this work for you — you just apply them.</p>
+<h3 id="1-1-1-Bootstrap"><a href="#1-1-1-Bootstrap" class="headerlink" title="1.1.1. Bootstrap"></a>1.1.1. <a target="_blank" rel="noopener" href="http://getbootstrap.com/">Bootstrap</a></h3><p><a id="markdown-bootstrap" name="bootstrap"></a></p>
+<p>Bootstrap is probably the most used css framework today, with its enormous plugin set + its monstrous treasury of themes</p>
+<p>Bootstrap uses a concept called a responsive breakdown, that is, when the browser width hits a certain number of pixels, some HTML components get hidden or shown.</p>
+<p><strong>Drawbacks</strong></p>
+<ul>
+<li>Too popular: this helps during development, but it makes your website…look a lot like a million other websites</li>
+<li>The grid system uses concrete classes: for each different size you have to add different classes to each column’s html tag</li>
+<li>Heavy: Bootstrap needs 1 css file, 1 javascript file, and the whole jQuery library + poper.js. What if your website doesn’t use jQuery? Then it’s game over with bootstrap</li>
+</ul>
+<h3 id="1-1-2-MaterializeCSS"><a href="#1-1-2-MaterializeCSS" class="headerlink" title="1.1.2. MaterializeCSS"></a>1.1.2. <a target="_blank" rel="noopener" href="http://materializecss.com/">MaterializeCSS</a></h3><p><a id="markdown-materializecss" name="materializecss"></a></p>
+<p>If you use google’s products, you’ll notice they have a rather nice style, especially when you press a button and a circle ripples out. This is called Material Design</p>
+<p>Materializecss follows that design and open sourced it for everyone to use. Fast, light, pretty, well supported, with a big community — those are this framework’s strengths</p>
+<p><strong>Drawbacks</strong></p>
+<ul>
+<li>Too Google: when you use this framework, your website gives users a slightly…google feeling. From the buttons to the grid boxes</li>
+<li>Not released: believe it or not, even though countless websites are using it, with nearly 32k stars on Github, this framework still hasn’t released version 1.0. Its developers are rushing to fix bugs and polish it for its first release version ;)</li>
+</ul>
+<h3 id="1-1-3-The-Grid-Systems"><a href="#1-1-3-The-Grid-Systems" class="headerlink" title="1.1.3. The Grid Systems"></a>1.1.3. The Grid Systems</h3><p><a id="markdown-c%C3%A1c-grid-system" name="c%C3%A1c-grid-system"></a></p>
+<p>The most important thing about a framework is the grid system, that is, how the website is split into different columns. Seizing on that, quite a few frameworks were born containing exactly one feature: splitting columns.</p>
+<p><strong>Drawbacks</strong></p>
+<p>Overall, using this kind of framework means you’re already fairly professional. In that case you’ll have to write the other, non-grid css parts yourself, or find libraries supporting the components you want</p>
+<h2 id="1-2-CSS-Language-Preprocessor"><a href="#1-2-CSS-Language-Preprocessor" class="headerlink" title="1.2. CSS Language Preprocessor"></a>1.2. CSS Language Preprocessor</h2><p><a id="markdown-css-language-preprocessor" name="css-language-preprocessor"></a></p>
+<p>The css language, with its scattered way of organizing things, is a fairly hard challenge for a developer just starting out. Luckily there are languages that replace it</p>
+<p>“Replace” isn’t quite right either. These languages just help you write css code that is easier to understand, more methodical, better organized. In the end they still generate a .css file for you to use.</p>
+<h3 id="1-2-1-SCSS"><a href="#1-2-1-SCSS" class="headerlink" title="1.2.1. SCSS"></a>1.2.1. <a target="_blank" rel="noopener" href="https://sass-lang.com/">SCSS</a></h3><p><a id="markdown-scss" name="scss"></a></p>
+<p>SCSS inherits and improves the CSS selector with the <code>{}</code>, <code>:</code> and <code>&amp;gt;</code> constructs. When you start learning it you’ll find its way of selecting an element extremely natural</p>
+<h3 id="1-2-2-LESS"><a href="#1-2-2-LESS" class="headerlink" title="1.2.2. LESS"></a>1.2.2. <a target="_blank" rel="noopener" href="http://lesscss.org/">LESS</a></h3><p><a id="markdown-less" name="less"></a></p>
+<p>Less is like another version of Scss, with fairly similar syntax and the same concepts.</p>
+<blockquote>
+<p>You should pick only one, either SCSS or LESS</p>
+</blockquote>
+<h1 id="2-Javascript"><a href="#2-Javascript" class="headerlink" title="2. Javascript"></a>2. Javascript</h1><p><a id="markdown-javascript" name="javascript"></a></p>
+<p>The HTML language, being originally just text with markup and links, only lets you read text and click a link to jump to another page.</p>
+<p>Everything changed when javascript was attached. Now you can change a piece of text without reloading, make this icon spin, make that button move, show popups, and so on and so forth.</p>
+<blockquote>
+<p><code>Javascript</code> has nothing whatsoever to do with <code>Java</code></p>
+</blockquote>
+<h2 id="2-1-jQuery"><a href="#2-1-jQuery" class="headerlink" title="2.1. jQuery"></a>2.1. jQuery</h2><p><a id="markdown-jquery" name="jquery"></a></p>
+<p>jQuery is like a “must-have” library. It makes using dozens of other css frameworks simple and effective.</p>
+<p>For example: to change the value of the input tag with id “test” to different text</p>
+<pre><code class="highlight js"><span class="comment">// Before jquery</span>
+<span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;test&quot;</span>).<span class="property">value</span> = <span class="string">&quot;Test Value&quot;</span>;
+
+<span class="comment">// After jquery</span>
+$(<span class="string">&quot;#test&quot;</span>).<span class="title function_">val</span>(<span class="string">&quot;Test Value&quot;</span>);</code></pre>
+
+<p>Because it uses CSS Selector concepts, you can pick html elements with jQuery exactly the way you write css for them.</p>
+<h2 id="2-2-The-trend"><a href="#2-2-The-trend" class="headerlink" title="2.2. The trend"></a>2.2. The trend</h2><p><a id="markdown-xu-h%C6%B0%E1%BB%9Bng" name="xu-h%C6%B0%E1%BB%9Bng"></a></p>
+<p>Since jQuery is fairly heavy and processing jQuery takes a share of the browser’s resources, there is currently a trend of dropping jQuery entirely.</p>
+<p>But the day jQuery disappears is still far off. Computers and phones keep getting more powerful. jQuery is already preloaded on just about any browser you can find</p>
+<h1 id="3-HTML"><a href="#3-HTML" class="headerlink" title="3. HTML"></a>3. HTML</h1><p><a id="markdown-html" name="html"></a></p>
+<p>HTML5, as mentioned above, is HTML’s newest version, and every popular browser supports it.</p>
+<p>If you write code in Visual Studio, HTML is already well supported. And if you write code in Visual Studio Code, here are a few extensions I use to make writing HTML easier to breathe through</p>
+<ul>
+<li>Auto Close Tag: automatically closes HTML tags. No more typing them by hand</li>
+<li>HTML Snippets: suggests the properties of an HTML tag</li>
+</ul>
+<h1 id="Which-one-is-best"><a href="#Which-one-is-best" class="headerlink" title="Which one is best?"></a>Which one is best?</h1><p><a id="markdown-c%C3%A1i-n%C3%A0o-l%C3%A0-t%E1%BB%91t-nh%E1%BA%A5t%3F" name="c%C3%A1i-n%C3%A0o-l%C3%A0-t%E1%BB%91t-nh%E1%BA%A5t%3F"></a></p>
+<p>There is no concrete answer to this question, so I’ll give my opinion and what I’m using, for reference</p>
+<pre><code class="highlight s">CSS: SCSS
+CSS Framework: Materializecss
+Javascript: jQuery
+HTML: HTML5</code></pre>
+
+<p>And you — which one do you pick?</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="reward-container">
+  <div>Buy me a coffee</div>
+  <button>
+    Donate
+  </button>
+  <div class="post-reward">
+      <div>
+        <img src="/images/theme/paypal.png" alt="Hunter Tran PayPal">
+        <span>PayPal</span>
+      </div>
+
+  </div>
+</div>
+
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>Post author:  </strong>Hunter Tran
+  </li>
+  <li class="post-copyright-link">
+      <strong>Post link: </strong>
+      <a href="https://huntertran.github.io/blog/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/" title="[ASP.NET for Beginner] - Part 3 - Front end framework nào?">https://huntertran.github.io/blog/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+  </li>
+</ul>
+</div>
+
+          <div class="followme">
+  <span>Welcome to my other publishing channels</span>
+
+  <div class="social-list">
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="https://twitter.com/huntertrantuan">
+            <span class="icon">
+              <i class="fab fa-twitter"></i>
+            </span>
+
+            <span class="label">Twitter</span>
+          </a>
+      </div>
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+      </div>
+  </div>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/css/" rel="tag"># css</a>
+              <a href="/tags/framework/" rel="tag"># framework</a>
+              <a href="/tags/frontend/" rel="tag"># frontend</a>
+              <a href="/tags/jquery/" rel="tag"># jquery</a>
+              <a href="/tags/scss/" rel="tag"># scss</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/" rel="prev" title="[ASP.NET for Beginner] - Part 2 - Connect Database and Model Binding">
+                  <i class="fa fa-angle-left"></i> [ASP.NET for Beginner] - Part 2 - Connect Database and Model Binding
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2018/03/25/aspnet-for-beginner-part-4-crud-va-data-validation/" rel="next" title="[ASP.NET for Beginner] - Part 4 - CRUD và Data Validation">
+                  [ASP.NET for Beginner] - Part 4 - CRUD và Data Validation <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+      <div class="tabs tabs-comment">
+        <ul class="nav-tabs">
+            <li class="tab"><a href="#comment-disqus">disqus</a></li>
+            <li class="tab"><a href="#comment-utterances">utterances</a></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane disqus" id="comment-disqus">
+              
+  <div class="comments" id="disqus_thread">
+    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+  </div>
+  
+            </div>
+            <div class="tab-pane utterances" id="comment-utterances">
+              <div class="comments utterances-container"></div>
+            </div>
+        </div>
+      </div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2011 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Hunter Tran</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"huntertran-blog","count":true,"i18n":{"disqus":"disqus"}}</script>
+<script src="/js/third-party/comments/disqus.js" defer></script>
+<script class="next-config" data-name="utterances" type="application/json">{"enable":true,"repo":"huntertran/huntertran-blog-comments","issue_term":"pathname","theme":"github-dark"}</script>
+<script src="/js/third-party/comments/utterances.js" defer></script>
+<script>
+  document.querySelectorAll('.menu-item a[href="/tools/"]').forEach(function(el) {
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener');
+  });
+</script>
+
+</body>
+</html>

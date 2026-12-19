@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.1">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/theme/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/theme/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/theme/avatar.png" color="#222">
+  <meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+  <meta name="yandex-verification" content="92d8d8e521a054f7">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"huntertran.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":false,"codeblock":{"theme":{"light":"default","dark":"github-dark"},"prism":{"light":"prism-vsc-dark-plus","dark":"prism-vsc-dark-plus"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":true,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="Over the past few months the Windows Store has been cleaning house, dropping junk apps and pushing good apps into the featured slots. However, according to quite a few developers in Vietnam, the Store">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[Windows 10] Prevent your app from being hidden on Windows Store">
+<meta property="og:url" content="https://huntertran.github.io/blog/2016/02/23/windows-10-prevent-your-app-from-being-hidden-on-windows-store/">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:description" content="Over the past few months the Windows Store has been cleaning house, dropping junk apps and pushing good apps into the featured slots. However, according to quite a few developers in Vietnam, the Store">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/1572/24579499753_e6d445c1db_o.png">
+<meta property="og:image" content="http://az648995.vo.msecnd.net/win/2016/01/2_fr.png">
+<meta property="og:image" content="http://az648995.vo.msecnd.net/win/2016/01/3_es.png">
+<meta property="og:image" content="http://az648995.vo.msecnd.net/win/2016/01/4_generic.png">
+<meta property="article:published_time" content="2016-02-23T06:28:47.000Z">
+<meta property="article:modified_time" content="2026-12-19T18:58:36.363Z">
+<meta property="article:author" content="Hunter Tran">
+<meta property="article:tag" content="hidden">
+<meta property="article:tag" content="search">
+<meta property="article:tag" content="store">
+<meta property="article:tag" content="windows">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://huntertran.github.io/images/flickr/1572/24579499753_e6d445c1db_o.png">
+
+
+<link rel="canonical" href="https://huntertran.github.io/blog/2016/02/23/windows-10-prevent-your-app-from-being-hidden-on-windows-store/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://huntertran.github.io/blog/2016/02/23/windows-10-prevent-your-app-from-being-hidden-on-windows-store/","path":"2016/02/23/windows-10-prevent-your-app-from-being-hidden-on-windows-store/","title":"[Windows 10] Prevent your app from being hidden on Windows Store"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>[Windows 10] Prevent your app from being hidden on Windows Store | Hunter Tran's Blog</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-174401878-1"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"UA-174401878-1","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script size="300" alpha="0.6" zIndex="-1" src="https://cdn.jsdelivr.net/npm/ribbon.js@1.0.2/dist/ribbon.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js" integrity="sha256-bKrTFt2ZHyT4AE4LnBnAVctYKf9l6XP77kBvltgbjn4=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha256-AjM0J5XIbiB590BrznLEgZGLnOQWrt62s3BEq65Q/I0=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha256-9cmf7tcLdXpKsPi/2AWE93PbZpTp4M4tqzFk+lWomjU=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@next-theme/pjax@0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+<script src="/js/comments.js" defer></script><script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.5.0/dist/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"none","js":{"url":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Hunter Tran's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Hunter Tran's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">Share to be shared</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-tools"><a href="/tools/" rel="section"><i class="fa fa-toolbox fa-fw"></i>Tools</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-Your-app-your-content-your-images-your-idea"><span class="nav-text">1. Your app, your content, your images, your idea</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-A-good-and-unique-app"><span class="nav-text">2. A good and unique app</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-Build-1-good-app-instead-of-a-dozen-similar-small-ones"><span class="nav-text">3. Build 1 good app instead of a dozen similar small ones</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-Keep-your-Windows-Dev-Center-profile-in-good-shape"><span class="nav-text">4. Keep your Windows Dev Center profile in good shape</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#5-If-the-app-doesn%E2%80%99t-show-up-on-the-Store-after-a-successful-submission"><span class="nav-text">5. If the app doesn’t show up on the Store after a successful submission</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#6-If-the-app-is-hidden-%E2%80%94-direct-link-only-not-searchable-on-the-Store"><span class="nav-text">6. If the app is hidden — direct link only, not searchable on the Store</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#7-Promote-the-app"><span class="nav-text">7. Promote the app</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Hunter Tran"
+      src="/images/theme/avatar.png">
+  <p class="site-author-name" itemprop="name">Hunter Tran</p>
+  <div class="site-description" itemprop="description">Programming, technologies, computer tips and life thoughts</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">133</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">29</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">240</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/huntertran" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;huntertran" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/huntertrantuan" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;huntertrantuan" rel="noopener me" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://stackoverflow.com/users/4506315/tuan-tran" title="StackOverflow → https:&#x2F;&#x2F;stackoverflow.com&#x2F;users&#x2F;4506315&#x2F;tuan-tran" rel="noopener me" target="_blank"><i class="fab fa-stack-overflow fa-fw"></i>StackOverflow</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://huntertran.github.io/blog/2016/02/23/windows-10-prevent-your-app-from-being-hidden-on-windows-store/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/theme/avatar.png">
+      <meta itemprop="name" content="Hunter Tran">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Hunter Tran's Blog">
+      <meta itemprop="description" content="Programming, technologies, computer tips and life thoughts">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="[Windows 10] Prevent your app from being hidden on Windows Store | Hunter Tran's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          [Windows 10] Prevent your app from being hidden on Windows Store<a href="https://github.com/huntertran/blog/edit/master/source/_posts/20160223-windows-10-prevent-your-app-from-being-hidden-on-windows-store.md" class="post-edit-link" title="Edit this post" rel="noopener" target="_blank"><i class="fa fa-pen-nib"></i></a>
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2016-02-23 01:28:47" itemprop="dateCreated datePublished" datetime="2016-02-23T01:28:47-05:00">2016-02-23</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-19 13:58:36" itemprop="dateModified" datetime="2026-12-19T13:58:36-05:00">2026-12-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/CSharp/" itemprop="url" rel="index"><span itemprop="name">CSharp</span></a>
+        </span>
+          , 
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/CSharp/Windows-10/" itemprop="url" rel="index"><span itemprop="name">Windows 10</span></a>
+        </span>
+    </span>
+
+  
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Disqus: </span>
+    
+    <a title="disqus" href="/2016/02/23/windows-10-prevent-your-app-from-being-hidden-on-windows-store/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2016/02/23/windows-10-prevent-your-app-from-being-hidden-on-windows-store/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>Over the past few months the Windows Store has been cleaning house, dropping junk apps and pushing good apps into the featured slots. However, according to quite a few developers in Vietnam, the Store has been executing a fair number of good apps from Vietnamese devs and devs in other countries. So what do you do?</p>
+<p>This post gives you the information and suggestions to keep your app on the store forever, showing in search and climbing to the top.</p>
+<span id="more"></span>
+
+<h1 id="1-Your-app-your-content-your-images-your-idea"><a href="#1-Your-app-your-content-your-images-your-idea" class="headerlink" title="1. Your app, your content, your images, your idea"></a>1. Your app, your content, your images, your idea</h1><p>You created this app, and you own all the content in it — images, music, video, and so on and so forth. Sharing an idea with another app doesn’t matter much here, but you have to be sure your app is better than “the neighbor’s kid” app, and that the neighbor’s kid hasn’t copyrighted that idea.</p>
+<p>For example, say you build an app that manages facebook Pages. Then you slap the facebook logo on it. Maybe in the past the person reviewing apps for the Store didn’t bother with this, but today it’s different: your app fails immediately. And other apps on the Store in the same situation get taken down too.</p>
+<p>Another case: your app is fine, the images are Free, the content is entirely your own creation, but the name has words that can be misunderstood. This is exactly what happened to one of my apps. Here is the link to the App: <a target="_blank" rel="noopener" href="https://www.microsoft.com/store/apps/9nblggh5zchk">https://www.microsoft.com/store/apps/9nblggh5zchk</a>. At first I named this app “Windows Universal Logo Maker”. Fail, fail and fail. In the end I messaged the tester to ask, and they replied that the words “Windows Universal” would make users think this app was an official Windows 10 app published by Microsoft, and they also suggested I rename it to “Universal Logo Maker for Windows” -&gt; passed instantly.</p>
+<p>Another small note: not only the app name, but all the other information in the App description has to describe that app’s features, with no words belonging to other famous apps aimed at farming views, likes or searches for your app.</p>
+<p>Give and take. If your app is genuinely good, with unique content that creates real value for users, over time your app climbs to the top of the search results — sometimes just typing the keyword makes the app appear right in the suggestion box.</p>
+<p><img src="/images/flickr/1572/24579499753_e6d445c1db_o.png"></p>
+<p>Recommendation: use the Universal Logo Maker for Windows app to create your App’s Icon set in the blink of an eye.</p>
+<h1 id="2-A-good-and-unique-app"><a href="#2-A-good-and-unique-app" class="headerlink" title="2. A good and unique app"></a>2. A good and unique app</h1><p>There are hundreds of thousands of apps on the Store. When the tricks for farming views, likes and searches stop working, what do you do to get users to find and download your app?</p>
+<p>The answer comes from your app’s logo, screenshots and features. The nicer, more unique and more useful to users it is, the higher the chance they find it. There is a fun term for this phenomenon: “the snowball effect”. Good app -&gt; more users use it -&gt; they recommend it to others -&gt; more positive Reviews -&gt; even easier to find on the Store -&gt; even more users</p>
+<p>For example, if you build a Calculator app with only the basic features that every other Calculator app has, then 99% of the time nobody will bother with your Calculator, because those other Calculator apps sit at the top of the store and users will pick those.</p>
+<h1 id="3-Build-1-good-app-instead-of-a-dozen-similar-small-ones"><a href="#3-Build-1-good-app-instead-of-a-dozen-similar-small-ones" class="headerlink" title="3. Build 1 good app instead of a dozen similar small ones"></a>3. Build 1 good app instead of a dozen similar small ones</h1><p>Say you build a racing game for a dozen different markets. Each market gets its own language. That easily leads to all those look-alike apps failing at once. Instead, if you build 1 app whose language changes based on the market, your app stays safely on the store, in search, and so on and so forth.</p>
+<p>Small apps:</p>
+<p><img src="http://az648995.vo.msecnd.net/win/2016/01/2_fr.png"></p>
+<p><img src="http://az648995.vo.msecnd.net/win/2016/01/3_es.png"></p>
+<p>Combined into a big app with a language picker, or one that follows the operating system’s current language</p>
+<p><img src="http://az648995.vo.msecnd.net/win/2016/01/4_generic.png"></p>
+<h1 id="4-Keep-your-Windows-Dev-Center-profile-in-good-shape"><a href="#4-Keep-your-Windows-Dev-Center-profile-in-good-shape" class="headerlink" title="4. Keep your Windows Dev Center profile in good shape"></a>4. Keep your Windows Dev Center profile in good shape</h1><p>The last thing I want to tell the Devs out there is to always try to submit high quality apps to the Store. Before building any app, search the Store to see whether a similar app already exists, to avoid the cases above. This is like a bank loan profile. The “cleaner” you are, the higher the chance your app reaches the top.</p>
+<h1 id="5-If-the-app-doesn’t-show-up-on-the-Store-after-a-successful-submission"><a href="#5-If-the-app-doesn’t-show-up-on-the-Store-after-a-successful-submission" class="headerlink" title="5. If the app doesn’t show up on the Store after a successful submission"></a>5. If the app doesn’t show up on the Store after a successful submission</h1><p>Try waiting another 24 hours. An app usually appears on the Store via the direct link about 24 hours after a successful submission. And it takes about 8-24 hours to show up in the search results.</p>
+<p>If you wait and it still doesn’t appear, you can request support at: <a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/getsupport?locale=EN-US&supportregion=EN-US&ccfcode=US&pesid=14654&oaspworkflow=start_1.0.0.0&tenant=store&supporttopic_L1=31762156&supporttopic_L2=31762179&ccsid=635888242224279047">support ticket</a></p>
+<h1 id="6-If-the-app-is-hidden-—-direct-link-only-not-searchable-on-the-Store"><a href="#6-If-the-app-is-hidden-—-direct-link-only-not-searchable-on-the-Store" class="headerlink" title="6. If the app is hidden — direct link only, not searchable on the Store"></a>6. If the app is hidden — direct link only, not searchable on the Store</h1><p>Carefully re-check the suggestions above, make sure your app doesn’t violate anything, then send a support ticket here: <a target="_blank" rel="noopener" href="https://support.microsoft.com/en-us/getsupport?locale=EN-US&supportregion=EN-US&ccfcode=US&pesid=14654&oaspworkflow=start_1.0.0.0&tenant=store&supporttopic_L1=31762156&supporttopic_L2=31762179&ccsid=635888242224279047">support ticket</a>. You can ask them to explain the reason in detail (using polite, courteous language)</p>
+<h1 id="7-Promote-the-app"><a href="#7-Promote-the-app" class="headerlink" title="7. Promote the app"></a>7. Promote the app</h1><p>Once the app is live, promote it a lot so people know about it, download it and rate it well. Your app carries even more weight when it has many users from countries other than Vietnam</p>
+<p>Good luck getting your app onto the Store :D</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="reward-container">
+  <div>Buy me a coffee</div>
+  <button>
+    Donate
+  </button>
+  <div class="post-reward">
+      <div>
+        <img src="/images/theme/paypal.png" alt="Hunter Tran PayPal">
+        <span>PayPal</span>
+      </div>
+
+  </div>
+</div>
+
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>Post author:  </strong>Hunter Tran
+  </li>
+  <li class="post-copyright-link">
+      <strong>Post link: </strong>
+      <a href="https://huntertran.github.io/blog/2016/02/23/windows-10-prevent-your-app-from-being-hidden-on-windows-store/" title="[Windows 10] Prevent your app from being hidden on Windows Store">https://huntertran.github.io/blog/2016/02/23/windows-10-prevent-your-app-from-being-hidden-on-windows-store/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+  </li>
+</ul>
+</div>
+
+          <div class="followme">
+  <span>Welcome to my other publishing channels</span>
+
+  <div class="social-list">
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="https://twitter.com/huntertrantuan">
+            <span class="icon">
+              <i class="fab fa-twitter"></i>
+            </span>
+
+            <span class="label">Twitter</span>
+          </a>
+      </div>
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+      </div>
+  </div>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/store/" rel="tag"># store</a>
+              <a href="/tags/hidden/" rel="tag"># hidden</a>
+              <a href="/tags/search/" rel="tag"># search</a>
+              <a href="/tags/windows/" rel="tag"># windows</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2016/01/18/windows-implement-in-app-purchase-for-windows-10/" rel="prev" title="[Windows] Implement In-App Purchase for Windows 10">
+                  <i class="fa fa-angle-left"></i> [Windows] Implement In-App Purchase for Windows 10
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2016/03/24/896ee3ee6c6ca8ca682b74cc17b88126/" rel="next" title="Alexandre Carvalho - 2016-03-24 08:34:27">
+                  Alexandre Carvalho - 2016-03-24 08:34:27 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+      <div class="tabs tabs-comment">
+        <ul class="nav-tabs">
+            <li class="tab"><a href="#comment-disqus">disqus</a></li>
+            <li class="tab"><a href="#comment-utterances">utterances</a></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane disqus" id="comment-disqus">
+              
+  <div class="comments" id="disqus_thread">
+    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+  </div>
+  
+            </div>
+            <div class="tab-pane utterances" id="comment-utterances">
+              <div class="comments utterances-container"></div>
+            </div>
+        </div>
+      </div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2011 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Hunter Tran</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"huntertran-blog","count":true,"i18n":{"disqus":"disqus"}}</script>
+<script src="/js/third-party/comments/disqus.js" defer></script>
+<script class="next-config" data-name="utterances" type="application/json">{"enable":true,"repo":"huntertran/huntertran-blog-comments","issue_term":"pathname","theme":"github-dark"}</script>
+<script src="/js/third-party/comments/utterances.js" defer></script>
+<script>
+  document.querySelectorAll('.menu-item a[href="/tools/"]').forEach(function(el) {
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener');
+  });
+</script>
+
+</body>
+</html>

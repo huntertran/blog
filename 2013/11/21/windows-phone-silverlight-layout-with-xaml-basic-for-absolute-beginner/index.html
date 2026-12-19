@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.1">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/theme/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/theme/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/theme/avatar.png" color="#222">
+  <meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+  <meta name="yandex-verification" content="92d8d8e521a054f7">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"huntertran.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":false,"codeblock":{"theme":{"light":"default","dark":"github-dark"},"prism":{"light":"prism-vsc-dark-plus","dark":"prism-vsc-dark-plus"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":true,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="Over the past while, especially since Nokia has been running a lot of contests with attractive phones as prizes, many of you have PM’d me asking about basic questions on the UI controls in Windows Pho">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[Basic for Absolute Beginner] - [Part 1] - Layout with XAML">
+<meta property="og:url" content="https://huntertran.github.io/blog/2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:description" content="Over the past while, especially since Nokia has been running a lot of contests with attractive phones as prizes, many of you have PM’d me asking about basic questions on the UI controls in Windows Pho">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://huntertran.github.io/images/2013/11/xaml_icon.png">
+<meta property="og:image" content="https://huntertran.github.io/images/2013/11/112213_0144_windowsphon2.png">
+<meta property="og:image" content="https://huntertran.github.io/images/2013/11/112213_0144_windowsphon3.png">
+<meta property="og:image" content="https://huntertran.github.io/images/2013/11/112213_0144_windowsphon4.png">
+<meta property="og:image" content="https://huntertran.github.io/images/2013/11/112213_0144_windowsphon5.png">
+<meta property="og:image" content="https://huntertran.github.io/images/2013/11/112213_0144_windowsphon6.png">
+<meta property="og:image" content="https://huntertran.github.io/images/2013/11/112213_0144_windowsphon7.png">
+<meta property="og:image" content="https://huntertran.github.io/images/2013/11/112213_0144_windowsphon8.png">
+<meta property="og:image" content="https://huntertran.github.io/images/2013/11/112213_0144_windowsphon9.png">
+<meta property="og:image" content="https://farm6.staticflickr.com/5488/10986643416_2fe9f2c287_o.png">
+<meta property="og:image" content="https://farm4.staticflickr.com/3720/10986785764_6181e246a7_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/2013/11/112213_0144_windowsphon10.png">
+<meta property="og:image" content="https://huntertran.github.io/images/2013/11/112213_0144_windowsphon11.png">
+<meta property="og:image" content="https://farm8.staticflickr.com/7406/10986838364_70a4e51924_o.png">
+<meta property="og:image" content="https://farm4.staticflickr.com/3737/10986918494_709849b7f9_o.png">
+<meta property="og:image" content="https://farm4.staticflickr.com/3795/10986793265_e22218b72b_o.png">
+<meta property="og:image" content="https://farm8.staticflickr.com/7410/10987169593_dbaab3425c_o.png">
+<meta property="article:published_time" content="2013-11-21T17:53:45.000Z">
+<meta property="article:modified_time" content="2026-12-19T18:58:36.360Z">
+<meta property="article:author" content="Hunter Tran">
+<meta property="article:tag" content="auto">
+<meta property="article:tag" content="column">
+<meta property="article:tag" content="columndefinition">
+<meta property="article:tag" content="grid">
+<meta property="article:tag" content="stackpanel">
+<meta property="article:tag" content="star size">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://huntertran.github.io/images/2013/11/xaml_icon.png">
+
+
+<link rel="canonical" href="https://huntertran.github.io/blog/2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://huntertran.github.io/blog/2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/","path":"2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/","title":"[Basic for Absolute Beginner] - [Part 1] - Layout with XAML"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>[Basic for Absolute Beginner] - [Part 1] - Layout with XAML | Hunter Tran's Blog</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-174401878-1"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"UA-174401878-1","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script size="300" alpha="0.6" zIndex="-1" src="https://cdn.jsdelivr.net/npm/ribbon.js@1.0.2/dist/ribbon.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js" integrity="sha256-bKrTFt2ZHyT4AE4LnBnAVctYKf9l6XP77kBvltgbjn4=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha256-AjM0J5XIbiB590BrznLEgZGLnOQWrt62s3BEq65Q/I0=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha256-9cmf7tcLdXpKsPi/2AWE93PbZpTp4M4tqzFk+lWomjU=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@next-theme/pjax@0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+<script src="/js/comments.js" defer></script><script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.5.0/dist/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"none","js":{"url":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Hunter Tran's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Hunter Tran's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">Share to be shared</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-tools"><a href="/tools/" rel="section"><i class="fa fa-toolbox fa-fw"></i>Tools</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#In-the-same-series"><span class="nav-text">In the same series:</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Table-of-contents"><span class="nav-text">Table of contents</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#1-Basic-Control-%E2%80%93-Nest-Control"><span class="nav-text">1. Basic Control – Nest Control</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-1-Grid-ColumnDefinition-and-Grid-RowDefinition"><span class="nav-text">1.1. Grid.ColumnDefinition and Grid.RowDefinition</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-1-Fixed-Size"><span class="nav-text">1.1.1. Fixed Size</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-2-Auto-Size"><span class="nav-text">1.1.2. Auto Size</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-3-Star-Size"><span class="nav-text">1.1.3. Star Size</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1-2-Nested-Grid-%E2%80%93-A-%E2%80%9CGridception%E2%80%9D-3"><span class="nav-text">1.2. Nested Grid – A “Gridception” :3</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-StackPanel"><span class="nav-text">2. StackPanel</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#2-1-The-nature-of-the-StackPanel"><span class="nav-text">2.1. The nature of the StackPanel</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-2-Showing-a-StackPanel-that-runs-past-the-screen"><span class="nav-text">2.2. Showing a StackPanel that runs past the screen</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Hunter Tran"
+      src="/images/theme/avatar.png">
+  <p class="site-author-name" itemprop="name">Hunter Tran</p>
+  <div class="site-description" itemprop="description">Programming, technologies, computer tips and life thoughts</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">133</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">29</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">240</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/huntertran" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;huntertran" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/huntertrantuan" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;huntertrantuan" rel="noopener me" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://stackoverflow.com/users/4506315/tuan-tran" title="StackOverflow → https:&#x2F;&#x2F;stackoverflow.com&#x2F;users&#x2F;4506315&#x2F;tuan-tran" rel="noopener me" target="_blank"><i class="fab fa-stack-overflow fa-fw"></i>StackOverflow</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://huntertran.github.io/blog/2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/theme/avatar.png">
+      <meta itemprop="name" content="Hunter Tran">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Hunter Tran's Blog">
+      <meta itemprop="description" content="Programming, technologies, computer tips and life thoughts">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="[Basic for Absolute Beginner] - [Part 1] - Layout with XAML | Hunter Tran's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          [Basic for Absolute Beginner] - [Part 1] - Layout with XAML<a href="https://github.com/huntertran/blog/edit/master/source/_posts/20131121-windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner.md" class="post-edit-link" title="Edit this post" rel="noopener" target="_blank"><i class="fa fa-pen-nib"></i></a>
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2013-11-21 12:53:45" itemprop="dateCreated datePublished" datetime="2013-11-21T12:53:45-05:00">2013-11-21</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-19 13:58:36" itemprop="dateModified" datetime="2026-12-19T13:58:36-05:00">2026-12-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/CSharp/" itemprop="url" rel="index"><span itemprop="name">CSharp</span></a>
+        </span>
+          , 
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/CSharp/Windows-Phone/" itemprop="url" rel="index"><span itemprop="name">Windows Phone</span></a>
+        </span>
+          , 
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/CSharp/Windows-Phone/Windows-Store-App/" itemprop="url" rel="index"><span itemprop="name">Windows Store App</span></a>
+        </span>
+    </span>
+
+  
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Disqus: </span>
+    
+    <a title="disqus" href="/2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>Over the past while, especially since Nokia has been running a lot of contests with attractive phones as prizes, many of you have PM’d me asking about basic questions on the UI controls in Windows Phone.</p>
+<p>This post will give you a general idea of the UI and how to use it when programming for Windows Phone</p>
+<p><img src="/images/2013/11/xaml_icon.png" alt="xaml"></p>
+<p>Within the scope of this post, I will introduce the most basic things about the UI in XAML</p>
+<span id="more"></span>
+
+<h1 id="In-the-same-series"><a href="#In-the-same-series" class="headerlink" title="In the same series:"></a>In the same series:</h1><p><a target="_blank" rel="noopener" href="https://huntertran.ca/2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/">[Basic for Absolute Beginner] – [Part 1] – Layout with XAML 1</a></p>
+<p><a target="_blank" rel="noopener" href="https://huntertran.ca/2014/01/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/">[Basic for Absolute Beginner] – [Part 2] – Layout with XAML 2</a> </p>
+<p><a target="_blank" rel="noopener" href="https://huntertran.ca/2014/02/26/basic-for-absolute-beginner-part-3-apps-structure-and-how-customized-it/">[Basic for Absolute Beginner] – [Part 3] – App’s Structure and how to customize it</a></p>
+<p><a target="_blank" rel="noopener" href="https://huntertran.ca/2014/03/31/basic-for-absolute-beginner-part-4-basic-steps-for-a-new-app/">[Basic for Absolute Beginner] – [Part 4] – Basic Steps for a new app</a></p>
+<p><a target="_blank" rel="noopener" href="https://huntertran.ca/2014/04/04/basic-for-absolute-beginner-part-5-analytics-for-your-apps/">[Basic for Absolute Beginner] – [Part 5] – Analytics for your apps</a></p>
+<p><a target="_blank" rel="noopener" href="https://huntertran.ca/2014/05/02/basic-for-absolute-beginner-part-6-source-control/">[Basic for Absolute Beginner] - [Part 6] - Source Control</a></p>
+<h1 id="Table-of-contents"><a href="#Table-of-contents" class="headerlink" title="Table of contents"></a>Table of contents</h1><ul>
+<li><a href="#1-basic-control--nest-control">1. Basic Control – Nest Control</a><ul>
+<li><a href="#11-gridcolumndefinition-and-gridrowdefinition">1.1. Grid.ColumnDefinition and Grid.RowDefinition</a><ul>
+<li><a href="#111-fixed-size">1.1.1. Fixed Size</a></li>
+<li><a href="#112-auto-size">1.1.2. Auto Size</a></li>
+<li><a href="#113-star-size">1.1.3. Star Size</a></li>
+</ul>
+</li>
+<li><a href="#12-nested-grid%C2%A0-a-gridception-3">1.2. Nested Grid – A “Gridception” :3</a></li>
+</ul>
+</li>
+<li><a href="#2-stackpanel">2. StackPanel</a><ul>
+<li><a href="#21-the-nature-of-the-stackpanel">2.1. The nature of the StackPanel</a></li>
+<li><a href="#22-showing-a-stackpanel-that-runs-past-the-screen">2.2. Showing a StackPanel that runs past the screen</a></li>
+</ul>
+</li>
+</ul>
+<h1 id="1-Basic-Control-–-Nest-Control"><a href="#1-Basic-Control-–-Nest-Control" class="headerlink" title="1. Basic Control – Nest Control"></a>1. Basic Control – Nest Control</h1><p>In XAML you have 2 main controls used to “hold” other controls: <strong><code>Grid</code></strong> and <strong><code>StackPanel</code></strong></p>
+<p>These 2 controls are quite different, see the table below</p>
+<p>| Grid                                 	| StackPanel                                                        	|<br>|————————————–	|——————————————————————-	|<br>| Child controls can overlap each other 	| Child   controls stack vertically or horizontally, they never overlap 	|<br>| Can be split into rows and columns    	| Cannot                                                            	|<br>| Expands automatically to fit the control holding it 	| Expands   to fit the content inside it                              	|</p>
+<p>Let’s create a new Windows Phone Project and try out what the Grid can do</p>
+<p>In MainPage.xaml, take a look at its starting UI.</p>
+<p><img src="/images/2013/11/112213_0144_windowsphon2.png"></p>
+<p>Now go ahead and Delete everything, keeping only the “LayoutRoot” Grid</p>
+<p><img src="/images/2013/11/112213_0144_windowsphon3.png"></p>
+<p>This is the Grid Control. It can hold other controls inside it, and by default those controls overlap each other.</p>
+<p>Add the following lines into the LayoutRoot Grid</p>
+<p><img src="/images/2013/11/112213_0144_windowsphon4.png"></p>
+<p>And notice the change in the UI</p>
+<p><img src="/images/2013/11/112213_0144_windowsphon5.png"></p>
+<p>As you can see, these 2 TextBlock lines with different FontSize overlap each other in the UI</p>
+<p>Hold on, why would I need this capability of the Grid? I don’t need any controls overlapping each other in my app.</p>
+<p>You do: take a look at the picture below</p>
+<p><img src="/images/2013/11/112213_0144_windowsphon6.png"></p>
+<p>The Windows logo sits underneath, the Hello world text floats on top — pretty nice, isn’t it. I’m sure you will find plenty of even nicer ways to take advantage of this Grid capability</p>
+<h2 id="1-1-Grid-ColumnDefinition-and-Grid-RowDefinition"><a href="#1-1-Grid-ColumnDefinition-and-Grid-RowDefinition" class="headerlink" title="1.1. Grid.ColumnDefinition and Grid.RowDefinition"></a>1.1. Grid.ColumnDefinition and Grid.RowDefinition</h2><p>As shown in the comparison table above, the Grid Control can split the space inside it into several rows and columns</p>
+<p><img src="/images/2013/11/112213_0144_windowsphon7.png"></p>
+<p>Grid.RowDefinition is the tag that defines how the Grid is split into rows. RowDefinition comes with the Height property. The numbers in the Height property are the Pixels that Row is defined with. The list of Rows is numbered starting from 0</p>
+<p>For the child controls inside the Grid, we declare which row it belongs to by adding the property Grid.Row&#x3D;”row index”</p>
+<p>And here is the UI</p>
+<p><img src="/images/2013/11/112213_0144_windowsphon8.png"></p>
+<p>The same goes for ColumnDefinition</p>
+<p><img src="/images/2013/11/112213_0144_windowsphon9.png"></p>
+<p>Let’s recap a bit. In the Width property of ColumnDefinition or the Height property of RowDefinition, you will notice that besides setting a number, we can also set it to “Auto” or “*“. What is the difference between those settings?</p>
+<h3 id="1-1-1-Fixed-Size"><a href="#1-1-1-Fixed-Size" class="headerlink" title="1.1.1. Fixed Size"></a>1.1.1. Fixed Size</h3><p>Fixed Size is a number. As you see in the picture above, we have 3 columns: column 0 &#x3D; 60 pixels, column 1 &#x3D; 70 pixels, column 2 &#x3D; 150 pixels</p>
+<p>That means no matter what you do to the UI, we always have 3 columns with those 3 “measurements”.</p>
+<p>What happens when you make the screen bigger — for Windows Phone, when you have a device with a much higher resolution?</p>
+<p>For WPF and Silverlight apps, the screen size is not fixed in advance, so when it grows, the 3 columns with those measurements stay exactly the same. Which means you get a very wide black area on the right and 3 columns crammed together on the left</p>
+<p>For Windows Phone, according to some MSDN documentation, these 3 columns keep their position — your app is simply scaled up to the device’s resolution.</p>
+<h3 id="1-1-2-Auto-Size"><a href="#1-1-2-Auto-Size" class="headerlink" title="1.1.2. Auto Size"></a>1.1.2. Auto Size</h3><p>For an Auto column we get something different. Try changing the first column to Auto and you will see it clearly.</p>
+<p>The first column grew to exactly the width of the text inside it, didn’t it? That is what Auto Size is for.</p>
+<p>Auto lets you create a column whose width matches the content inside it. But be careful: when the content is too long, the column grows automatically and sometimes runs past the device screen</p>
+<h3 id="1-1-3-Star-Size"><a href="#1-1-3-Star-Size" class="headerlink" title="1.1.3. Star Size"></a>1.1.3. Star Size</h3><p>Star Size is a fun one. Let’s have some fun: create a whole bunch of child Grids inside a big grid and see what happens</p>
+<p><img src="https://farm6.staticflickr.com/5488/10986643416_2fe9f2c287_o.png"></p>
+<p>The first 3 columns each have a fixed size &#x3D; 50 pixels</p>
+<p>The 4th column has Width &#x3D; “*“ &#x3D;&gt; the 4th column takes up all the remaining width.</p>
+<p>Now let’s change the code a little; more interesting things await you</p>
+<p><img src="https://farm4.staticflickr.com/3720/10986785764_6181e246a7_o.png"></p>
+<p>A number in front of the * means shares. 1 + 2 + 3 + 4 &#x3D; 10 shares, so the first column takes 1&#x2F;10, the 2nd takes 2&#x2F;10, the 3rd takes 3&#x2F;10 and the 4th takes 4&#x2F;10. No matter how high your device’s resolution is, or what size the parent Grid has, the percentage each column takes stays the same. Great, isn’t it</p>
+<h2 id="1-2-Nested-Grid-–-A-“Gridception”-3"><a href="#1-2-Nested-Grid-–-A-“Gridception”-3" class="headerlink" title="1.2. Nested Grid – A “Gridception” :3"></a>1.2. Nested Grid – A “Gridception” :3</h2><p>Let’s have some fun: create a whole bunch of child Grids inside a big grid and see what happens</p>
+<p><img src="/images/2013/11/112213_0144_windowsphon10.png"></p>
+<p>Blindingly colorful. As you can see, a Grid can hold many more Grids inside it, and those child Grids can hold even more child Grids. This is unlimited as long as your device can still render the picture. But I bet you never need more than 5 layers of Grid</p>
+<h1 id="2-StackPanel"><a href="#2-StackPanel" class="headerlink" title="2. StackPanel"></a>2. StackPanel</h1><p>The StackPanel is quite similar to the Grid in that it can hold many other controls inside it, but the stackpanel cannot be split into rows and columns</p>
+<p>Change it as follows</p>
+<p><img src="/images/2013/11/112213_0144_windowsphon11.png"></p>
+<p>Hold on, where did all the colored Grids go :(</p>
+<p>Let’s go back to the nature of the StackPanel</p>
+<h2 id="2-1-The-nature-of-the-StackPanel"><a href="#2-1-The-nature-of-the-StackPanel" class="headerlink" title="2.1. The nature of the StackPanel"></a>2.1. The nature of the StackPanel</h2><p>By default, the StackPanel’s width &#x2F; height is exactly the size of the content inside it.</p>
+<p>So the 4 Grids above have no size at all, meaning they get the default size. If those 4 Grids sat inside a big Grid, they would automatically expand to fill the parent Grid. But inside a StackPanel, these 4 Grids shrink down to 0.</p>
+<p>By setting a size on each Grid, we see the magic happen</p>
+<p><img src="https://farm8.staticflickr.com/7406/10986838364_70a4e51924_o.png"></p>
+<p>Our 4 Grids now show up, stacked vertically. Now add the property Orientation&#x3D;”Horizontal” to the StackPanel and change Height to Width</p>
+<p><img src="https://farm4.staticflickr.com/3737/10986918494_709849b7f9_o.png"></p>
+<p>So we can see the StackPanel shrinks as much as possible along its main direction, and expands to fill the parent control along the other one.</p>
+<h2 id="2-2-Showing-a-StackPanel-that-runs-past-the-screen"><a href="#2-2-Showing-a-StackPanel-that-runs-past-the-screen" class="headerlink" title="2.2. Showing a StackPanel that runs past the screen"></a>2.2. Showing a StackPanel that runs past the screen</h2><p><img src="https://farm4.staticflickr.com/3795/10986793265_e22218b72b_o.png"></p>
+<p>I am selecting an object that sits outside the screen.</p>
+<p>Adding a ScrollViewer solves the problem</p>
+<p><img src="https://farm8.staticflickr.com/7410/10987169593_dbaab3425c_o.png"></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="reward-container">
+  <div>Buy me a coffee</div>
+  <button>
+    Donate
+  </button>
+  <div class="post-reward">
+      <div>
+        <img src="/images/theme/paypal.png" alt="Hunter Tran PayPal">
+        <span>PayPal</span>
+      </div>
+
+  </div>
+</div>
+
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>Post author:  </strong>Hunter Tran
+  </li>
+  <li class="post-copyright-link">
+      <strong>Post link: </strong>
+      <a href="https://huntertran.github.io/blog/2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/" title="[Basic for Absolute Beginner] - [Part 1] - Layout with XAML">https://huntertran.github.io/blog/2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+  </li>
+</ul>
+</div>
+
+          <div class="followme">
+  <span>Welcome to my other publishing channels</span>
+
+  <div class="social-list">
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="https://twitter.com/huntertrantuan">
+            <span class="icon">
+              <i class="fab fa-twitter"></i>
+            </span>
+
+            <span class="label">Twitter</span>
+          </a>
+      </div>
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+      </div>
+  </div>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/auto/" rel="tag"># auto</a>
+              <a href="/tags/column/" rel="tag"># column</a>
+              <a href="/tags/columndefinition/" rel="tag"># columndefinition</a>
+              <a href="/tags/grid/" rel="tag"># grid</a>
+              <a href="/tags/stackpanel/" rel="tag"># stackpanel</a>
+              <a href="/tags/star-size/" rel="tag"># star size</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2013/11/11/visual-studio-nuget-the-magician/" rel="prev" title="[Visual Studio] NUGET the Magician">
+                  <i class="fa fa-angle-left"></i> [Visual Studio] NUGET the Magician
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2013/12/14/beginning-with-imagine-cup-2014/" rel="next" title="14-12-2013 – Beginning with Imagine Cup 2014">
+                  14-12-2013 – Beginning with Imagine Cup 2014 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+      <div class="tabs tabs-comment">
+        <ul class="nav-tabs">
+            <li class="tab"><a href="#comment-disqus">disqus</a></li>
+            <li class="tab"><a href="#comment-utterances">utterances</a></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane disqus" id="comment-disqus">
+              
+  <div class="comments" id="disqus_thread">
+    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+  </div>
+  
+            </div>
+            <div class="tab-pane utterances" id="comment-utterances">
+              <div class="comments utterances-container"></div>
+            </div>
+        </div>
+      </div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2011 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Hunter Tran</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"huntertran-blog","count":true,"i18n":{"disqus":"disqus"}}</script>
+<script src="/js/third-party/comments/disqus.js" defer></script>
+<script class="next-config" data-name="utterances" type="application/json">{"enable":true,"repo":"huntertran/huntertran-blog-comments","issue_term":"pathname","theme":"github-dark"}</script>
+<script src="/js/third-party/comments/utterances.js" defer></script>
+<script>
+  document.querySelectorAll('.menu-item a[href="/tools/"]').forEach(function(el) {
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener');
+  });
+</script>
+
+</body>
+</html>

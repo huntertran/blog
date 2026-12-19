@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.1">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/theme/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/theme/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/theme/avatar.png" color="#222">
+  <meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+  <meta name="yandex-verification" content="92d8d8e521a054f7">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"huntertran.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":false,"codeblock":{"theme":{"light":"default","dark":"github-dark"},"prism":{"light":"prism-vsc-dark-plus","dark":"prism-vsc-dark-plus"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":true,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="For English version: [ASPNET Core 2] – Middleware Sometimes you get an awkward request: write Hello world in ASP.NET Dead easy: dotnet new mvc, then edit Views&#x2F;Home&#x2F;Index.cshtml so it returns one line">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[ASPNET Core 2] – Middleware">
+<meta property="og:url" content="https://huntertran.github.io/blog/2018/06/12/aspnet-core-2-middleware/">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:description" content="For English version: [ASPNET Core 2] – Middleware Sometimes you get an awkward request: write Hello world in ASP.NET Dead easy: dotnet new mvc, then edit Views&#x2F;Home&#x2F;Index.cshtml so it returns one line">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/1751/27794903017_13f284ce64_o.jpg">
+<meta property="article:published_time" content="2018-06-12T04:18:39.000Z">
+<meta property="article:modified_time" content="2026-12-19T18:58:36.364Z">
+<meta property="article:author" content="Hunter Tran">
+<meta property="article:tag" content="programming, tech, computer tips, .net, c#">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://huntertran.github.io/images/flickr/1751/27794903017_13f284ce64_o.jpg">
+
+
+<link rel="canonical" href="https://huntertran.github.io/blog/2018/06/12/aspnet-core-2-middleware/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://huntertran.github.io/blog/2018/06/12/aspnet-core-2-middleware/","path":"2018/06/12/aspnet-core-2-middleware/","title":"[ASPNET Core 2] – Middleware"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>[ASPNET Core 2] – Middleware | Hunter Tran's Blog</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-174401878-1"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"UA-174401878-1","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script size="300" alpha="0.6" zIndex="-1" src="https://cdn.jsdelivr.net/npm/ribbon.js@1.0.2/dist/ribbon.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js" integrity="sha256-bKrTFt2ZHyT4AE4LnBnAVctYKf9l6XP77kBvltgbjn4=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha256-AjM0J5XIbiB590BrznLEgZGLnOQWrt62s3BEq65Q/I0=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha256-9cmf7tcLdXpKsPi/2AWE93PbZpTp4M4tqzFk+lWomjU=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@next-theme/pjax@0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+<script src="/js/comments.js" defer></script><script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.5.0/dist/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"none","js":{"url":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Hunter Tran's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Hunter Tran's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">Share to be shared</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-tools"><a href="/tools/" rel="section"><i class="fa fa-toolbox fa-fw"></i>Tools</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-What-is-middleware"><span class="nav-text">1. What is middleware</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-The-kinds-of-middleware"><span class="nav-text">2. The kinds of middleware</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Compared-with-the-ancient-ASP-NET-MVC5"><span class="nav-text">Compared with the ancient ASP.NET MVC5</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-Default-middleware"><span class="nav-text">3. Default middleware</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#4-Writing-a-middleware"><span class="nav-text">4. Writing a middleware</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#4-1-Using-a-delegate"><span class="nav-text">4.1. Using a delegate</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-2-Using-your-own-class"><span class="nav-text">4.2. Using your own class</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#notes-when-using-Dependency-Injection"><span class="nav-text">notes when using Dependency Injection</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Hunter Tran"
+      src="/images/theme/avatar.png">
+  <p class="site-author-name" itemprop="name">Hunter Tran</p>
+  <div class="site-description" itemprop="description">Programming, technologies, computer tips and life thoughts</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">133</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">29</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">240</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/huntertran" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;huntertran" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/huntertrantuan" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;huntertrantuan" rel="noopener me" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://stackoverflow.com/users/4506315/tuan-tran" title="StackOverflow → https:&#x2F;&#x2F;stackoverflow.com&#x2F;users&#x2F;4506315&#x2F;tuan-tran" rel="noopener me" target="_blank"><i class="fab fa-stack-overflow fa-fw"></i>StackOverflow</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://huntertran.github.io/blog/2018/06/12/aspnet-core-2-middleware/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/theme/avatar.png">
+      <meta itemprop="name" content="Hunter Tran">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Hunter Tran's Blog">
+      <meta itemprop="description" content="Programming, technologies, computer tips and life thoughts">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="[ASPNET Core 2] – Middleware | Hunter Tran's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          [ASPNET Core 2] – Middleware<a href="https://github.com/huntertran/blog/edit/master/source/_posts/20180612-aspnet-core-2-middleware.md" class="post-edit-link" title="Edit this post" rel="noopener" target="_blank"><i class="fa fa-pen-nib"></i></a>
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2018-06-12 00:18:39" itemprop="dateCreated datePublished" datetime="2018-06-12T00:18:39-04:00">2018-06-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-19 13:58:36" itemprop="dateModified" datetime="2026-12-19T13:58:36-05:00">2026-12-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/CSharp/" itemprop="url" rel="index"><span itemprop="name">CSharp</span></a>
+        </span>
+          , 
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/CSharp/ASP-NET/" itemprop="url" rel="index"><span itemprop="name">ASP.NET</span></a>
+        </span>
+    </span>
+
+  
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Disqus: </span>
+    
+    <a title="disqus" href="/2018/06/12/aspnet-core-2-middleware/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2018/06/12/aspnet-core-2-middleware/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>For English version: <a target="_blank" rel="noopener" href="https://tuanmsp.wordpress.com/2018/06/08/aspnet-core-2-middleware/">[ASPNET Core 2] – Middleware</a></p>
+<p>Sometimes you get an awkward request: write Hello world in ASP.NET</p>
+<p>Dead easy: <code>dotnet new mvc</code>, then edit <code>Views/Home/Index.cshtml</code> so it returns one line</p>
+<pre><code class="highlight html"><span class="tag">&lt;<span class="name">p</span>&gt;</span>hello world<span class="tag">&lt;/<span class="name">p</span>&gt;</span></code></pre>
+
+<p>Done, right? There is another way :D</p>
+<span id="more"></span>
+
+<!-- TOC -->
+
+<ul>
+<li><a href="#1-what-is-middleware">1. What is middleware</a></li>
+<li><a href="#2-the-kinds-of-middleware">2. The kinds of middleware</a><ul>
+<li><a href="#21---compared-with-the-ancient-aspnet-mvc5">2.1. &gt; ## Compared with the ancient ASP.NET MVC5</a></li>
+</ul>
+</li>
+<li><a href="#3-default-middleware">3. Default middleware</a></li>
+<li><a href="#4-writing-a-middleware">4. Writing a middleware</a><ul>
+<li><a href="#41-using-a-delegate">4.1. Using a delegate</a></li>
+<li><a href="#42-using-your-own-class">4.2. Using your own class</a></li>
+<li><a href="#43-notes-when-using-dependency-injection">4.3. notes when using Dependency Injection</a></li>
+</ul>
+</li>
+</ul>
+<!-- /TOC -->
+
+<h1 id="1-What-is-middleware"><a href="#1-What-is-middleware" class="headerlink" title="1. What is middleware"></a>1. What is middleware</h1><p><a id="markdown-middleware-l%C3%A0-gi%E1%BB%81" name="middleware-l%C3%A0-gi%E1%BB%81"></a></p>
+<p>Imagine your asp.net app is a water pipe. Data is the water. The water at the start of the pipe (the request) is as dirty as the Nhiêu Lộc canal. You want the water at the end of the pipe (the response) to be as clean as Lavie mineral water. There must be some filter in the middle of the pipe, right? Middleware is exactly that filter. It plugs into the app to handle requests and responses</p>
+<p><img src="/images/flickr/1751/27794903017_13f284ce64_o.jpg" alt="middleware"></p>
+<blockquote>
+<p>middleware can decide whether to pass the request it handled on to the next middleware or not. When it cuts things off and passes nothing on, we call that a <code>short-circuit</code></p>
+</blockquote>
+<h1 id="2-The-kinds-of-middleware"><a href="#2-The-kinds-of-middleware" class="headerlink" title="2. The kinds of middleware"></a>2. The kinds of middleware</h1><p><a id="markdown-c%C3%A1c-lo%E1%BA%A1i-middleware" name="c%C3%A1c-lo%E1%BA%A1i-middleware"></a></p>
+<p>There are 3 kinds of middleware, classified by how you implement it</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Can short-circuit</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Use</td>
+<td>Yes</td>
+<td>Short-circuiting a request<br>Logic that produces a response</td>
+</tr>
+<tr>
+<td>Run</td>
+<td>No</td>
+<td>Ending the pipeline</td>
+</tr>
+<tr>
+<td>Map<br>MapWhen</td>
+<td>No</td>
+<td>Branching the pipeline based on the request path<br>MapWhen branches based on a condition<br>Supports Nesting (multi-level branching)</td>
+</tr>
+</tbody></table>
+<blockquote>
+<h2 id="Compared-with-the-ancient-ASP-NET-MVC5"><a href="#Compared-with-the-ancient-ASP-NET-MVC5" class="headerlink" title="Compared with the ancient ASP.NET MVC5"></a>Compared with the ancient ASP.NET MVC5</h2><p><a id="markdown-%3E-%23%23-so-s%C3%A1nh-v%E1%BB%9Bi-%C4%91%E1%BB%93-c%E1%BB%95-asp.net-mvc5" name="%3E-%23%23-so-s%C3%A1nh-v%E1%BB%9Bi-%C4%91%E1%BB%93-c%E1%BB%95-asp.net-mvc5"></a></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>ASP.NET MVC5</th>
+<th>ASP.NET Core 2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The concept</td>
+<td>HTTP Handlers<br><br>HTTP Modules</td>
+<td>middleware</td>
+</tr>
+<tr>
+<td>How is it chosen?</td>
+<td>HTTP Handlers &#x3D;&gt; based on the filename extension<br><br>HTTP Modules &#x3D;&gt; hooked into the life cycle using events</td>
+<td>Defined in a specific order with specific keywords<br><br>Run &#x3D;&gt; ends the pipeline<br><br>Use &#x3D;&gt; short-circuits and handles logic<br><br>Map &#x3D;&gt; branches based on the path</td>
+</tr>
+<tr>
+<td>Easy to use?</td>
+<td>Requires a deep understanding of the ASP.NET life-cycle<br><br>Hard to use because many modules can hook into the same event</td>
+<td>Requires a specific order<br><br>Only 1 pipeline, easy to understand&#x2F;use&#x2F;debug</td>
+</tr>
+</tbody></table>
+<h1 id="3-Default-middleware"><a href="#3-Default-middleware" class="headerlink" title="3. Default middleware"></a>3. Default middleware</h1><p><a id="markdown-default-middleware" name="default-middleware"></a></p>
+<p>When you create a new asp.net core project, the .net cli adds a few middlewares for you</p>
+<ol>
+<li>Exception Handler: handles exceptions from the middlewares below it</li>
+<li>Static Files: returns files in wwwroots</li>
+<li>Mvc: routes requests to the actions in the controllers</li>
+</ol>
+<p>here’s the source code:</p>
+<pre><code class="highlight csharp"><span class="function"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title">Configure</span>(<span class="params">IApplicationBuilder app, IHostingEnvironment env</span>)</span>
+&#123;
+    <span class="keyword">if</span> (env.IsDevelopment())
+    &#123;
+        app.UseDeveloperExceptionPage();
+    &#125;
+    <span class="keyword">else</span>
+    &#123;
+        app.UseExceptionHandler(<span class="string">&quot;/Error/500&quot;</span>);
+    &#125;
+ 
+    app.UseStaticFiles();
+    app.UseAuthentication();
+    app.UseSession();
+ 
+    <span class="keyword">if</span> (!env.IsDevelopment())
+    &#123;
+        app.UseMiddleware&lt;ErrorHandlingMiddleware&gt;();
+    &#125;
+ 
+    app.UseMvc(routes =&gt;
+    &#123;
+        routes.MapRoute(
+            name: <span class="string">&quot;default&quot;</span>,
+            template: <span class="string">&quot;&#123;controller=Home&#125;/&#123;action=Index&#125;/&#123;id?&#125;&quot;</span>);
+    &#125;);
+&#125;</code></pre>
+
+<p><a target="_blank" rel="noopener" href="https://docs.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-2.1&tabs=aspnetcore2x#built-in-middleware">Here</a> is the list of built-in middlewares</p>
+<h1 id="4-Writing-a-middleware"><a href="#4-Writing-a-middleware" class="headerlink" title="4. Writing a middleware"></a>4. Writing a middleware</h1><p><a id="markdown-vi%E1%BA%BFt-m%E1%BB%99t-middleware" name="vi%E1%BA%BFt-m%E1%BB%99t-middleware"></a></p>
+<h2 id="4-1-Using-a-delegate"><a href="#4-1-Using-a-delegate" class="headerlink" title="4.1. Using a delegate"></a>4.1. Using a delegate</h2><p><a id="markdown-d%C3%B9ng-delegate" name="d%C3%B9ng-delegate"></a></p>
+<p>add code to <code>Startup.cs</code>, the <code>Configure</code> method</p>
+<pre><code class="highlight csharp">app.Use((context, next) =&gt;
+&#123;
+    <span class="keyword">var</span> cultureQuery = context.Request.Query[<span class="string">&quot;culture&quot;</span>];
+    <span class="keyword">if</span> (!<span class="built_in">string</span>.IsNullOrWhiteSpace(cultureQuery))
+    &#123;
+        <span class="keyword">var</span> culture = <span class="keyword">new</span> CultureInfo(cultureQuery);
+        CultureInfo.CurrentCulture = culture;
+        CultureInfo.CurrentUICulture = culture;
+    &#125;
+    <span class="comment">// Call the next delegate/middleware in the pipeline</span>
+    <span class="keyword">return</span> next();
+&#125;);</code></pre>
+
+
+<h2 id="4-2-Using-your-own-class"><a href="#4-2-Using-your-own-class" class="headerlink" title="4.2. Using your own class"></a>4.2. Using your own class</h2><p><a id="markdown-x%C3%A0i-class-ri%C3%AAng" name="x%C3%A0i-class-ri%C3%AAng"></a></p>
+<p>more complicated, but more flexible in return. First, the code for the middleware </p>
+<pre><code class="highlight csharp"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title">RequestCultureMiddleware</span>
+&#123;
+    <span class="keyword">private</span> <span class="keyword">readonly</span> RequestDelegate _next;
+    <span class="function"><span class="keyword">public</span> <span class="title">RequestCultureMiddleware</span>(<span class="params">RequestDelegate next</span>)</span> &#123; _next =next; &#125;
+    <span class="function"><span class="keyword">public</span> Task <span class="title">InvokeAsync</span>(<span class="params">HttpContext context</span>)</span>
+    &#123;
+        <span class="keyword">var</span> cultureQuery = context.Request.Query[<span class="string">&quot;culture&quot;</span>];
+        <span class="keyword">if</span> (!<span class="built_in">string</span>.IsNullOrWhiteSpace(cultureQuery))
+        &#123;
+            <span class="keyword">var</span> culture = <span class="keyword">new</span> CultureInfo(cultureQuery);
+            CultureInfo.CurrentCulture = culture;
+            CultureInfo.CurrentUICulture = culture;
+        &#125;
+        <span class="comment">// Call the next delegate/middleware in the pipeline</span>
+        <span class="keyword">return</span> <span class="keyword">this</span>._next(context);
+    &#125;
+&#125;</code></pre>
+<p> then the code for the extension so you can use that middleware in the <code>Configure</code> method </p>
+<pre><code class="highlight csharp"><span class="comment">// Expose through IApplicationBuilder</span>
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">class</span> <span class="title">RequestCultureMiddlewareExtensions</span>
+&#123;
+    <span class="function"><span class="keyword">public</span> <span class="keyword">static</span> IApplicationBuilder <span class="title">UseRequestCulture</span>(<span class="params"><span class="keyword">this</span> IApplicationBuilder builder</span>)</span>
+    &#123;
+        <span class="keyword">return</span> builder.UseMiddleware&lt;RequestCultureMiddleware&gt;();
+    &#125;
+&#125;</code></pre>
+<p> finally, use it in the <code>Configure</code> method </p>
+<pre><code class="highlight csharp"><span class="comment">// Use in Startup.cs =&gt; Configure method</span>
+<span class="function"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title">Configure</span>(<span class="params">IApplicationBuilder app</span>)</span>
+&#123;
+    app.UseRequestCulture();
+    app.Run(<span class="keyword">async</span> (context) =&gt;
+    &#123;
+        <span class="keyword">await</span> context.Response.WriteAsync(<span class="string">$&quot;Hello<span class="subst">&#123;CultureInfo.CurrentCulture.DisplayName&#125;</span>&quot;</span>);
+    &#125;);
+&#125;</code></pre>
+
+
+<h2 id="notes-when-using-Dependency-Injection"><a href="#notes-when-using-Dependency-Injection" class="headerlink" title="notes when using Dependency Injection"></a>notes when using Dependency Injection</h2><p><a id="markdown-ghi-ch%C3%BA-khi-x%C3%A0i-dependency-injection" name="ghi-ch%C3%BA-khi-x%C3%A0i-dependency-injection"></a></p>
+<blockquote>
+<p>A <code>Scoped lifetime service</code> must be injected into the Invoke or InvokeAsync method. Injecting a <code>scoped lifetime service</code> through the constructor forces that service into being a singleton</p>
+</blockquote>
+<p>there are 3 lifetimes for a service in asp.net: <code>transient</code>, <code>scoped</code> and <code>singleton</code></p>
+<ul>
+<li><strong>Transient</strong> lifetime services are created every time they are called. This kind fits lightweight, stateless services.</li>
+<li><strong>Scoped</strong> lifetime services are created once per request.</li>
+<li><strong>Singleton</strong> lifetime services are created on the first request (or when ConfigureServices runs, if you create an instance of the service there) and every request after that reuses this instance.</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="reward-container">
+  <div>Buy me a coffee</div>
+  <button>
+    Donate
+  </button>
+  <div class="post-reward">
+      <div>
+        <img src="/images/theme/paypal.png" alt="Hunter Tran PayPal">
+        <span>PayPal</span>
+      </div>
+
+  </div>
+</div>
+
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>Post author:  </strong>Hunter Tran
+  </li>
+  <li class="post-copyright-link">
+      <strong>Post link: </strong>
+      <a href="https://huntertran.github.io/blog/2018/06/12/aspnet-core-2-middleware/" title="[ASPNET Core 2] – Middleware">https://huntertran.github.io/blog/2018/06/12/aspnet-core-2-middleware/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+  </li>
+</ul>
+</div>
+
+          <div class="followme">
+  <span>Welcome to my other publishing channels</span>
+
+  <div class="social-list">
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="https://twitter.com/huntertrantuan">
+            <span class="icon">
+              <i class="fab fa-twitter"></i>
+            </span>
+
+            <span class="label">Twitter</span>
+          </a>
+      </div>
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+      </div>
+  </div>
+</div>
+
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2018/05/09/asp-net-project-structure-package-manager/" rel="prev" title="[ASP.NET] - Project Structure &amp; Package Manager">
+                  <i class="fa fa-angle-left"></i> [ASP.NET] - Project Structure & Package Manager
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2018/06/20/design-pattern-dependency-injection-trong-asp-net-core/" rel="next" title="[Design Pattern] - Dependency Injection trong ASP.NET Core">
+                  [Design Pattern] - Dependency Injection trong ASP.NET Core <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+      <div class="tabs tabs-comment">
+        <ul class="nav-tabs">
+            <li class="tab"><a href="#comment-disqus">disqus</a></li>
+            <li class="tab"><a href="#comment-utterances">utterances</a></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane disqus" id="comment-disqus">
+              
+  <div class="comments" id="disqus_thread">
+    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+  </div>
+  
+            </div>
+            <div class="tab-pane utterances" id="comment-utterances">
+              <div class="comments utterances-container"></div>
+            </div>
+        </div>
+      </div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2011 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Hunter Tran</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"huntertran-blog","count":true,"i18n":{"disqus":"disqus"}}</script>
+<script src="/js/third-party/comments/disqus.js" defer></script>
+<script class="next-config" data-name="utterances" type="application/json">{"enable":true,"repo":"huntertran/huntertran-blog-comments","issue_term":"pathname","theme":"github-dark"}</script>
+<script src="/js/third-party/comments/utterances.js" defer></script>
+<script>
+  document.querySelectorAll('.menu-item a[href="/tools/"]').forEach(function(el) {
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener');
+  });
+</script>
+
+</body>
+</html>

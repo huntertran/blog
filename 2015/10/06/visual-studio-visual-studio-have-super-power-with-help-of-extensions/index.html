@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.1">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/theme/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/theme/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/theme/avatar.png" color="#222">
+  <meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+  <meta name="yandex-verification" content="92d8d8e521a054f7">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"huntertran.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":false,"codeblock":{"theme":{"light":"default","dark":"github-dark"},"prism":{"light":"prism-vsc-dark-plus","dark":"prism-vsc-dark-plus"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":true,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="That’s right, you read it correctly. Visual Studio has superhero powers, and here is why I say it does. This post covers tricks, utilities and how to use the extremely nice but fairly little-known fea">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[Visual Studio] Visual Studio have Super Power with help of Extensions">
+<meta property="og:url" content="https://huntertran.github.io/blog/2015/10/06/visual-studio-visual-studio-have-super-power-with-help-of-extensions/">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:description" content="That’s right, you read it correctly. Visual Studio has superhero powers, and here is why I say it does. This post covers tricks, utilities and how to use the extremely nice but fairly little-known fea">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5692/21937216876_1c6c37ee27_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5822/21974855122_55a238a346_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5625/21799037180_ed7ddb0910_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/756/21975015462_1b21541615_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/568/21799451878_dcd4f58000_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5759/21987321125_8800ff4578_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5835/21997218621_deb4160238_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5617/21961282096_1aeb6374f4_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/757/21799838418_c2efe59d5b_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5781/21800801089_3c639bb3b0_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/652/21975514002_75edfe0026_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/677/21799893208_38cf1e1de1_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5702/21364996524_5d4864b173_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5806/21365175364_bd9f5fd1ff_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/670/21975835712_8937950fbf_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/608/21988308215_a65b97951d_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5747/21367253303_a2908587db_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5673/21365647334_beb81dc63a_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/592/21365674894_e92e09147e_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/656/21800814760_9f5904c298_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5774/21367460363_e9ae701a09_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5683/21962745436_65d58e77a8_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/708/21976791272_ee5c4dda71_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5683/21963312926_2d5fb88a26_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5750/21801691668_e341198c6a_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/759/21801774968_c0b7347871_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/574/21989659205_849101bec2_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/685/21990196465_9187c0695b_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5782/21367559744_f92258543e_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/754/21990346995_70aa6b546e_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/590/21369345023_260fea1079_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5799/21803058558_994e9e1edc_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/5724/21804181309_0c316434c3_o.png">
+<meta property="article:published_time" content="2015-10-06T11:07:30.000Z">
+<meta property="article:modified_time" content="2026-12-19T18:58:36.362Z">
+<meta property="article:author" content="Hunter Tran">
+<meta property="article:tag" content="CSharp">
+<meta property="article:tag" content="Visual Studio">
+<meta property="article:tag" content="app">
+<meta property="article:tag" content="hero">
+<meta property="article:tag" content="indent">
+<meta property="article:tag" content="resharper">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://huntertran.github.io/images/flickr/5692/21937216876_1c6c37ee27_o.png">
+
+
+<link rel="canonical" href="https://huntertran.github.io/blog/2015/10/06/visual-studio-visual-studio-have-super-power-with-help-of-extensions/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://huntertran.github.io/blog/2015/10/06/visual-studio-visual-studio-have-super-power-with-help-of-extensions/","path":"2015/10/06/visual-studio-visual-studio-have-super-power-with-help-of-extensions/","title":"[Visual Studio] Visual Studio have Super Power with help of Extensions"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>[Visual Studio] Visual Studio have Super Power with help of Extensions | Hunter Tran's Blog</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-174401878-1"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"UA-174401878-1","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script size="300" alpha="0.6" zIndex="-1" src="https://cdn.jsdelivr.net/npm/ribbon.js@1.0.2/dist/ribbon.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js" integrity="sha256-bKrTFt2ZHyT4AE4LnBnAVctYKf9l6XP77kBvltgbjn4=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha256-AjM0J5XIbiB590BrznLEgZGLnOQWrt62s3BEq65Q/I0=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha256-9cmf7tcLdXpKsPi/2AWE93PbZpTp4M4tqzFk+lWomjU=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@next-theme/pjax@0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+<script src="/js/comments.js" defer></script><script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.5.0/dist/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"none","js":{"url":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Hunter Tran's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Hunter Tran's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">Share to be shared</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-tools"><a href="/tools/" rel="section"><i class="fa fa-toolbox fa-fw"></i>Tools</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-Super-Power-1-JetBrains-ReSharper"><span class="nav-text">1. Super Power 1: JetBrains ReSharper</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-1-If-you-are-a-student"><span class="nav-text">1.1. If you are a student</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1-3-Installation"><span class="nav-text">1.3. Installation</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1-4-The-wonderful-features"><span class="nav-text">1.4. The wonderful features</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-4-1-Code-analysis"><span class="nav-text">1.4.1. Code analysis</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-4-2-Removing-redundant-code"><span class="nav-text">1.4.2. Removing redundant code</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-4-3-Standards-compliant-code"><span class="nav-text">1.4.3. Standards-compliant code</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-4-4-Auto-completing-code-while-you-type"><span class="nav-text">1.4.4. Auto-completing code while you type</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-4-5-Shortening-code"><span class="nav-text">1.4.5. Shortening code</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-4-6-Generating-code"><span class="nav-text">1.4.6. Generating code</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-4-7-Code-Generation"><span class="nav-text">1.4.7. Code Generation</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-4-8-Renaming-classes-%E2%80%93-methods-%E2%80%93-functions-and-so-on-and-so-forth"><span class="nav-text">1.4.8. Renaming classes – methods – functions, and so on and so forth</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-4-9-Moving-a-string-into-the-Resource"><span class="nav-text">1.4.9. Moving a string into the Resource</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-Super-Power-2-XAML-Styler"><span class="nav-text">2. Super Power 2: XAML Styler</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#2-1-Installation"><span class="nav-text">2.1. Installation</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-2-Configuring-the-properties"><span class="nav-text">2.2. Configuring the properties</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-3-Usage"><span class="nav-text">2.3. Usage</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-Super-Power-3-Indent-Guide-and-C-Outline"><span class="nav-text">3. Super Power 3: Indent Guide and C# Outline</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#3-1-Indent-Guide"><span class="nav-text">3.1. Indent Guide</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-2-C-Outline"><span class="nav-text">3.2. C# Outline</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Hunter Tran"
+      src="/images/theme/avatar.png">
+  <p class="site-author-name" itemprop="name">Hunter Tran</p>
+  <div class="site-description" itemprop="description">Programming, technologies, computer tips and life thoughts</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">133</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">29</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">240</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/huntertran" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;huntertran" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/huntertrantuan" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;huntertrantuan" rel="noopener me" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://stackoverflow.com/users/4506315/tuan-tran" title="StackOverflow → https:&#x2F;&#x2F;stackoverflow.com&#x2F;users&#x2F;4506315&#x2F;tuan-tran" rel="noopener me" target="_blank"><i class="fab fa-stack-overflow fa-fw"></i>StackOverflow</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://huntertran.github.io/blog/2015/10/06/visual-studio-visual-studio-have-super-power-with-help-of-extensions/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/theme/avatar.png">
+      <meta itemprop="name" content="Hunter Tran">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Hunter Tran's Blog">
+      <meta itemprop="description" content="Programming, technologies, computer tips and life thoughts">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="[Visual Studio] Visual Studio have Super Power with help of Extensions | Hunter Tran's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          [Visual Studio] Visual Studio have Super Power with help of Extensions<a href="https://github.com/huntertran/blog/edit/master/source/_posts/20151006-visual-studio-visual-studio-have-super-power-with-help-of-extensions.md" class="post-edit-link" title="Edit this post" rel="noopener" target="_blank"><i class="fa fa-pen-nib"></i></a>
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2015-10-06 07:07:30" itemprop="dateCreated datePublished" datetime="2015-10-06T07:07:30-04:00">2015-10-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-19 13:58:36" itemprop="dateModified" datetime="2026-12-19T13:58:36-05:00">2026-12-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/uncategorized/" itemprop="url" rel="index"><span itemprop="name">uncategorized</span></a>
+        </span>
+    </span>
+
+  
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Disqus: </span>
+    
+    <a title="disqus" href="/2015/10/06/visual-studio-visual-studio-have-super-power-with-help-of-extensions/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2015/10/06/visual-studio-visual-studio-have-super-power-with-help-of-extensions/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>That’s right, you read it correctly. Visual Studio has superhero powers, and here is why I say it does.</p>
+<p>This post covers tricks, utilities and how to use the extremely nice but fairly little-known features of Visual Studio.</p>
+<span id="more"></span>
+
+<h1 id="1-Super-Power-1-JetBrains-ReSharper"><a href="#1-Super-Power-1-JetBrains-ReSharper" class="headerlink" title="1. Super Power 1: JetBrains ReSharper"></a>1. Super Power 1: JetBrains ReSharper</h1><p>ReSharper is a monstrously powerful extension from JetBrains. It takes on the job of cleaning up and dressing your code so it reads like poetry, boosting your productivity, improving maintainability and making code more reusable across different projects. Don’t believe me? Take a look at <a href="#_The_features">1.4. The features</a></p>
+<h2 id="1-1-If-you-are-a-student"><a href="#1-1-If-you-are-a-student" class="headerlink" title="1.1. If you are a student"></a>1.1. If you are a student</h2><p>JetBrains ReSharper is free for students (they give away all their other products for free too). However, this free program is hidden pretty well on their home page.</p>
+<ul>
+<li>Go to this link: <a target="_blank" rel="noopener" href="https://www.jetbrains.com/student/">https://www.jetbrains.com/student/</a></li>
+<li>Hit Apply Now further down</li>
+<li>You have several options for proving you’re a student. The easiest: use an email ending in .edu</li>
+</ul>
+<p><img src="/images/flickr/5692/21937216876_1c6c37ee27_o.png"></p>
+<pre><code>You can also use an international student card or documentation (which takes a bit longer)
+</code></pre>
+<ul>
+<li>An email is sent to you with instructions for the next steps</li>
+</ul>
+<h2 id="1-3-Installation"><a href="#1-3-Installation" class="headerlink" title="1.3. Installation"></a>1.3. Installation</h2><p>Once you have the license, go ahead and install it. The installer is a bit over 100 MB. Close Visual Studio before installing.</p>
+<p>After installing, open Visual Studio and you’ll see plenty of differences</p>
+<h2 id="1-4-The-wonderful-features"><a href="#1-4-The-wonderful-features" class="headerlink" title="1.4. The wonderful features"></a>1.4. The wonderful features</h2><h3 id="1-4-1-Code-analysis"><a href="#1-4-1-Code-analysis" class="headerlink" title="1.4.1. Code analysis"></a>1.4.1. Code analysis</h3><p>When you open a .cs file, ReSharper automatically analyzes the code in it and gives you sensible suggestions.</p>
+<p>Look to the right and you’ll see the default scroll bar “decorated” with yellow, red and green marks all over. Those mark the “problematic” code.</p>
+<p><img src="/images/flickr/5822/21974855122_55a238a346_o.png"></p>
+<p>The vertical marks:</p>
+<ul>
+<li>Green: code that has been saved</li>
+<li>Yellow: code that was just edited or added and not saved yet</li>
+</ul>
+<p>The horizontal marks:</p>
+<ul>
+<li>Orange: redundant code</li>
+<li>Red: broken code</li>
+<li>Green: code that can be shortened</li>
+</ul>
+<h3 id="1-4-2-Removing-redundant-code"><a href="#1-4-2-Removing-redundant-code" class="headerlink" title="1.4.2. Removing redundant code"></a>1.4.2. Removing redundant code</h3><p>Click one of the orange marks</p>
+<p><img src="/images/flickr/5625/21799037180_ed7ddb0910_o.png"></p>
+<p>The cursor jumps straight to the spot where the problematic code is</p>
+<p>Click the light bulb icon &gt; pick the first line to fix the issue (in most cases the first suggestion is the most sensible one)</p>
+<p><img src="/images/flickr/756/21975015462_1b21541615_o.png"></p>
+<p>As in the picture above, the “this.” qualifier is redundant. ReSharper helps you remove this redundant “this”.</p>
+<blockquote>
+<p>You can also do this removal in bulk. Click the small arrow next to the first line to see more options.</p>
+</blockquote>
+<p><img src="/images/flickr/568/21799451878_dcd4f58000_o.png"></p>
+<blockquote>
+<p>You can also try the 2nd suggestion: remove all redundant code in this file. You can click the arrow next to it to see more options</p>
+<p>Visual Studio 2015 and later also has a few similar suggestions.</p>
+</blockquote>
+<p>Point at the light bulb right below the code &gt; Show potential fixes</p>
+<p><img src="/images/flickr/5759/21987321125_8800ff4578_o.png"></p>
+<p>Personally I find ReSharper’s approach more modern and easier to read.</p>
+<h3 id="1-4-3-Standards-compliant-code"><a href="#1-4-3-Standards-compliant-code" class="headerlink" title="1.4.3. Standards-compliant code"></a>1.4.3. Standards-compliant code</h3><p>ReSharper helps you write code that follows the standards, shortens code, replaces it with easier-to-understand code, and so on and so forth</p>
+<h3 id="1-4-4-Auto-completing-code-while-you-type"><a href="#1-4-4-Auto-completing-code-while-you-type" class="headerlink" title="1.4.4. Auto-completing code while you type"></a>1.4.4. Auto-completing code while you type</h3><p>Say you want to declare a private string variable. You just type as in the picture below and hit “;”</p>
+<p><img src="/images/flickr/5835/21997218621_deb4160238_o.png"></p>
+<p>Say you want to use some method whose namespace you haven’t declared. In Visual Studio you have to type the full method name, then click a few times before Visual adds the namespace for you. With ReSharper you only type part of the method name. Once that method is highlighted in the suggestion list, you just type one of the special characters — a dot, a space, enter — and everything else is done for you.</p>
+<p><img src="/images/flickr/5617/21961282096_1aeb6374f4_o.png"></p>
+<h3 id="1-4-5-Shortening-code"><a href="#1-4-5-Shortening-code" class="headerlink" title="1.4.5. Shortening code"></a>1.4.5. Shortening code</h3><p>Click any green horizontal mark on the scroll bar. The cursor jumps to the line of code that can be shortened.</p>
+<p>The code that can be shortened is underlined in green. Click it &gt; click the light bulb &gt; pick the first suggestion</p>
+<p><img src="/images/flickr/757/21799838418_c2efe59d5b_o.png"></p>
+<p><img src="/images/flickr/5781/21800801089_3c639bb3b0_o.png"></p>
+<p>The result</p>
+<p><img src="/images/flickr/652/21975514002_75edfe0026_o.png"></p>
+<h3 id="1-4-6-Generating-code"><a href="#1-4-6-Generating-code" class="headerlink" title="1.4.6. Generating code"></a>1.4.6. Generating code</h3><p>Create a new model like this</p>
+<p><img src="/images/flickr/677/21799893208_38cf1e1de1_o.png"></p>
+<p>Declare its Interface as “INotifyPropertyChanged” (just type “INotiyPr” then enter and you’re done)</p>
+<p><img src="/images/flickr/5702/21364996524_5d4864b173_o.png"></p>
+<p>After hitting enter, the model is clearly missing a lot of important pieces of INotifyPropertyChanged.</p>
+<p>Click the red light bulb &gt; Implement INotifyPropertyChanged</p>
+<p><img src="/images/flickr/5806/21365175364_bd9f5fd1ff_o.png"></p>
+<p>And the result (the first time you do this, ReSharper asks permission to add a few files to the Properties folder. Just allow it)</p>
+<p><img src="/images/flickr/670/21975835712_8937950fbf_o.png"></p>
+<h3 id="1-4-7-Code-Generation"><a href="#1-4-7-Code-Generation" class="headerlink" title="1.4.7. Code Generation"></a>1.4.7. Code Generation</h3><p>Using TestModel, add a few throwaway variables to test the Code Generation feature</p>
+<p><img src="/images/flickr/608/21988308215_a65b97951d_o.png"></p>
+<p>Go to the ReSharper menu &gt; Edit &gt; Generate Code… (this menu sits in the same row as File – Edit – View - …)</p>
+<p>A small box shows up; pick Properties</p>
+<p><img src="/images/flickr/5747/21367253303_a2908587db_o.png"></p>
+<p>Pick all the fields you want Properties for &gt; also tick Notify On Property Changed (handy for the MVVM pattern) then hit Finish</p>
+<p><img src="/images/flickr/5673/21365647334_beb81dc63a_o.png"></p>
+<p>The result:</p>
+<p><img src="/images/flickr/592/21365674894_e92e09147e_o.png"></p>
+<p>Great, isn’t it?</p>
+<h3 id="1-4-8-Renaming-classes-–-methods-–-functions-and-so-on-and-so-forth"><a href="#1-4-8-Renaming-classes-–-methods-–-functions-and-so-on-and-so-forth" class="headerlink" title="1.4.8. Renaming classes – methods – functions, and so on and so forth"></a>1.4.8. Renaming classes – methods – functions, and so on and so forth</h3><p>ReSharper helps you rename anything, and that new name is applied in every file that uses it. Say this TestModel class is used in 3 files and you want to rename it to NotTestModel: all 3 of those files get the new name.</p>
+<p>Put the cursor on the TestModel class name</p>
+<p>Pick the ReSharper Menu &gt; Refactor &gt; Rename…</p>
+<p><img src="/images/flickr/656/21800814760_9f5904c298_o.png"></p>
+<p>A small dialog shows up</p>
+<p><img src="/images/flickr/5774/21367460363_e9ae701a09_o.png"></p>
+<p>Change the name. If you want the Undo feature, tick the box below and hit Next</p>
+<h3 id="1-4-9-Moving-a-string-into-the-Resource"><a href="#1-4-9-Moving-a-string-into-the-Resource" class="headerlink" title="1.4.9. Moving a string into the Resource"></a>1.4.9. Moving a string into the Resource</h3><p>Those of you building apps with Localization (aka: translating the strings in the app into different languages for different markets) are surely suffering when you have to move string after string into the Resource for translating. Some people do it incrementally, adding strings to the Resource as they go, with the Resource file always open. Others finish the app first and then move each string into the Resource by Copy &gt; Paste, very much by hand</p>
+<p>And then the hero ReSharper appears.</p>
+<p>To move a string into the Resource, put the cursor on that string and pick the ReSharper menu &gt; Refactor &gt; Move…</p>
+<p><img src="/images/flickr/5683/21962745436_65d58e77a8_o.png"></p>
+<p>A small dialog shows up. Here you can choose and change the settings</p>
+<p><img src="/images/flickr/708/21976791272_ee5c4dda71_o.png"></p>
+<p>Hit Next and admire the result</p>
+<p><img src="/images/flickr/5683/21963312926_2d5fb88a26_o.png"></p>
+<p>That said, this GetValue Method is out of date, so you have to tweak it a bit like this</p>
+<p><img src="/images/flickr/5750/21801691668_e341198c6a_o.png"></p>
+<blockquote>
+<p>this feature works for strings in XAML code too</p>
+</blockquote>
+<p>ReSharper has rows upon rows of other features waiting for you to discover</p>
+<h1 id="2-Super-Power-2-XAML-Styler"><a href="#2-Super-Power-2-XAML-Styler" class="headerlink" title="2. Super Power 2: XAML Styler"></a>2. Super Power 2: XAML Styler</h1><p>Have you ever been annoyed writing UI code in XAML, with the attributes all running along one line, scrolling back and forth exhaustingly?</p>
+<p>Have you ever looked at a pile of XAML code and had no idea where to find the property you need?</p>
+<p>XAML Styler has arrived. And it will help you format your XAML code beautifully.</p>
+<h2 id="2-1-Installation"><a href="#2-1-Installation" class="headerlink" title="2.1. Installation"></a>2.1. Installation</h2><p>Go to the Tools Menu &gt; Extension and Updates…</p>
+<p><img src="/images/flickr/759/21801774968_c0b7347871_o.png"></p>
+<p>Then pick Online &gt; Visual Studio Gallery &gt; type “XAML Styler” in the search box and install XAML Styler</p>
+<p><img src="/images/flickr/574/21989659205_849101bec2_o.png"></p>
+<h2 id="2-2-Configuring-the-properties"><a href="#2-2-Configuring-the-properties" class="headerlink" title="2.2. Configuring the properties"></a>2.2. Configuring the properties</h2><p>Go to the Tools menu &gt; Option &gt; scroll all the way down and pick XAML Styler</p>
+<p>Set the properties as in the picture</p>
+<p><img src="/images/flickr/685/21990196465_9187c0695b_o.png"></p>
+<p>You’re probably wondering why they should be set that way :3. It’s just my personal experience for boosting productivity and reducing mistakes.</p>
+<h2 id="2-3-Usage"><a href="#2-3-Usage" class="headerlink" title="2.3. Usage"></a>2.3. Usage</h2><p>Using it is very simple: open your XAML code &gt; right click &gt; Format XAML</p>
+<p>Before</p>
+<p><img src="/images/flickr/5782/21367559744_f92258543e_o.png"></p>
+<p>After</p>
+<p><img src="/images/flickr/754/21990346995_70aa6b546e_o.png"></p>
+<h1 id="3-Super-Power-3-Indent-Guide-and-C-Outline"><a href="#3-Super-Power-3-Indent-Guide-and-C-Outline" class="headerlink" title="3. Super Power 3: Indent Guide and C# Outline"></a>3. Super Power 3: Indent Guide and C# Outline</h1><h2 id="3-1-Indent-Guide"><a href="#3-1-Indent-Guide" class="headerlink" title="3.1. Indent Guide"></a>3.1. Indent Guide</h2><p>Looking at the screenshots so far, you’re probably wondering about those vertical lines in the screenshots that your Visual Studio doesn’t have. That is the Indent Guide Extension. Its job is very simple: drawing vertical lines so your code is easier to read, lined up properly.</p>
+<p><img src="/images/flickr/590/21369345023_260fea1079_o.png"></p>
+<p>Right after installing, restart Visual Studio, open any Project and you’ll see the result</p>
+<p><img src="/images/flickr/5799/21803058558_994e9e1edc_o.png"></p>
+<h2 id="3-2-C-Outline"><a href="#3-2-C-Outline" class="headerlink" title="3.2. C# Outline"></a>3.2. C# Outline</h2><p>Looking at the picture above, you probably also found it odd that an if structure has a small “-“ for collapsing and expanding. That is the C# Outline Extension’s doing.</p>
+<p>C# Outline gives you a code block at every curly brace. So you can collapse and expand all sorts of structures like If then else, while do, switch case, and so on and so forth</p>
+<blockquote>
+<p>its official name is C# outline 2015, for Visual Studio 2015</p>
+</blockquote>
+<p><img src="/images/flickr/5724/21804181309_0c316434c3_o.png"></p>
+<p>That’s all — see you in the next post</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="reward-container">
+  <div>Buy me a coffee</div>
+  <button>
+    Donate
+  </button>
+  <div class="post-reward">
+      <div>
+        <img src="/images/theme/paypal.png" alt="Hunter Tran PayPal">
+        <span>PayPal</span>
+      </div>
+
+  </div>
+</div>
+
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>Post author:  </strong>Hunter Tran
+  </li>
+  <li class="post-copyright-link">
+      <strong>Post link: </strong>
+      <a href="https://huntertran.github.io/blog/2015/10/06/visual-studio-visual-studio-have-super-power-with-help-of-extensions/" title="[Visual Studio] Visual Studio have Super Power with help of Extensions">https://huntertran.github.io/blog/2015/10/06/visual-studio-visual-studio-have-super-power-with-help-of-extensions/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+  </li>
+</ul>
+</div>
+
+          <div class="followme">
+  <span>Welcome to my other publishing channels</span>
+
+  <div class="social-list">
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="https://twitter.com/huntertrantuan">
+            <span class="icon">
+              <i class="fab fa-twitter"></i>
+            </span>
+
+            <span class="label">Twitter</span>
+          </a>
+      </div>
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+      </div>
+  </div>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/Visual-Studio/" rel="tag"># Visual Studio</a>
+              <a href="/tags/app/" rel="tag"># app</a>
+              <a href="/tags/CSharp/" rel="tag"># CSharp</a>
+              <a href="/tags/hero/" rel="tag"># hero</a>
+              <a href="/tags/indent/" rel="tag"># indent</a>
+              <a href="/tags/resharper/" rel="tag"># resharper</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2015/08/13/azure-vietnamese-dang-ky-azure-huong-dan-tung-buoc/" rel="prev" title="[Azure] [Vietnamese] Đăng ký Azure - Hướng dẫn từng bước">
+                  <i class="fa fa-angle-left"></i> [Azure] [Vietnamese] Đăng ký Azure - Hướng dẫn từng bước
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2015/10/07/visual-studio-xaml-element-inspector-with-visual-studio-2015-vi-vn/" rel="next" title="[Visual Studio] XAML Element Inspector with Visual Studio 2015 [vi-vn]">
+                  [Visual Studio] XAML Element Inspector with Visual Studio 2015 [vi-vn] <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+      <div class="tabs tabs-comment">
+        <ul class="nav-tabs">
+            <li class="tab"><a href="#comment-disqus">disqus</a></li>
+            <li class="tab"><a href="#comment-utterances">utterances</a></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane disqus" id="comment-disqus">
+              
+  <div class="comments" id="disqus_thread">
+    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+  </div>
+  
+            </div>
+            <div class="tab-pane utterances" id="comment-utterances">
+              <div class="comments utterances-container"></div>
+            </div>
+        </div>
+      </div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2011 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Hunter Tran</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"huntertran-blog","count":true,"i18n":{"disqus":"disqus"}}</script>
+<script src="/js/third-party/comments/disqus.js" defer></script>
+<script class="next-config" data-name="utterances" type="application/json">{"enable":true,"repo":"huntertran/huntertran-blog-comments","issue_term":"pathname","theme":"github-dark"}</script>
+<script src="/js/third-party/comments/utterances.js" defer></script>
+<script>
+  document.querySelectorAll('.menu-item a[href="/tools/"]').forEach(function(el) {
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener');
+  });
+</script>
+
+</body>
+</html>

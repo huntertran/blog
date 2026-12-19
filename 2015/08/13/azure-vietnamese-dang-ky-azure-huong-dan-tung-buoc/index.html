@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.1">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/theme/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/theme/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/theme/avatar.png" color="#222">
+  <meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+  <meta name="yandex-verification" content="92d8d8e521a054f7">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"huntertran.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":false,"codeblock":{"theme":{"light":"default","dark":"github-dark"},"prism":{"light":"prism-vsc-dark-plus","dark":"prism-vsc-dark-plus"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":true,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="Azure has arrived in Vietnam, and you’re wondering how to register so you can use it, completely free? This post shows you how to register, from the simplest way to the ways available when you have a">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[Azure] [Vietnamese] Đăng ký Azure - Hướng dẫn từng bước">
+<meta property="og:url" content="https://huntertran.github.io/blog/2015/08/13/azure-vietnamese-dang-ky-azure-huong-dan-tung-buoc/">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:description" content="Azure has arrived in Vietnam, and you’re wondering how to register so you can use it, completely free? This post shows you how to register, from the simplest way to the ways available when you have a">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://farm1.staticflickr.com/642/20345559318_6d5c17a226_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/759/20507379866_b3257e520e_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/782/20347308648_3a4034d5c6_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/630/20535376875_99b75c1006_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/753/20347383998_850031fda3_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/734/19912779474_caae638809_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/645/20541962401_9af94aa6e8_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/733/20348905989_b11fba908b_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/610/19913021284_e8d7c0e4d3_o.png">
+<meta property="og:image" content="https://farm6.staticflickr.com/5690/19914724863_4e29b8f842_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/624/20347814118_c9ccc9e281_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/724/19914979453_e7298be50a_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/657/20349335989_873eb352a3_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/755/20532339295_51aa69a4b8_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/694/20532602045_76e593e6a3_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/617/20344690778_aa89c3f7fe_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/608/20539151461_562896ab29_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/569/20506593586_4576c88bd0_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/722/20344909818_078a116683_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/619/20965398854_9cf0abcdcd_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/607/21576877922_a52bee0184_o.png">
+<meta property="og:image" content="https://farm6.staticflickr.com/5690/21400170070_c5394fc2db_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/621/21576913432_d60813a283_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/580/20967020313_4a5a785bfe_o.png">
+<meta property="article:published_time" content="2015-08-13T07:34:23.000Z">
+<meta property="article:modified_time" content="2026-12-19T18:58:36.362Z">
+<meta property="article:author" content="Hunter Tran">
+<meta property="article:tag" content="azure">
+<meta property="article:tag" content="tutorial">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://farm1.staticflickr.com/642/20345559318_6d5c17a226_o.png">
+
+
+<link rel="canonical" href="https://huntertran.github.io/blog/2015/08/13/azure-vietnamese-dang-ky-azure-huong-dan-tung-buoc/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://huntertran.github.io/blog/2015/08/13/azure-vietnamese-dang-ky-azure-huong-dan-tung-buoc/","path":"2015/08/13/azure-vietnamese-dang-ky-azure-huong-dan-tung-buoc/","title":"[Azure] [Vietnamese] Đăng ký Azure - Hướng dẫn từng bước"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>[Azure] [Vietnamese] Đăng ký Azure - Hướng dẫn từng bước | Hunter Tran's Blog</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-174401878-1"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"UA-174401878-1","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script size="300" alpha="0.6" zIndex="-1" src="https://cdn.jsdelivr.net/npm/ribbon.js@1.0.2/dist/ribbon.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js" integrity="sha256-bKrTFt2ZHyT4AE4LnBnAVctYKf9l6XP77kBvltgbjn4=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha256-AjM0J5XIbiB590BrznLEgZGLnOQWrt62s3BEq65Q/I0=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha256-9cmf7tcLdXpKsPi/2AWE93PbZpTp4M4tqzFk+lWomjU=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@next-theme/pjax@0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+<script src="/js/comments.js" defer></script><script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.5.0/dist/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"none","js":{"url":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Hunter Tran's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Hunter Tran's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">Share to be shared</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-tools"><a href="/tools/" rel="section"><i class="fa fa-toolbox fa-fw"></i>Tools</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-Table-of-contents"><span class="nav-text">1. Table of contents</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-Registering"><span class="nav-text">2. Registering</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#2-1-Registering-through-the-DreamSpark-program-Azure-for-Student"><span class="nav-text">2.1. Registering through the DreamSpark program (Azure for Student)</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-1-Getting-the-DreamSpark-activation-code"><span class="nav-text">2.1.1. Getting the DreamSpark activation code</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#2-1-1-1-Your-school-is-registered-with-Microsoft"><span class="nav-text">2.1.1.1. Your school is registered with Microsoft</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#2-1-1-2-Creating-a-DreamSpark-account"><span class="nav-text">2.1.1.2. Creating a DreamSpark account</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-2-Registering-on-your-own-not-through-DreamSpark-or-an-MSDN-Subscription"><span class="nav-text">2.2. Registering on your own (not through DreamSpark or an MSDN Subscription)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-3-Registering-through-the-MSDN-Subscription-program"><span class="nav-text">2.3. Registering through the MSDN Subscription program</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Hunter Tran"
+      src="/images/theme/avatar.png">
+  <p class="site-author-name" itemprop="name">Hunter Tran</p>
+  <div class="site-description" itemprop="description">Programming, technologies, computer tips and life thoughts</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">133</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">29</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">240</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/huntertran" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;huntertran" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/huntertrantuan" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;huntertrantuan" rel="noopener me" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://stackoverflow.com/users/4506315/tuan-tran" title="StackOverflow → https:&#x2F;&#x2F;stackoverflow.com&#x2F;users&#x2F;4506315&#x2F;tuan-tran" rel="noopener me" target="_blank"><i class="fab fa-stack-overflow fa-fw"></i>StackOverflow</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://huntertran.github.io/blog/2015/08/13/azure-vietnamese-dang-ky-azure-huong-dan-tung-buoc/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/theme/avatar.png">
+      <meta itemprop="name" content="Hunter Tran">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Hunter Tran's Blog">
+      <meta itemprop="description" content="Programming, technologies, computer tips and life thoughts">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="[Azure] [Vietnamese] Đăng ký Azure - Hướng dẫn từng bước | Hunter Tran's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          [Azure] [Vietnamese] Đăng ký Azure - Hướng dẫn từng bước<a href="https://github.com/huntertran/blog/edit/master/source/_posts/20150813-azure-vietnamese-dang-ky-azure-huong-dan-tung-buoc.md" class="post-edit-link" title="Edit this post" rel="noopener" target="_blank"><i class="fa fa-pen-nib"></i></a>
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2015-08-13 03:34:23" itemprop="dateCreated datePublished" datetime="2015-08-13T03:34:23-04:00">2015-08-13</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-19 13:58:36" itemprop="dateModified" datetime="2026-12-19T13:58:36-05:00">2026-12-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Azure/" itemprop="url" rel="index"><span itemprop="name">Azure</span></a>
+        </span>
+    </span>
+
+  
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Disqus: </span>
+    
+    <a title="disqus" href="/2015/08/13/azure-vietnamese-dang-ky-azure-huong-dan-tung-buoc/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2015/08/13/azure-vietnamese-dang-ky-azure-huong-dan-tung-buoc/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>Azure has arrived in Vietnam, and you’re wondering how to register so you can use it, completely free?</p>
+<p>This post shows you how to register, from the simplest way to the ways available when you have a DreamSpark account or an MSDN Subscription</p>
+<span id="more"></span>
+
+<h1 id="1-Table-of-contents"><a href="#1-Table-of-contents" class="headerlink" title="1. Table of contents"></a>1. Table of contents</h1><ul>
+<li><a href="#one">Registering</a><ul>
+<li><a href="#oneontwo">Registering through the DreamSpark program for students</a></li>
+<li><a href="#oneonone">Registering on your own</a></li>
+<li><a href="#oneonthree">Registering through the MSDN Subscription program</a></li>
+</ul>
+</li>
+</ul>
+<h1 id="2-Registering"><a href="#2-Registering" class="headerlink" title="2. Registering"></a>2. Registering</h1><h2 id="2-1-Registering-through-the-DreamSpark-program-Azure-for-Student"><a href="#2-1-Registering-through-the-DreamSpark-program-Azure-for-Student" class="headerlink" title="2.1. Registering through the DreamSpark program (Azure for Student)"></a>2.1. Registering through the DreamSpark program (Azure for Student)</h2><p>DreamSpark is a program for all students worldwide (that’s right, all students) that gives Microsoft products and services to students completely free. There are 2 ways to register for DreamSpark: 1, your school is registered with Microsoft, or 2, you have an international student card</p>
+<h3 id="2-1-1-Getting-the-DreamSpark-activation-code"><a href="#2-1-1-Getting-the-DreamSpark-activation-code" class="headerlink" title="2.1.1. Getting the DreamSpark activation code"></a>2.1.1. Getting the DreamSpark activation code</h3><h4 id="2-1-1-1-Your-school-is-registered-with-Microsoft"><a href="#2-1-1-1-Your-school-is-registered-with-Microsoft" class="headerlink" title="2.1.1.1. Your school is registered with Microsoft"></a>2.1.1.1. Your school is registered with Microsoft</h4><p>Go to your school’s DreamSpark link (it usually starts with e5.onthehub.com)</p>
+<p><img src="https://farm1.staticflickr.com/642/20345559318_6d5c17a226_o.png"></p>
+<p>Sign in there</p>
+<p><img src="https://farm1.staticflickr.com/759/20507379866_b3257e520e_o.png"></p>
+<p>After signing in you see the list of free software Microsoft provides. Pick the Other (1) section. There is only 1 product in it — click it</p>
+<p><img src="https://farm1.staticflickr.com/782/20347308648_3a4034d5c6_o.png"></p>
+<p>Pick Add to Card, then hit Check out to “order” the activation code product</p>
+<p><img src="https://farm1.staticflickr.com/630/20535376875_99b75c1006_o.png"></p>
+<p>Once you have the code, go to <a target="_blank" rel="noopener" href="http://dreamspark.com/">http://dreamspark.com</a> and click the Azure box as in the picture below</p>
+<p><img src="https://farm1.staticflickr.com/753/20347383998_850031fda3_o.png"></p>
+<p>On the page that opens, click the orange button to sign in or register a DreamSpark account</p>
+<p><img src="https://farm1.staticflickr.com/734/19912779474_caae638809_o.png"></p>
+<h4 id="2-1-1-2-Creating-a-DreamSpark-account"><a href="#2-1-1-2-Creating-a-DreamSpark-account" class="headerlink" title="2.1.1.2. Creating a DreamSpark account"></a>2.1.1.2. Creating a DreamSpark account</h4><p>First you have to sign in to your Microsoft account</p>
+<p><img src="https://farm1.staticflickr.com/645/20541962401_9af94aa6e8_o.png"></p>
+<p>After signing in, fill in all your information and hit continue to verify</p>
+<p><img src="https://farm1.staticflickr.com/733/20348905989_b11fba908b_o.png"></p>
+<p>There are many verification methods, but the simplest is to verify with the code you got earlier</p>
+<p>Copy each code box from your school’s DreamSpark and paste it into the verification page</p>
+<p><img src="https://farm1.staticflickr.com/610/19913021284_e8d7c0e4d3_o.png"></p>
+<p><img src="https://farm6.staticflickr.com/5690/19914724863_4e29b8f842_o.png"></p>
+<p>When you get a message like the one below, your DreamSpark registration succeeded — but remember to check your mail to activate it</p>
+<p><img src="https://farm1.staticflickr.com/624/20347814118_c9ccc9e281_o.png"></p>
+<blockquote>
+<p>If your school registered its domain with Microsoft, you can do the following instead</p>
+</blockquote>
+<p>If that doesn’t work, try verifying with the email your school gave you. This is the fastest way, but only some fancy schools have it (FPT, for example)</p>
+<p><img src="https://farm1.staticflickr.com/724/19914979453_e7298be50a_o.png"></p>
+<blockquote>
+<p>On top of that, you can also use an international student card; register for one here: <a target="_blank" rel="noopener" href="http://www.isic.com.vn/" title="http:&#x2F;&#x2F;www.isic.com.vn&#x2F;">http://www.isic.com.vn/</a></p>
+</blockquote>
+<p>Once you’ve finished activating from the email, go back to this link to register for Azure: <a target="_blank" rel="noopener" href="https://www.dreamspark.com/Product/Product.aspx?productid=99">https://www.dreamspark.com/Product/Product.aspx?productid=99</a></p>
+<p><img src="https://farm1.staticflickr.com/657/20349335989_873eb352a3_o.png"></p>
+<p>When registering through DreamSpark you won’t be asked for a credit card.</p>
+<p>After filling in all the information, hit Sign up, and that’s it :3</p>
+<h2 id="2-2-Registering-on-your-own-not-through-DreamSpark-or-an-MSDN-Subscription"><a href="#2-2-Registering-on-your-own-not-through-DreamSpark-or-an-MSDN-Subscription" class="headerlink" title="2.2. Registering on your own (not through DreamSpark or an MSDN Subscription)"></a>2.2. Registering on your own (not through DreamSpark or an MSDN Subscription)</h2><p>Go to <a target="_blank" rel="noopener" href="http://www.microsoft.com/vietnam/azure/pricing/free-trial.aspx">http://www.microsoft.com/vietnam/azure/pricing/free-trial.aspx</a> &gt; Try it now</p>
+<p><img src="https://farm1.staticflickr.com/755/20532339295_51aa69a4b8_o.png"></p>
+<p>You’ll be asked to sign in to your Microsoft account. Go ahead and sign in. If you don’t have a Microsoft account yet (an email ending in @hotmail, @outlook, @live), you should register one to enjoy Microsoft’s services</p>
+<ol>
+<li>Check the account you signed in with</li>
+<li>Set Country to Vietnam (VERY IMPORTANT)</li>
+<li>Enter your home phone number</li>
+<li>Enter your mobile number</li>
+<li>Hit the Send text message button</li>
+</ol>
+<p><img src="https://farm1.staticflickr.com/694/20532602045_76e593e6a3_o.png"></p>
+<p>The next thing to do is sit and watch your phone. Wait for a text like this one</p>
+<p><img src="https://farm1.staticflickr.com/617/20344690778_aa89c3f7fe_o.png"></p>
+<p>Type this code into the new box that appears on the web page</p>
+<p><img src="https://farm1.staticflickr.com/608/20539151461_562896ab29_o.png"></p>
+<p>The 3rd section shows up: fill in your credit card information and click Sign up</p>
+<p>Why is a credit card needed? According to the description, this credit card information is only collected to verify your identity. No money will be charged. You should fill in every piece of information you can</p>
+<p><img src="https://farm1.staticflickr.com/569/20506593586_4576c88bd0_o.png"></p>
+<p>Once registration is done, seeing a welcome screen like this means it worked.</p>
+<p>This number is how many days you get Azure free, with a full 200 USD during those 29 days to use&#x2F;test all of Azure’s services :3</p>
+<p><img src="https://farm1.staticflickr.com/722/20344909818_078a116683_o.png"></p>
+<h2 id="2-3-Registering-through-the-MSDN-Subscription-program"><a href="#2-3-Registering-through-the-MSDN-Subscription-program" class="headerlink" title="2.3. Registering through the MSDN Subscription program"></a>2.3. Registering through the MSDN Subscription program</h2><p>To register through an MSDN Subscription you of course need an MSDN Subscription account. Vietnamese MSPs have this account package, named MSDN Subscription with Visual Studio Ultimate, worth a mere 13,600 USD for one year (that’s right, thirteen thousand six hundred obamas)</p>
+<p>For some reason Microsoft put the MSDN Subscription in a very hard-to-find place: <a target="_blank" rel="noopener" href="https://msdn.microsoft.com/en-us/subscriptions/aa336858.aspx">https://msdn.microsoft.com/en-us/subscriptions/aa336858.aspx</a>. Go to this link and sign in with your account.</p>
+<p><img src="https://farm1.staticflickr.com/619/20965398854_9cf0abcdcd_o.png" alt="Sign in with your account"></p>
+<p>Pick My Account &gt; Activate Microsoft Azure</p>
+<p><img src="https://farm1.staticflickr.com/607/21576877922_a52bee0184_o.png" alt="Activate Microsoft Azure"></p>
+<p>In the phone number box, pick Vietnam and enter your phone number, dropping the leading 0</p>
+<p><img src="https://farm6.staticflickr.com/5690/21400170070_c5394fc2db_o.png" alt="enter the phone number"></p>
+<p>Then wait for the text :D</p>
+<p>Once verification is done you’ll see the status completed. Poke I agree … &gt; Purchase</p>
+<p><img src="https://farm1.staticflickr.com/621/21576913432_d60813a283_o.png" alt="Purchase"></p>
+<p>And that’s it</p>
+<p><img src="https://farm1.staticflickr.com/580/20967020313_4a5a785bfe_o.png" alt="Registration succeeded"></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="reward-container">
+  <div>Buy me a coffee</div>
+  <button>
+    Donate
+  </button>
+  <div class="post-reward">
+      <div>
+        <img src="/images/theme/paypal.png" alt="Hunter Tran PayPal">
+        <span>PayPal</span>
+      </div>
+
+  </div>
+</div>
+
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>Post author:  </strong>Hunter Tran
+  </li>
+  <li class="post-copyright-link">
+      <strong>Post link: </strong>
+      <a href="https://huntertran.github.io/blog/2015/08/13/azure-vietnamese-dang-ky-azure-huong-dan-tung-buoc/" title="[Azure] [Vietnamese] Đăng ký Azure - Hướng dẫn từng bước">https://huntertran.github.io/blog/2015/08/13/azure-vietnamese-dang-ky-azure-huong-dan-tung-buoc/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+  </li>
+</ul>
+</div>
+
+          <div class="followme">
+  <span>Welcome to my other publishing channels</span>
+
+  <div class="social-list">
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="https://twitter.com/huntertrantuan">
+            <span class="icon">
+              <i class="fab fa-twitter"></i>
+            </span>
+
+            <span class="label">Twitter</span>
+          </a>
+      </div>
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+      </div>
+  </div>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/azure/" rel="tag"># azure</a>
+              <a href="/tags/tutorial/" rel="tag"># tutorial</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2015/08/02/windows-xaml-element-inspector-with-visual-studio-2015/" rel="prev" title="[Visual Studio] XAML Element Inspector with Visual Studio 2015 [en-US]">
+                  <i class="fa fa-angle-left"></i> [Visual Studio] XAML Element Inspector with Visual Studio 2015 [en-US]
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2015/10/06/visual-studio-visual-studio-have-super-power-with-help-of-extensions/" rel="next" title="[Visual Studio] Visual Studio have Super Power with help of Extensions">
+                  [Visual Studio] Visual Studio have Super Power with help of Extensions <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+      <div class="tabs tabs-comment">
+        <ul class="nav-tabs">
+            <li class="tab"><a href="#comment-disqus">disqus</a></li>
+            <li class="tab"><a href="#comment-utterances">utterances</a></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane disqus" id="comment-disqus">
+              
+  <div class="comments" id="disqus_thread">
+    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+  </div>
+  
+            </div>
+            <div class="tab-pane utterances" id="comment-utterances">
+              <div class="comments utterances-container"></div>
+            </div>
+        </div>
+      </div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2011 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Hunter Tran</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"huntertran-blog","count":true,"i18n":{"disqus":"disqus"}}</script>
+<script src="/js/third-party/comments/disqus.js" defer></script>
+<script class="next-config" data-name="utterances" type="application/json">{"enable":true,"repo":"huntertran/huntertran-blog-comments","issue_term":"pathname","theme":"github-dark"}</script>
+<script src="/js/third-party/comments/utterances.js" defer></script>
+<script>
+  document.querySelectorAll('.menu-item a[href="/tools/"]').forEach(function(el) {
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener');
+  });
+</script>
+
+</body>
+</html>

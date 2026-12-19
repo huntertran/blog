@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.1">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/theme/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/theme/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/theme/avatar.png" color="#222">
+  <meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+  <meta name="yandex-verification" content="92d8d8e521a054f7">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"huntertran.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":false,"codeblock":{"theme":{"light":"default","dark":"github-dark"},"prism":{"light":"prism-vsc-dark-plus","dark":"prism-vsc-dark-plus"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":true,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="In the middle of a maze of browsers — edge, chrome, firefox, and all the aluminium-bottomed rest — which one are you going to use? They say chrome drinks RAM like water and firefox crawls like a turtl">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[Computer Tips] [Part 1] Be an Advanced User of Web Browser">
+<meta property="og:url" content="https://huntertran.github.io/blog/2015/07/13/computer-tips-part-1-be-an-advanced-user-of-web-browser/">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:description" content="In the middle of a maze of browsers — edge, chrome, firefox, and all the aluminium-bottomed rest — which one are you going to use? They say chrome drinks RAM like water and firefox crawls like a turtl">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://farm1.staticflickr.com/371/19468724630_4b7f3c366f_o.png">
+<meta property="og:image" content="https://farm4.staticflickr.com/3675/19649655092_cc74a4cb11_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/515/19631148726_b21869a385_o.png">
+<meta property="og:image" content="https://farm4.staticflickr.com/3687/19470981219_b07b393f3d_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/298/19469617048_3c2728ba6f_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/396/19662150581_09c85d0245_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/544/19469724790_9a3c03752b_o.png">
+<meta property="og:image" content="https://farm4.staticflickr.com/3747/19035161974_03bf7acef3_o.png">
+<meta property="og:image" content="https://farm4.staticflickr.com/3802/19662238941_c9f5dbc798_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/530/19469763078_6a680a8ba1_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/287/19650862522_2982de93f6_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/324/19658104815_7b2d4573e6_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/395/19471796349_7634f4684e_o.png">
+<meta property="og:image" content="https://farm4.staticflickr.com/3725/19470911848_582c1be356_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/512/19633625356_5b369ba1c4_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/327/19659877085_498f2d9d47_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/451/19037390234_226c6b0b15_o.png">
+<meta property="og:image" content="https://farm1.staticflickr.com/460/19472379248_e600d04ab2_o.png">
+<meta property="article:published_time" content="2015-07-13T11:49:53.000Z">
+<meta property="article:modified_time" content="2026-12-19T18:58:36.362Z">
+<meta property="article:author" content="Hunter Tran">
+<meta property="article:tag" content="chrome">
+<meta property="article:tag" content="firefox">
+<meta property="article:tag" content="web browser">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://farm1.staticflickr.com/371/19468724630_4b7f3c366f_o.png">
+
+
+<link rel="canonical" href="https://huntertran.github.io/blog/2015/07/13/computer-tips-part-1-be-an-advanced-user-of-web-browser/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://huntertran.github.io/blog/2015/07/13/computer-tips-part-1-be-an-advanced-user-of-web-browser/","path":"2015/07/13/computer-tips-part-1-be-an-advanced-user-of-web-browser/","title":"[Computer Tips] [Part 1] Be an Advanced User of Web Browser"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>[Computer Tips] [Part 1] Be an Advanced User of Web Browser | Hunter Tran's Blog</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-174401878-1"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"UA-174401878-1","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script size="300" alpha="0.6" zIndex="-1" src="https://cdn.jsdelivr.net/npm/ribbon.js@1.0.2/dist/ribbon.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js" integrity="sha256-bKrTFt2ZHyT4AE4LnBnAVctYKf9l6XP77kBvltgbjn4=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha256-AjM0J5XIbiB590BrznLEgZGLnOQWrt62s3BEq65Q/I0=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha256-9cmf7tcLdXpKsPi/2AWE93PbZpTp4M4tqzFk+lWomjU=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@next-theme/pjax@0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+<script src="/js/comments.js" defer></script><script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.5.0/dist/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"none","js":{"url":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Hunter Tran's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Hunter Tran's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">Share to be shared</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-tools"><a href="/tools/" rel="section"><i class="fa fa-toolbox fa-fw"></i>Tools</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-Setting-up-the-computer"><span class="nav-text">1. Setting up the computer</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-1-Going-back-to-the-default-settings"><span class="nav-text">1.1 Going back to the default settings</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1-2-Removing-the-unofficial-browsers"><span class="nav-text">1.2 Removing the unofficial browsers</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1-3-Installing-a-genuine-Web-browser"><span class="nav-text">1.3 Installing a genuine Web browser</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-3-1-Mozilla-Firefox"><span class="nav-text">1.3.1 Mozilla Firefox</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-3-2-Google-Chrome"><span class="nav-text">1.3.2 Google Chrome</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-Optimizing-the-web-browser"><span class="nav-text">2. Optimizing the web browser</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#2-1-Mozilla-Firefox"><span class="nav-text">2.1 Mozilla Firefox</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-1-Back-to-the-default-settings"><span class="nav-text">2.1.1 Back to the default settings</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-2-Removing-the-junk-Add-ons-and-Plug-ins"><span class="nav-text">2.1.2 Removing the junk Add-ons and Plug-ins</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-3-Installing-the-useful-Add-ons"><span class="nav-text">2.1.3 Installing the useful Add-ons</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#2-1-3-1-Color-that-site"><span class="nav-text">2.1.3.1 Color that site</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#2-1-3-2-Grease-Monkey"><span class="nav-text">2.1.3.2 Grease Monkey</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-2-Google-Chrome"><span class="nav-text">2.2 Google Chrome</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-1-Default-settings"><span class="nav-text">2.2.1 Default settings</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-2-Removing-the-junk-add-ons-and-plug-ins"><span class="nav-text">2.2.2 Removing the junk add-ons and plug-ins</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-3-Installing-the-useful-add-ons"><span class="nav-text">2.2.3 Installing the useful add-ons</span></a></li></ol></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Hunter Tran"
+      src="/images/theme/avatar.png">
+  <p class="site-author-name" itemprop="name">Hunter Tran</p>
+  <div class="site-description" itemprop="description">Programming, technologies, computer tips and life thoughts</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">133</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">29</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">240</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/huntertran" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;huntertran" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/huntertrantuan" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;huntertrantuan" rel="noopener me" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://stackoverflow.com/users/4506315/tuan-tran" title="StackOverflow → https:&#x2F;&#x2F;stackoverflow.com&#x2F;users&#x2F;4506315&#x2F;tuan-tran" rel="noopener me" target="_blank"><i class="fab fa-stack-overflow fa-fw"></i>StackOverflow</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://huntertran.github.io/blog/2015/07/13/computer-tips-part-1-be-an-advanced-user-of-web-browser/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/theme/avatar.png">
+      <meta itemprop="name" content="Hunter Tran">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Hunter Tran's Blog">
+      <meta itemprop="description" content="Programming, technologies, computer tips and life thoughts">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="[Computer Tips] [Part 1] Be an Advanced User of Web Browser | Hunter Tran's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          [Computer Tips] [Part 1] Be an Advanced User of Web Browser<a href="https://github.com/huntertran/blog/edit/master/source/_posts/20150713-computer-tips-part-1-be-an-advanced-user-of-web-browser.md" class="post-edit-link" title="Edit this post" rel="noopener" target="_blank"><i class="fa fa-pen-nib"></i></a>
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2015-07-13 07:49:53" itemprop="dateCreated datePublished" datetime="2015-07-13T07:49:53-04:00">2015-07-13</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-19 13:58:36" itemprop="dateModified" datetime="2026-12-19T13:58:36-05:00">2026-12-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Tips/" itemprop="url" rel="index"><span itemprop="name">Computer Tips</span></a>
+        </span>
+    </span>
+
+  
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Disqus: </span>
+    
+    <a title="disqus" href="/2015/07/13/computer-tips-part-1-be-an-advanced-user-of-web-browser/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2015/07/13/computer-tips-part-1-be-an-advanced-user-of-web-browser/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>In the middle of a maze of browsers — edge, chrome, firefox, and all the aluminium-bottomed rest — which one are you going to use?</p>
+<p>They say chrome drinks RAM like water and firefox crawls like a turtle, and you wish you could just add more RAM and slap in an SSD.</p>
+<p>They also say Add-ons are like energy drinks and User-scripts are like papaya leaves — so how do you use them?</p>
+<p>This post shows you how to set up the popular browsers so they run smooth and clean without burning your eyes out.</p>
+<span id="more"></span>
+<ul>
+<li><p><a href="#1-setting-up-the-computer">1. Setting up the computer</a></p>
+<ul>
+<li><p><a href="#11-going-back-to-the-default-settings">1.1 Going back to the default settings</a></p>
+</li>
+<li><p><a href="#12-removing-the-unofficial-browsers">1.2 Removing the unofficial browsers</a></p>
+</li>
+<li><p><a href="#13-installing-a-genuine-web-browser">1.3 Installing a genuine Web browser</a></p>
+<ul>
+<li><a href="#131-mozilla-firefox">1.3.1 Mozilla Firefox</a></li>
+<li><a href="#132-google-chrome">1.3.2 Google Chrome</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a href="#2-optimizing-the-web-browser">2. Optimizing the web browser</a></p>
+<ul>
+<li><p><a href="#21-mozilla-firefox">2.1 Mozilla Firefox</a></p>
+<ul>
+<li><p><a href="#211-back-to-the-default-settings">2.1.1 Back to the default settings</a></p>
+</li>
+<li><p><a href="#212-removing-the-junk-add-ons-and-plug-ins">2.1.2 Removing the junk Add-ons and Plug-ins</a></p>
+</li>
+<li><p><a href="#213-installing-the-useful-add-ons">2.1.3 Installing the useful Add-ons</a></p>
+<ul>
+<li><a href="#2131-color-that-site">2.1.3.1 Color that site</a></li>
+<li><a href="#2132-grease-monkey">2.1.3.2 Grease Monkey</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a href="#22-google-chrome">2.2 Google Chrome</a></p>
+<ul>
+<li><a href="#221-default-settings">2.2.1 Default settings</a></li>
+<li><a href="#222-removing-the-junk-add-ons-and-plug-ins">2.2.2 Removing the junk add-ons and plug-ins</a></li>
+<li><a href="#223-installing-the-useful-add-ons">2.2.3 Installing the useful add-ons</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h1 id="1-Setting-up-the-computer"><a href="#1-Setting-up-the-computer" class="headerlink" title="1. Setting up the computer"></a>1. Setting up the computer</h1><h2 id="1-1-Going-back-to-the-default-settings"><a href="#1-1-Going-back-to-the-default-settings" class="headerlink" title="1.1 Going back to the default settings"></a>1.1 Going back to the default settings</h2><p>While using a computer, a lot of software asks to be installed, and it comes with bonuses like toolbars, junk software and so on.</p>
+<p>The first thing you have to do is remove those toolbars</p>
+<p>Go to Start, type Control Panel and open the Control Panel</p>
+<p><img src="https://farm1.staticflickr.com/371/19468724630_4b7f3c366f_o.png"></p>
+<p>Pick Uninstall a program </p>
+<p><img src="https://farm4.staticflickr.com/3675/19649655092_cc74a4cb11_o.png"></p>
+<p>Next, find and remove every piece of software with the word “Toolbar” in it. Trust me.</p>
+<h2 id="1-2-Removing-the-unofficial-browsers"><a href="#1-2-Removing-the-unofficial-browsers" class="headerlink" title="1.2 Removing the unofficial browsers"></a>1.2 Removing the unofficial browsers</h2><p>An unofficial browser is a browser built on some browser’s source code and advertised as having nicer, fancier, better features than the original.</p>
+<p>Trust me, those browsers will be completely crushed by the original if you keep reading this blog post</p>
+<p>The unofficial browsers are (my subjective opinion):</p>
+<ul>
+<li>Cờ rôm cộng &#x2F; Cờ rôm</li>
+<li>Comodo Dragon – bundled when you install Comodo Internet Security</li>
+<li>Rockmelt</li>
+<li>Waterfox</li>
+<li>Pale Moon</li>
+<li>And so on and so forth</li>
+</ul>
+<h2 id="1-3-Installing-a-genuine-Web-browser"><a href="#1-3-Installing-a-genuine-Web-browser" class="headerlink" title="1.3 Installing a genuine Web browser"></a>1.3 Installing a genuine Web browser</h2><p>For those of you who love high speed, low RAM usage and instant-noodle convenience, I recommend installing nothing at all and just using Edge.</p>
+<p>If you are still on Windows 7, you can use Internet Explorer</p>
+<p>That said, you need to Update Internet Explorer to the newest version here: <a target="_blank" rel="noopener" href="http://windows.microsoft.com/en-us/internet-explorer/download-ie">http://windows.microsoft.com/en-us/internet-explorer/download-ie</a></p>
+<p>But keep reading — plenty of nice things are waiting for you</p>
+<h3 id="1-3-1-Mozilla-Firefox"><a href="#1-3-1-Mozilla-Firefox" class="headerlink" title="1.3.1 Mozilla Firefox"></a>1.3.1 Mozilla Firefox</h3><p>Firefox is an open source browser, developed by the community and managed by the Mozilla Foundation.</p>
+<p>This is the most “innocent” browser out there right now: it holds no user-behavior tracking tools, doesn’t support or endorse ads, and doesn’t leak users’ security information or passwords (it uses the 3DES encryption algorithm, judged safe until around 2020 — by then, with advances in science and technology and growing computing power, cracking this algorithm, or brute-forcing it code by code, will take less time)</p>
+<p>Firefox has different versions for different audiences; overall you’ll want the main version, download it here: <a target="_blank" rel="noopener" href="https://www.mozilla.org/en-US/firefox/new/">https://www.mozilla.org/en-US/firefox/new/</a></p>
+<h3 id="1-3-2-Google-Chrome"><a href="#1-3-2-Google-Chrome" class="headerlink" title="1.3.2 Google Chrome"></a>1.3.2 Google Chrome</h3><p>Google Chrome is built by Google on top of Chromium, which is also developed by Google (that’s right, Google develops both).</p>
+<p>The difference is that Chromium is open source — anyone can go read its source code, so Google can’t “do anything shady” in there unless it wants to be boycotted.</p>
+<p>Google Chrome, on the other hand, is closed source, and comes with a lot of features Chromium doesn’t have, advertised as much better.</p>
+<p>Chromium has no official release, and no stable build that lasts either, because Google’s intent is that you shouldn’t use it &#x3D;]]. Chromium’s home page has a link pointing to Google Chrome &#x3D;]], which shows Google’s deep scheming</p>
+<p><img src="https://farm1.staticflickr.com/515/19631148726_b21869a385_o.png"></p>
+<p>And Google Chrome, being developed by Google, comes with plenty of bonuses you’d never suspect, such as user behavior analysis, location tracking, audio tracking, and so on and so forth. Your partner doesn’t understand you as well as Google does.</p>
+<p>If you find all that acceptable, here is the Google Chrome download link: <a target="_blank" rel="noopener" href="https://www.google.com/chrome/browser/desktop/index.html">https://www.google.com/chrome/browser/desktop/index.html</a></p>
+<p>And of course, if you already have one of the two installed, read on</p>
+<h1 id="2-Optimizing-the-web-browser"><a href="#2-Optimizing-the-web-browser" class="headerlink" title="2. Optimizing the web browser"></a>2. Optimizing the web browser</h1><h2 id="2-1-Mozilla-Firefox"><a href="#2-1-Mozilla-Firefox" class="headerlink" title="2.1 Mozilla Firefox"></a>2.1 Mozilla Firefox</h2><h3 id="2-1-1-Back-to-the-default-settings"><a href="#2-1-1-Back-to-the-default-settings" class="headerlink" title="2.1.1 Back to the default settings"></a>2.1.1 Back to the default settings</h3><p>Open firefox, go to options</p>
+<p><img src="https://farm4.staticflickr.com/3687/19470981219_b07b393f3d_o.png"></p>
+<p>If somehow you lost the button that opens this menu, in firefox press Alt and the old menu bar shows up; go to Tool &gt; Option</p>
+<p>Here you’ll find where to set the default web page that opens when you start Firefox. Set it back to Default or as in the picture </p>
+<p><img src="https://farm1.staticflickr.com/298/19469617048_3c2728ba6f_o.png"></p>
+<p>In the content section, you can turn on the Block Popup option </p>
+<p><img src="https://farm1.staticflickr.com/396/19662150581_09c85d0245_o.png"></p>
+<p>In Privacy &gt; pick “Tell site I do not want to be tracked”; this stops websites that have a conscience from tracking your behavior on that site </p>
+<p><img src="https://farm1.staticflickr.com/544/19469724790_9a3c03752b_o.png"></p>
+<p>Turn on all 3 of these options in the Security section </p>
+<p><img src="https://farm4.staticflickr.com/3747/19035161974_03bf7acef3_o.png"></p>
+<p>Finally, poke into Advanced &gt; Network &gt; Settings to check whether Firefox is using some sketchy proxy </p>
+<p><img src="https://farm4.staticflickr.com/3802/19662238941_c9f5dbc798_o.png"></p>
+<p>If you see Use system proxy, or No proxy, then you’re done — your Firefox is “clean”</p>
+<p><img src="https://farm1.staticflickr.com/530/19469763078_6a680a8ba1_o.png"></p>
+<h3 id="2-1-2-Removing-the-junk-Add-ons-and-Plug-ins"><a href="#2-1-2-Removing-the-junk-Add-ons-and-Plug-ins" class="headerlink" title="2.1.2 Removing the junk Add-ons and Plug-ins"></a>2.1.2 Removing the junk Add-ons and Plug-ins</h3><p>To remove an Add-on, click the button on the side of firefox &gt; Addon </p>
+<p><img src="https://farm1.staticflickr.com/287/19650862522_2982de93f6_o.png"></p>
+<p>Then pick the Extension row and Remove every add-on, keeping only the ones you know well or the ones on this list:</p>
+<ul>
+<li>IDM CC</li>
+<li>Noscript</li>
+<li>uBlock origin</li>
+<li>Lastpass</li>
+</ul>
+<p>As for plug-ins, since they are installed by third-party software, you can’t remove them from firefox — however, you do have the option to never activate these plug-ins</p>
+<p>Switch to the plug-in tab and pick never active for the suspicious plug-ins.</p>
+<p>Note that some plug-ins are needed for Firefox to run </p>
+<p><img src="https://farm1.staticflickr.com/324/19658104815_7b2d4573e6_o.png"></p>
+<h3 id="2-1-3-Installing-the-useful-Add-ons"><a href="#2-1-3-Installing-the-useful-Add-ons" class="headerlink" title="2.1.3 Installing the useful Add-ons"></a>2.1.3 Installing the useful Add-ons</h3><p>The list below is my own experience; whether you install them is up to you</p>
+<h4 id="2-1-3-1-Color-that-site"><a href="#2-1-3-1-Color-that-site" class="headerlink" title="2.1.3.1 Color that site"></a>2.1.3.1 Color that site</h4><p>Download link: <a target="_blank" rel="noopener" href="https://addons.mozilla.org/en-us/firefox/addon/color-that-site/">https://addons.mozilla.org/en-us/firefox/addon/color-that-site/</a></p>
+<p>A rather nice add-on that lets you completely recolor a web page.</p>
+<p>Most websites these days use a blinding white background, which is hard on the eyes and wastes power. Stare at it long enough and you just want to smash your machine, wishing there were some way to turn all the white into black and all the black text into white.</p>
+<p>Color that site was born to let you change the color of every element on a website, except the images.</p>
+<p>How to use it: after installing, you’ll see a small, garishly colored button next to the menu button. Open the web page you want to recolor and click it.</p>
+<p>I’ll use tuoitre.vn as the example</p>
+<p><img src="https://farm1.staticflickr.com/395/19471796349_7634f4684e_o.png"></p>
+<p>A small bar shows up on the left side. Hit Go! </p>
+<p><img src="https://farm4.staticflickr.com/3725/19470911848_582c1be356_o.png"></p>
+<p>You’ll see a progress bar running; wait for it to finish and a settings panel appears. Open the Foreground colors section and pick Invert Colors</p>
+<p><img src="https://farm1.staticflickr.com/512/19633625356_5b369ba1c4_o.png"></p>
+<p>Then open Background colors and pick Invert Colors as well. Then switch to the Settings tab, pick domain to apply the change to the whole tuoitre domain, and hit the Save button</p>
+<p><img src="https://farm1.staticflickr.com/327/19659877085_498f2d9d47_o.png"></p>
+<p>That’s it, you can admire the result. Tuoitre.vn is now easier on the eyes, but the text is still perfectly clear and readable.</p>
+<p><img src="https://farm1.staticflickr.com/451/19037390234_226c6b0b15_o.png"></p>
+<h4 id="2-1-3-2-Grease-Monkey"><a href="#2-1-3-2-Grease-Monkey" class="headerlink" title="2.1.3.2 Grease Monkey"></a>2.1.3.2 Grease Monkey</h4><p>Link: <a target="_blank" rel="noopener" href="https://addons.mozilla.org/en-us/firefox/addon/greasemonkey/">https://addons.mozilla.org/en-us/firefox/addon/greasemonkey/</a></p>
+<p>Grease Monkey is an add-on that lets you run your own extra JavaScript on some particular website.</p>
+<p>So why would I do that?</p>
+<p>A simple example: when viewing a picture on flickr, say this one: <a target="_blank" rel="noopener" href="https://flic.kr/p/oABXSB">https://flic.kr/p/oABXSB</a></p>
+<p>You want to Download it, but downloading a picture from flickr takes many steps before you get the download link. With Grease Monkey, 1 click and it’s downloaded.</p>
+<p>Another issue: you aren’t a programmer, so how would you write those scripts for Grease Monkey? The answer is that other people have written those Scripts for you. Some typical Script sites:</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://greasyfork.org/en">https://greasyfork.org/en</a></li>
+<li><a target="_blank" rel="noopener" href="https://openuserjs.org/">https://openuserjs.org/</a></li>
+</ul>
+<p><strong>A few typical Scripts:</strong></p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://greasyfork.org/en/scripts/1190-flickr-original-link">https://greasyfork.org/en/scripts/1190-flickr-original-link</a> - lets you download flickr pictures with just 1 click</li>
+<li><a target="_blank" rel="noopener" href="https://greasyfork.org/en/scripts/568-direct-google">https://greasyfork.org/en/scripts/568-direct-google</a> - skips the redirect when searching on google, so search results open faster, and shows the “Cached” link for each result</li>
+<li>And plenty of other scripts waiting for you to discover</li>
+</ul>
+<p>Some more advanced add-ons will come in part 2 of this topic</p>
+<h2 id="2-2-Google-Chrome"><a href="#2-2-Google-Chrome" class="headerlink" title="2.2 Google Chrome"></a>2.2 Google Chrome</h2><h3 id="2-2-1-Default-settings"><a href="#2-2-1-Default-settings" class="headerlink" title="2.2.1 Default settings"></a>2.2.1 Default settings</h3><p>Open GG Chrome, poke the Menu button &gt; Settings</p>
+<p><img src="https://farm1.staticflickr.com/460/19472379248_e600d04ab2_o.png"></p>
+<p>Oh no, the settings are way too long. Scroll to the very bottom, pick Show Advanced Settings…, then keep scrolling to the very bottom and there is a Reset settings button. Click it to reset (note that doing this makes your GG Chrome like new)</p>
+<h3 id="2-2-2-Removing-the-junk-add-ons-and-plug-ins"><a href="#2-2-2-Removing-the-junk-add-ons-and-plug-ins" class="headerlink" title="2.2.2 Removing the junk add-ons and plug-ins"></a>2.2.2 Removing the junk add-ons and plug-ins</h3><p>Also in the settings page, pick the Add-on section. Each add-on has a trash can icon at its start. Click it to Remove that add-on. Keep these ones:</p>
+<ul>
+<li>Google Docs</li>
+<li>Google Sheets</li>
+<li>Google Slides</li>
+<li>IDM Integration Module</li>
+</ul>
+<h3 id="2-2-3-Installing-the-useful-add-ons"><a href="#2-2-3-Installing-the-useful-add-ons" class="headerlink" title="2.2.3 Installing the useful add-ons"></a>2.2.3 Installing the useful add-ons</h3><p>The number of add-ons on Google Chrome really isn’t as large and varied as on Firefox, but there are some equivalents</p>
+<ul>
+<li>Grease Monkey &#x3D;&gt; TamperMonkey: <a target="_blank" rel="noopener" href="https://chrome.google.com/webstore/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?utm_source=chrome-app-launcher-info-dialog">https://chrome.google.com/webstore/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo?utm_source&#x3D;chrome-app-launcher-info-dialog</a></li>
+<li>Color that site &#x3D;&gt; Stylish: <a target="_blank" rel="noopener" href="https://chrome.google.com/webstore/detail/stylish-custom-themes-for/fjnbnpbmkenffdnngjfgmeleoegfcffe">https://chrome.google.com/webstore/detail/stylish-custom-themes-for/fjnbnpbmkenffdnngjfgmeleoegfcffe</a></li>
+</ul>
+<p>Part 2 of this post is here: <a target="_blank" rel="noopener" href="https://huntertran.ca/2015/07/17/computer-tips-part-2-be-an-advanced-user-with-web-browser/">Part 2</a></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="reward-container">
+  <div>Buy me a coffee</div>
+  <button>
+    Donate
+  </button>
+  <div class="post-reward">
+      <div>
+        <img src="/images/theme/paypal.png" alt="Hunter Tran PayPal">
+        <span>PayPal</span>
+      </div>
+
+  </div>
+</div>
+
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>Post author:  </strong>Hunter Tran
+  </li>
+  <li class="post-copyright-link">
+      <strong>Post link: </strong>
+      <a href="https://huntertran.github.io/blog/2015/07/13/computer-tips-part-1-be-an-advanced-user-of-web-browser/" title="[Computer Tips] [Part 1] Be an Advanced User of Web Browser">https://huntertran.github.io/blog/2015/07/13/computer-tips-part-1-be-an-advanced-user-of-web-browser/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+  </li>
+</ul>
+</div>
+
+          <div class="followme">
+  <span>Welcome to my other publishing channels</span>
+
+  <div class="social-list">
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="https://twitter.com/huntertrantuan">
+            <span class="icon">
+              <i class="fab fa-twitter"></i>
+            </span>
+
+            <span class="label">Twitter</span>
+          </a>
+      </div>
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+      </div>
+  </div>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/chrome/" rel="tag"># chrome</a>
+              <a href="/tags/firefox/" rel="tag"># firefox</a>
+              <a href="/tags/web-browser/" rel="tag"># web browser</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2015/06/18/windows-10-splitview-control-the-sidebar-on-many-apps/" rel="prev" title="[Windows 10] SplitView Control (the sidebar on many apps)">
+                  <i class="fa fa-angle-left"></i> [Windows 10] SplitView Control (the sidebar on many apps)
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2015/07/17/computer-tips-part-2-be-an-advanced-user-with-web-browser/" rel="next" title="[Computer Tips] [Part 2] Be an Advanced user with Web Browser">
+                  [Computer Tips] [Part 2] Be an Advanced user with Web Browser <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+      <div class="tabs tabs-comment">
+        <ul class="nav-tabs">
+            <li class="tab"><a href="#comment-disqus">disqus</a></li>
+            <li class="tab"><a href="#comment-utterances">utterances</a></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane disqus" id="comment-disqus">
+              
+  <div class="comments" id="disqus_thread">
+    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+  </div>
+  
+            </div>
+            <div class="tab-pane utterances" id="comment-utterances">
+              <div class="comments utterances-container"></div>
+            </div>
+        </div>
+      </div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2011 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Hunter Tran</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"huntertran-blog","count":true,"i18n":{"disqus":"disqus"}}</script>
+<script src="/js/third-party/comments/disqus.js" defer></script>
+<script class="next-config" data-name="utterances" type="application/json">{"enable":true,"repo":"huntertran/huntertran-blog-comments","issue_term":"pathname","theme":"github-dark"}</script>
+<script src="/js/third-party/comments/utterances.js" defer></script>
+<script>
+  document.querySelectorAll('.menu-item a[href="/tools/"]').forEach(function(el) {
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener');
+  });
+</script>
+
+</body>
+</html>

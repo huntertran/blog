@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.1">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/theme/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/theme/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/theme/avatar.png" color="#222">
+  <meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+  <meta name="yandex-verification" content="92d8d8e521a054f7">
+
+<link rel="stylesheet" href="/css/main.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap&subset=latin,latin-ext">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"huntertran.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.27.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":false,"codeblock":{"theme":{"light":"default","dark":"github-dark"},"prism":{"light":"prism-vsc-dark-plus","dark":"prism-vsc-dark-plus"},"copy_button":{"enable":true,"style":"default"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":true,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":true,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="The 2nd post in the self-study Machine Learning series. In this post we’ll look at the cost function, a function for predicting the output value given a set of input&#x2F;output values.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Machine Learning - 1.2 - Model and Cost Function">
+<meta property="og:url" content="https://huntertran.github.io/blog/2018/09/22/ml-model-and-cost-function/">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:description" content="The 2nd post in the self-study Machine Learning series. In this post we’ll look at the cost function, a function for predicting the output value given a set of input&#x2F;output values.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/1844/43995414074_2c530b4cb8_o.png">
+<meta property="og:image" content="https://huntertran.github.io/images/flickr/1972/43929799745_140b61938a_o.png">
+<meta property="article:published_time" content="2018-09-22T16:48:34.000Z">
+<meta property="article:modified_time" content="2026-12-19T18:58:36.364Z">
+<meta property="article:author" content="Hunter Tran">
+<meta property="article:tag" content="cost function">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://huntertran.github.io/images/flickr/1844/43995414074_2c530b4cb8_o.png">
+
+
+<link rel="canonical" href="https://huntertran.github.io/blog/2018/09/22/ml-model-and-cost-function/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://huntertran.github.io/blog/2018/09/22/ml-model-and-cost-function/","path":"2018/09/22/ml-model-and-cost-function/","title":"Machine Learning - 1.2 - Model and Cost Function"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Machine Learning - 1.2 - Model and Cost Function | Hunter Tran's Blog</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-174401878-1"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"UA-174401878-1","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+  <script size="300" alpha="0.6" zIndex="-1" src="https://cdn.jsdelivr.net/npm/ribbon.js@1.0.2/dist/ribbon.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-core.min.js" integrity="sha256-bKrTFt2ZHyT4AE4LnBnAVctYKf9l6XP77kBvltgbjn4=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha256-AjM0J5XIbiB590BrznLEgZGLnOQWrt62s3BEq65Q/I0=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha256-9cmf7tcLdXpKsPi/2AWE93PbZpTp4M4tqzFk+lWomjU=" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@next-theme/pjax@0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+<script src="/js/comments.js" defer></script><script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/bookmark.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.5.0/dist/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"none","js":{"url":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Hunter Tran's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Hunter Tran's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">Share to be shared</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-tools"><a href="/tools/" rel="section"><i class="fa fa-toolbox fa-fw"></i>Tools</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>Search
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="Searching..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#1-The-notation"><span class="nav-text">1. The notation</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-Cost-Function"><span class="nav-text">2. Cost Function</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#2-1-The-math"><span class="nav-text">2.1. The math</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-1-Probability-and-Statistic"><span class="nav-text">2.1.1. Probability and Statistic</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-2-Variance"><span class="nav-text">2.1.2. Variance</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-2-Derivative"><span class="nav-text">2.2. Derivative</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-1-A-mathematical-example"><span class="nav-text">2.2.1. A mathematical example</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-2-Maximum-or-minimum"><span class="nav-text">2.2.2. Maximum or minimum</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-3-The-formula"><span class="nav-text">2.3. The formula</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Hunter Tran"
+      src="/images/theme/avatar.png">
+  <p class="site-author-name" itemprop="name">Hunter Tran</p>
+  <div class="site-description" itemprop="description">Programming, technologies, computer tips and life thoughts</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">133</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">29</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">240</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/huntertran" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;huntertran" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/huntertrantuan" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;huntertrantuan" rel="noopener me" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://stackoverflow.com/users/4506315/tuan-tran" title="StackOverflow → https:&#x2F;&#x2F;stackoverflow.com&#x2F;users&#x2F;4506315&#x2F;tuan-tran" rel="noopener me" target="_blank"><i class="fab fa-stack-overflow fa-fw"></i>StackOverflow</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://huntertran.github.io/blog/2018/09/22/ml-model-and-cost-function/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/theme/avatar.png">
+      <meta itemprop="name" content="Hunter Tran">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Hunter Tran's Blog">
+      <meta itemprop="description" content="Programming, technologies, computer tips and life thoughts">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Machine Learning - 1.2 - Model and Cost Function | Hunter Tran's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Machine Learning - 1.2 - Model and Cost Function<a href="https://github.com/huntertran/blog/edit/master/source/_posts/20180916-ml-model-and-cost-function.md" class="post-edit-link" title="Edit this post" rel="noopener" target="_blank"><i class="fa fa-pen-nib"></i></a>
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2018-09-22 12:48:34" itemprop="dateCreated datePublished" datetime="2018-09-22T12:48:34-04:00">2018-09-22</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">Edited on</span>
+      <time title="Modified: 2026-12-19 13:58:36" itemprop="dateModified" datetime="2026-12-19T13:58:36-05:00">2026-12-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Machine-Learning/" itemprop="url" rel="index"><span itemprop="name">Machine Learning</span></a>
+        </span>
+    </span>
+
+  
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Disqus: </span>
+    
+    <a title="disqus" href="/2018/09/22/ml-model-and-cost-function/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2018/09/22/ml-model-and-cost-function/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>The 2nd post in the self-study Machine Learning series. In this post we’ll look at the cost function, a function for predicting the output value given a set of input&#x2F;output values.</p>
+<span id="more"></span>
+<p>See the other posts at <a target="_blank" rel="noopener" href="https://huntertran.ca/machine-learning-course/">Machine Learning Course Structure</a></p>
+<ul>
+<li><a href="#1-the-notation">1. The notation</a></li>
+<li><a href="#2-cost-function">2. Cost Function</a><ul>
+<li><a href="#21-the-math">2.1. The math</a><ul>
+<li><a href="#211-probability-and-statistic">2.1.1. Probability and Statistic</a></li>
+<li><a href="#212-variance">2.1.2. Variance</a></li>
+</ul>
+</li>
+<li><a href="#22-derivative">2.2. Derivative</a><ul>
+<li><a href="#221-a-mathematical-example">2.2.1. A mathematical example</a></li>
+<li><a href="#222-maximum-or-minimum">2.2.2. Maximum or minimum</a></li>
+</ul>
+</li>
+<li><a href="#23-the-formula">2.3. The formula</a></li>
+</ul>
+</li>
+</ul>
+<h1 id="1-The-notation"><a href="#1-The-notation" class="headerlink" title="1. The notation"></a>1. The notation</h1><p>We’ll agree on one way of using notation to represent a problem’s properties.</p>
+<blockquote>
+<p>x(i) is the input value, also called the <strong><em><code>input feature</code></em></strong>.</p>
+<p>y(i) is the output we’re trying to predict.</p>
+<p>A pair (x(i), y(i)) is called a <code>training example</code>.</p>
+<p>The number of <code>training example</code>s is called <code>m</code>. So i&#x3D;1,2,3,…,m</p>
+</blockquote>
+<p>Note that <code>(i)</code> is only the value’s index, not an exponent</p>
+<blockquote>
+<p>We use the letters <code>X</code>, <code>Y</code> to denote the space of the input and the output</p>
+<p>For example: <code>X = Y = ℝ</code></p>
+</blockquote>
+<p>Given a set of training data (a <code>training set</code>), our goal is to produce a function <code>h</code> such that <code>h(x)</code> predicts the value of <code>y</code> as closely as possible.</p>
+<blockquote>
+<p><code>h</code> is short for <em>Hypothesis</em>; the reason for this name is simply that long ago people named it that, and the name stuck.</p>
+</blockquote>
+<p>So our process is:</p>
+<p><img src="/images/flickr/1844/43995414074_2c530b4cb8_o.png" alt="process"></p>
+<p>When y is a continuous value, such as a house price or a stock price, this is a <code>regression problem</code>.</p>
+<p>When y is only a small number of fixed values (true&#x2F;false - yes&#x2F;no), this is a <code>classification problem</code>.</p>
+<h1 id="2-Cost-Function"><a href="#2-Cost-Function" class="headerlink" title="2. Cost Function"></a>2. Cost Function</h1><p>We “measure” the accuracy of the hypothesis function using a function. That function is called the <em><code>cost function</code></em>.</p>
+<blockquote>
+<p>Before putting down any formula or function, come dig with me through a messy pile of knowledge that I’m sure will help you grasp the core of the <code>Cost Function</code>.</p>
+</blockquote>
+<h2 id="2-1-The-math"><a href="#2-1-The-math" class="headerlink" title="2.1. The math"></a>2.1. The math</h2><h3 id="2-1-1-Probability-and-Statistic"><a href="#2-1-1-Probability-and-Statistic" class="headerlink" title="2.1.1. Probability and Statistic"></a>2.1.1. Probability and Statistic</h3><p>In probability and statistics there is a concept called <code>Gaussian Distributed</code>.</p>
+<blockquote>
+<p>That’s right, you’re not misreading. <code>Gaussian</code> is also a famous feature of…Photoshop, where it <em>blurs</em> the selected area. That feature is called <code>Gaussian Blur</code>.</p>
+</blockquote>
+<p>In probability theory, the <code>normal distribution</code>, also called the <code>Gauss distribution</code>, <code>Gaussian distribution</code> or <code>Laplace-Gauss distribution</code>, is a form of continuous probability distribution (<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Continuous_probability_distribution">Continuous probability distribution</a>).</p>
+<p>The reason I bring up the normal distribution is that by the <em>central limit theorem (<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Central_limit_theorem">Central limit theorem</a>)</em>, in the most general form of the normal distribution, the distribution of the sum of very many independent random variables is approximately normal.</p>
+<p>That is, the more <code>training example</code>s there are, the closer each <code>training example</code>‘s value is to our <code>hypothesis</code> function.</p>
+<p>In short, we pick the parameters so that the distance from the <code>hypothesis</code> function’s graph to the <code>y</code> of the <code>training example</code>s is as short as possible.</p>
+<h3 id="2-1-2-Variance"><a href="#2-1-2-Variance" class="headerlink" title="2.1.2. Variance"></a>2.1.2. Variance</h3><blockquote>
+<p>In probability theory and statistics, the variance of a random variable is a measure of that variable’s statistical dispersion; it says how far the variable’s values typically lie from the expected value.</p>
+</blockquote>
+<p>By this definition of variance, the graph representing the expected values is exactly our hypothesis function’s graph. The variance is exactly the value we want as small as possible</p>
+<blockquote>
+<p>The variance of a random variable is the square of the standard deviation.</p>
+</blockquote>
+<p>As said in the previous section, when our set of <code>training example</code> input values is large enough, we can treat each training example as a random variable with a normal distribution.</p>
+<p>So we have:</p>
+<p>The expected set &#x3D; hypothesis</p>
+<p>$h_\theta(x)&#x3D;\theta_0+\theta_1x$</p>
+<p>The standard deviation:</p>
+<p>$latex h_\theta(x^{(i)})-y^{(i)}$</p>
+<p>Variance &#x3D; (standard deviation)2</p>
+<p>So the variance over the set of training examples is:</p>
+<p>$latex \frac{1}{m}\sum_{i&#x3D;1}^m(h_\theta(x^{(i)})-y^{(i)})^2$</p>
+<p>Our job is to find the minimum value of the formula above.</p>
+<h2 id="2-2-Derivative"><a href="#2-2-Derivative" class="headerlink" title="2.2. Derivative"></a>2.2. Derivative</h2><p>To find the maximum &#x2F; minimum value of a function we can use the derivative.</p>
+<h3 id="2-2-1-A-mathematical-example"><a href="#2-2-1-A-mathematical-example" class="headerlink" title="2.2.1. A mathematical example"></a>2.2.1. A mathematical example</h3><p>A ball is thrown into the air. The ball’s height above the ground at any time <em>t</em> is given by the formula:</p>
+<p>h &#x3D; 3 + 14t -5t2</p>
+<p>So what is the ball’s maximum height?</p>
+<p>Applying the derivative, we solve this problem as follows:</p>
+<p>$latex \frac{\text{d}}{\text{d}t}h&#x3D;0+14-5(2t)&#x3D;14-10t$</p>
+<p>The function above represents the <em>rate of change</em> of the height h at time t. So at the maximum height, the rate of change of the height h &#x3D; 0 (because the ball stops rising and starts falling).</p>
+<p><img src="/images/flickr/1972/43929799745_140b61938a_o.png" alt="hypolic function"></p>
+<p>So we have:</p>
+<p>[code lang&#x3D;text] 14-10t &#x3D; 0</p>
+<p>=&gt; t &#x3D; 1.4 [&#x2F;code]</p>
+<p>So the maximum height is</p>
+<p>[code lang&#x3D;text] h &#x3D; 3 + 14x1.4 - 10x1.4x1.4 &#x3D; 12.8 [&#x2F;code]</p>
+<h3 id="2-2-2-Maximum-or-minimum"><a href="#2-2-2-Maximum-or-minimum" class="headerlink" title="2.2.2. Maximum or minimum"></a>2.2.2. Maximum or minimum</h3><p>How do we know whether a function has a maximum or a minimum value? Going by the graph would take a lot of time and effort.</p>
+<p>Here we use the derivative again (one more time):</p>
+<p>[code lang&#x3D;text] f’(t) &#x3D; 14 - 10t, at t &#x3D; 1.4 f’(t) &#x3D; 0</p>
+<p>=&gt; f’’(t) &#x3D; -10, at t &#x3D; 1.4 f’’(t) &#x3D; -10 [&#x2F;code]</p>
+<p>This is called the <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Derivative_test#Second_derivative_test_(single_variable)">Second Derivative Test</a>, stated as:</p>
+<blockquote>
+<p>When a function’s rate of change &#x3D; 0 at a point x, then the value of that function’s second derivative at x, if:</p>
+<p>Less than 0: that is a maximum value.</p>
+<p>Greater than 0: that is a minimum value.</p>
+<p>Equal to 0: the function’s maximum&#x2F;minimum cannot be determined yet.</p>
+</blockquote>
+<h2 id="2-3-The-formula"><a href="#2-3-The-formula" class="headerlink" title="2.3. The formula"></a>2.3. The formula</h2><p>Applying both the derivative and the math above, we get:</p>
+<p>$latex \frac{1}{2m}\sum_{i&#x3D;1}^m(h_\theta(x^{(i)})-y^{(i)})^2$</p>
+<p>with</p>
+<p>$latex h_\theta(x^{(i)}) &#x3D; \theta_{0} + \theta_{1}x^{(i)}$</p>
+<blockquote>
+<p>The reason for the 2 in the denominator is to cancel out when we take the derivative. Overall it doesn’t affect the result, since the goal is finding the minimum of the function above.</p>
+</blockquote>
+<p>So we look for the values of $latex \theta_{0}$ and $latex \theta_{1}$ that make the function above smallest.</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="reward-container">
+  <div>Buy me a coffee</div>
+  <button>
+    Donate
+  </button>
+  <div class="post-reward">
+      <div>
+        <img src="/images/theme/paypal.png" alt="Hunter Tran PayPal">
+        <span>PayPal</span>
+      </div>
+
+  </div>
+</div>
+
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>Post author:  </strong>Hunter Tran
+  </li>
+  <li class="post-copyright-link">
+      <strong>Post link: </strong>
+      <a href="https://huntertran.github.io/blog/2018/09/22/ml-model-and-cost-function/" title="Machine Learning - 1.2 - Model and Cost Function">https://huntertran.github.io/blog/2018/09/22/ml-model-and-cost-function/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>Copyright Notice:  </strong>All articles in this blog are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> unless stating additionally.
+  </li>
+</ul>
+</div>
+
+          <div class="followme">
+  <span>Welcome to my other publishing channels</span>
+
+  <div class="social-list">
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="https://twitter.com/huntertrantuan">
+            <span class="icon">
+              <i class="fab fa-twitter"></i>
+            </span>
+
+            <span class="label">Twitter</span>
+          </a>
+      </div>
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+      </div>
+  </div>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/cost-function/" rel="tag"># cost function</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2018/09/14/machine-learning-introduction/" rel="prev" title="Machine Learning - 1.1 - Introduction">
+                  <i class="fa fa-angle-left"></i> Machine Learning - 1.1 - Introduction
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2018/09/27/machine-learning-parameter-learning/" rel="next" title="Machine Learning - 1.3 - Parameter Learning">
+                  Machine Learning - 1.3 - Parameter Learning <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+      <div class="tabs tabs-comment">
+        <ul class="nav-tabs">
+            <li class="tab"><a href="#comment-disqus">disqus</a></li>
+            <li class="tab"><a href="#comment-utterances">utterances</a></li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane disqus" id="comment-disqus">
+              
+  <div class="comments" id="disqus_thread">
+    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+  </div>
+  
+            </div>
+            <div class="tab-pane utterances" id="comment-utterances">
+              <div class="comments utterances-container"></div>
+            </div>
+        </div>
+      </div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2011 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Hunter Tran</span>
+  </div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+  <a role="button" class="book-mark-link book-mark-link-fixed"></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"huntertran-blog","count":true,"i18n":{"disqus":"disqus"}}</script>
+<script src="/js/third-party/comments/disqus.js" defer></script>
+<script class="next-config" data-name="utterances" type="application/json">{"enable":true,"repo":"huntertran/huntertran-blog-comments","issue_term":"pathname","theme":"github-dark"}</script>
+<script src="/js/third-party/comments/utterances.js" defer></script>
+<script>
+  document.querySelectorAll('.menu-item a[href="/tools/"]').forEach(function(el) {
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener');
+  });
+</script>
+
+</body>
+</html>
