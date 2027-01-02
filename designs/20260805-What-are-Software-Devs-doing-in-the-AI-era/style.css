@@ -1,0 +1,59 @@
+/* Night on the lake: the header follows the sky. */
+.essay { --head-bg: #0a1b2b; --head-ink: #e9f3f0; }
+.essay-head { background: #06161f; }
+/* Keep the title clear of the orb. */
+.essay h1 { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 37rem; }
+.essay-title { text-shadow: 0 0 .35em #06161f, 0 0 .12em #06161f; }
+
+/* The orb falls once, hits the water at --hit, and then the lake never gets quite still again.
+   Without animation, hero.svg is the moment of the splash. */
+@media (prefers-reduced-motion: no-preference) {
+  .art { --hit: 1.9s; }
+  .fall { animation: fall 1.6s .3s cubic-bezier(.33, 0, .67, .33) both, dip 2.6s var(--hit) ease-out, float 5s 4.5s ease-in-out infinite; }
+  .trail { animation: fade .5s var(--hit) both; }
+  .halo { animation: pulse 5s 4.5s ease-in-out infinite; }
+  .glow { animation: glow 1.6s .3s ease-in both; }
+  .glints { animation: pulse 3s ease-in-out infinite; }
+  .mist { animation: turn 24s linear infinite; }
+  .wave { animation: spread 9.8s calc(var(--hit) + .5s + var(--n) * 1.4s) cubic-bezier(.2, .5, .6, 1) infinite both; }
+  .surge { animation: surge 3.4s calc(var(--hit) + var(--n) * .28s) cubic-bezier(.12, .6, .4, 1) both; }
+  .wave ellipse, .surge { vector-effect: non-scaling-stroke; }
+  .wave ellipse:first-child { transform: translateY(calc(6px / var(--k))); }
+  .waterline { animation: glow .6s calc(var(--hit) + .3s) both; }
+  .crown { transform-origin: 800px 358px; animation: crown 1.3s var(--hit) both; }
+  .drop { animation: drop 1.5s var(--hit) both; }
+  .hit { animation: rock 3.6s calc(var(--hit) + .45s) ease-out; }
+  .hit.far { animation-delay: calc(var(--hit) + .7s); }
+  .bob { animation: bob 4s ease-in-out infinite alternate; }
+  .bob.far { animation-delay: -2s; }
+}
+@keyframes fall { from { transform: translateY(-370px); } to { transform: translateY(0); } }
+@keyframes dip { 0% { transform: translateY(0); } 14% { transform: translateY(74px); } 42% { transform: translateY(-20px); } 66% { transform: translateY(12px); } 84% { transform: translateY(-4px); } 100% { transform: translateY(0); } }
+@keyframes float { 50% { transform: translateY(9px); } }
+@keyframes fade { to { opacity: 0; } }
+@keyframes pulse { 50% { opacity: .6; } }
+@keyframes glow { from { opacity: 0; } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes spread { 0% { transform: scale(calc(var(--k) * .07)); opacity: 0; } 8% { opacity: .95; } 100% { transform: scale(var(--k)); opacity: 0; } }
+@keyframes surge { 0% { transform: scale(.06); opacity: 0; } 5% { opacity: 1; } 30% { opacity: .7; } 60% { opacity: .4; } 100% { transform: scale(1.25); opacity: 0; } }
+@keyframes crown { 0% { transform: scale(.55, 0); opacity: 1; } 32% { transform: scale(1.08, 1.5); opacity: 1; animation-timing-function: ease-in; } 100% { transform: scale(1.5, 0); opacity: 0; } }
+@keyframes drop { 0% { transform: translate(var(--x), var(--y)); opacity: 0; animation-timing-function: cubic-bezier(.1, .7, .5, 1); } 6% { opacity: 1; } 42% { transform: translateY(-34px); animation-timing-function: ease-in; } 85% { opacity: 1; } 100% { transform: translate(calc(var(--x) * -.5), calc(var(--y) * .9)); opacity: 0; } }
+@keyframes rock { 0%, 100% { transform: none; } 14% { transform: translateY(-20px) rotate(8deg); } 32% { transform: translateY(12px) rotate(-7deg); } 52% { transform: translateY(-9px) rotate(4deg); } 74% { transform: translateY(4px) rotate(-2deg); } }
+@keyframes bob { from { transform: translateY(-2px) rotate(-1.2deg); } to { transform: translateY(3px) rotate(1.2deg); } }
+
+/* On phones and upright tablets, keep the orb and the boat in view, above the title, without a gap on the right. */
+@media (max-width: 700px), (orientation: portrait) {
+  .art svg { position: absolute; left: 50%; width: auto; min-width: 100%; height: 80%; aspect-ratio: 1200 / 630; transform: translateX(max(-75%, 50vw - 100%)); }
+}
+
+/* The drawings move, see script.js. The button stops all of them. */
+.drawing { position: relative; }
+.drawing pre { padding-bottom: 52px; }
+.drawing .hot { color: #ffb35c; text-shadow: 0 0 .7em rgb(255 154 61 / .55); }
+.drawing .bright { color: #fff; }
+.drawing .bad { color: #ffa08c; text-shadow: 0 0 .7em rgb(255 110 80 / .5); }
+.drawing .dim { color: #8fb7b4; }
+.drawing button { position: absolute; right: 8px; bottom: 0; min-height: 44px; padding: 0 12px; border: 0; background: none; color: #a9cbc6; font: 400 .75rem "JetBrains Mono", ui-monospace, monospace; cursor: pointer; }
+.drawing button:hover { color: #fff; }
+.drawing button:focus-visible { outline-color: #ffb35c; outline-offset: -6px; }
+@media print { .drawing button { display: none; } }

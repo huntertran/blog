@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect with Google Cloud Compute Engine (Virtual Machine) using PuTTY | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="I don’t know why Google makes it so challenging to connect to its Compute Engine cloud service. Even the name is confusing. Why don’t they just call it Virtual Machine?">
+<link rel="canonical" href="https://huntertran.ca/2020/07/20/connect-with-google-cloud-compute-engine-virtual-machine-using-putty/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="Connect with Google Cloud Compute Engine (Virtual Machine) using PuTTY">
+<meta property="og:description" content="I don’t know why Google makes it so challenging to connect to its Compute Engine cloud service. Even the name is confusing. Why don’t they just call it Virtual Machine?">
+<meta property="og:url" content="https://huntertran.ca/2020/07/20/connect-with-google-cloud-compute-engine-virtual-machine-using-putty/">
+<meta property="og:image" content="https://huntertran.ca/share/2020/07/20/connect-with-google-cloud-compute-engine-virtual-machine-using-putty/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Connect with Google Cloud Compute Engine (Virtual Machine) using PuTTY">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2020-07-20">
+<meta property="article:tag" content="compute engine">
+<meta property="article:tag" content="google cloud">
+<meta property="article:tag" content="putty">
+<meta property="article:tag" content="virtual machine">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#8fd0f5;color:#04263f">
+    <div class="post-title">
+      <h1>Connect with Google Cloud Compute Engine (Virtual Machine) using PuTTY</h1>
+      <p><time datetime="2020-07-20">July 20, 2020</time></p>
+    </div>
+    <img src="/share/2020/07/20/connect-with-google-cloud-compute-engine-virtual-machine-using-putty/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Have-your-Compute-Engine-ready">1. Have your Compute Engine ready</a></li><li class="level-2"><a href="#2-Have-your-local-machine-ready">2. Have your local machine ready</a></li><li class="level-2"><a href="#3-Add-key-to-the-virtual-machine">3. Add key to the virtual machine</a></li><li class="level-2"><a href="#4-Connect-with-WinSCP">4. Connect with WinSCP</a></li></ol>
+    </details>
+    <div class="prose">
+<p>I don’t know why Google makes it so challenging to connect to its Compute Engine cloud service. Even the name is confusing. Why don’t they just call it Virtual Machine?</p>
+<p>Anyway, here is how to connect.</p>
+<!-- more -->
+<h2 id="1-Have-your-Compute-Engine-ready" tabindex="-1">1. Have your Compute Engine ready</h2>
+<p>After creating a VM instance, note the External IP. Click on the little three-dot icon at the end of the VM and choose <code>View network details</code></p>
+<figure class=""><img src="https://i.imgur.com/8QeJ7Yz.png" alt="network" loading="lazy"><figcaption>network</figcaption></figure>
+<p>On the new open site, choose Firewall and make sure <code>tcp:22</code> is allowed (so we can use ssh to connect)</p>
+<figure class=""><img src="https://i.imgur.com/oGJRuPE.png" alt="tcp22" loading="lazy"><figcaption>tcp22</figcaption></figure>
+<h2 id="2-Have-your-local-machine-ready" tabindex="-1">2. Have your local machine ready</h2>
+<p>You will need to generate a public-private key pair on your local machine. In this tutorial, I use <code>puttygen</code> installed alongside with <a href="https://chocolatey.org/packages/putty"><code>putty</code></a></p>
+<p>Click generate and move your mouse in the blank area until a key appeared</p>
+<figure class=""><img src="https://i.imgur.com/5xJDSzQ.png" alt="move" loading="lazy"><figcaption>move</figcaption></figure>
+<p>Enter a password for the generated key, change the <code>Key comment</code> to something easy to remember (this will be your username later), click <code>Save private key</code> to a <code>.ppk</code> file.</p>
+<p>Copy the key shown in the box.</p>
+<figure class=""><img src="https://i.imgur.com/Q0xhVqQ.png" alt="save the key" loading="lazy"><figcaption>save the key</figcaption></figure>
+<h2 id="3-Add-key-to-the-virtual-machine" tabindex="-1">3. Add key to the virtual machine</h2>
+<p>Click the ssh button on your VM instance to open the online ssh window</p>
+<p>Call the following commands:</p>
+<p>Create .ssh folder</p>
+<p>sudo mkdir -p ~/.ssh</p>
+<p>Write the key to the <code>authorized_keys</code> file</p>
+<p>sudo echo your_copied_key_here &gt;&gt; ~/.ssh/authorized_keys</p>
+<p>Set permission for the file and folder</p>
+<p>sudo chmod -R go= ~/.ssh</p>
+<h2 id="4-Connect-with-WinSCP" tabindex="-1">4. Connect with <a href="https://github.com/winscp/winscp">WinSCP</a></h2>
+<p>Wait, the title said Putty isn’t it? Hang on; we are getting there.</p>
+<p><a href="https://github.com/winscp/winscp">WinSCP</a> is a popular SFTP client and FTP client for Microsoft Windows, as they said. It’s open-source and can be installed via <a href="https://www.microsoft.com/store/apps/9p0pq8b65n8x">MS Store</a> or <a href="https://chocolatey.org/packages/winscp">Chocolatey</a></p>
+<p>Filled in the information you have. The username IS the key comment you set above. Then click on <code>Advanced...</code></p>
+<figure class=""><img src="https://i.imgur.com/VW4Xk88.png" alt="winscp" loading="lazy"><figcaption>winscp</figcaption></figure>
+<p>Choose <code>Environment</code> &gt; <code>SFTP</code>, then paste this line to the box <code>SFTP Server</code> to allow root permission on all files and folders</p>
+<blockquote>
+<p>This works with Ubuntu only. Other distribution may have a different location of <code>sftp-server</code></p>
+</blockquote>
+<p>sudo su -c /usr/lib/openssh/sftp-server</p>
+<figure class=""><img src="https://i.imgur.com/dIgyNUA.png" alt="sudo" loading="lazy"><figcaption>sudo</figcaption></figure>
+<p>Choose SSH &gt; Authentication and browse to the private key you saved before. Click OK to go back to the login screen</p>
+<figure class=""><img src="https://i.imgur.com/x9MyGPp.png" alt="private key" loading="lazy"><figcaption>private key</figcaption></figure>
+<p>When logging in, you will be asked for the password. This is the password you’ve set for your private key before.</p>
+<p>After connecting, click Commands &gt; Open in PuTTY, and voilà, the ssh window appeared and connected, asking for the same password.</p>
+<figure class=""><img src="https://i.imgur.com/iMSGvYB.png" alt="open in putty" loading="lazy"><figcaption>open in putty</figcaption></figure>
+<figure class=""><img src="https://i.imgur.com/qKuzGiy.png" alt="console" loading="lazy"><figcaption>console</figcaption></figure>
+<p>I don’t know why, but connect directly with PuTTY or SuperPuTTY DOES NOT WORK.</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/Others/">Others</a> <a href="/tags/compute-engine/">#compute engine</a> <a href="/tags/google-cloud/">#google cloud</a> <a href="/tags/putty/">#putty</a> <a href="/tags/virtual-machine/">#virtual machine</a> </p>
+  <nav aria-label="More posts"><a href="/2019/10/19/refactoring-clones-type-2/">Older<b lang="en">[java] Refactoring Clones type 2</b></a><a href="/2020/07/30/migrate-azure-devops-tfs-to-git-reserving-history/">Newer<b lang="en">Migrate Azure DevOps TFS to Git reserving history</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2020/07/20/connect-with-google-cloud-compute-engine-virtual-machine-using-putty/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

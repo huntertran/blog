@@ -1,0 +1,71 @@
+/* Transportation in Europe: used tickets on Paris metro green. Each city keeps the colour of its real ticket. */
+@import url("/fonts/archivo/wdth.css");
+:root { --green: #0b5a43; --head-bg: var(--green); --head-ink: #fff; --mark: light-dark(#0b8a63, #3fc79a); --sophia: #ff4fa0; --nice: #86cdf5; --salzburg: #f3eee2; --paris: #fff; --foil: linear-gradient(170deg, #ff9ecb, #ffe28a 22%, #9ff0c8 42%, #8fd0ff 62%, #d3a8ff 82%, #ff9ecb); }
+.tickets { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 32px clamp(32px, 5vw, 80px); align-items: center; padding: clamp(16px, 2.5vw, 36px) var(--gutter) clamp(36px, 5vw, 72px); background: var(--green); color: #fff; overflow: hidden; }
+.tickets-title { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.tickets-title h1 { font: 800 clamp(2.75rem, 5.2vw, 6.25rem)/.95 "Archivo Variable", "Archivo", system-ui, sans-serif; font-stretch: 78%; letter-spacing: -.025em; }
+.tickets-title p { margin: 0; }
+.tickets-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+
+/* The language switch. The post is Vietnamese, with the English version in a <div lang="en"> at its end. */
+:root:not(:has(#english:checked)) :is(.tickets ul, .prose > div, .contents li)[lang="en"],
+:root:has(#english:checked) :is(.tickets ul, .prose > *, .contents li):not([lang="en"]) { display: none; }
+.language { display: flex; border: 0; margin: 0; padding: 0; min-width: 0; }
+.language label { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 18px; border: 2px solid #fff; font-weight: 600; cursor: pointer; }
+.language label + label { margin-left: -2px; }
+.language label:has(:checked) { background: #fff; color: #000; }
+.language label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 4px; }
+.language input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.tickets ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); list-style: none; margin: 0; padding: 0; }
+
+/* The paper is a layer behind the text, so its notches don't cut off the focus outline. */
+.ticket { --stub: 52px; position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: clamp(200px, 17vw, 250px); padding: 18px calc(var(--stub) + 16px) 18px 22px; color: #000; text-decoration: none; line-height: 1.35; transform: rotate(var(--turn)); transition: transform .2s; }
+.ticket::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--paper); border-radius: 6px; mask: radial-gradient(circle 9px at calc(100% - var(--stub)) 0, #0000 97%, #000), radial-gradient(circle 9px at calc(100% - var(--stub)) 100%, #0000 97%, #000); mask-composite: intersect; }
+.ticket:hover, .ticket:focus-visible { transform: rotate(0) translateY(-4px); }
+.ticket:focus-visible { outline: 4px solid #fff; outline-offset: 4px; }
+.place { font-weight: 600; font-size: 1.1875rem; }
+.ticket b { margin-block: auto; font: 800 clamp(2.75rem, 4.3vw, 4.25rem)/1.15 "Archivo Variable", "Archivo", system-ui, sans-serif; font-stretch: 78%; letter-spacing: -.02em; white-space: nowrap; }
+.system, .terms { font-size: .9375rem; }
+.terms span { display: block; }
+.stub { position: absolute; inset: 14px 0 14px auto; width: var(--stub); display: grid; place-items: center; border-left: 2px dashed #0008; writing-mode: vertical-rl; font-weight: 600; font-size: 1rem; }
+.sophia { --paper: var(--sophia); --turn: -2.5deg; }
+.nice { --paper: linear-gradient(to top right, #2f93d6 26%, #0000 26.3%) 0 100% / 100% 100%, var(--nice); --turn: 1.5deg; }
+.salzburg { --paper: var(--foil) 0 0 / 18px 100% no-repeat, var(--salzburg); --turn: 2deg; padding-left: 36px; }
+.paris { --paper: var(--paris); --turn: -1.5deg; }
+@media (prefers-reduced-motion: reduce) { .ticket { transition: none; } }
+@media (max-width: 1000px) { .tickets { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .tickets ul { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ticket { min-height: 164px; padding-block: 12px; }
+  .ticket b { font-size: 3rem; }
+}
+
+/* Each city's section starts with a piece of its ticket. */
+.post .prose h2, .post .prose h3 { font-family: "Archivo Variable", "Archivo", system-ui, sans-serif; font-weight: 800; font-stretch: 85%; letter-spacing: -.015em; }
+.post .prose h2 { font-size: 2.5rem; }
+.post .prose h3 { font-size: 1.75rem; }
+.post .prose h4 { width: fit-content; margin-top: 2.6em; padding: 12px 34px 12px 18px; background: var(--paper); color: #000; font-size: 1.25rem; border-radius: 4px; mask: radial-gradient(circle 7px at 100% 50%, #0000 97%, #000); }
+.prose h4[id^="2-2-1"] { --paper: var(--sophia); }
+.prose h4[id^="2-2-2"] { --paper: var(--nice); }
+.prose h4[id^="2-2-3"] { --paper: var(--foil) 0 0 / 10px 100% no-repeat, var(--salzburg); padding-left: 26px; }
+.prose h4[id^="2-2-4"] { --paper: light-dark(#0b5a43, #fff); color: light-dark(#fff, #000); }
+
+/* <paris-zones>: five rings, and which airport a ticket reaches. */
+paris-zones { display: block; margin: 2em 0; padding: clamp(18px, 4vw, 32px); background: var(--green); color: #fff; }
+paris-zones fieldset { display: flex; flex-wrap: wrap; border: 0; margin: 0; padding: 0; min-width: 0; }
+paris-zones legend { padding: 0 0 10px; font-weight: 600; }
+paris-zones label { position: relative; flex: 1 1 0; display: grid; place-items: center; min-height: 48px; border: 2px solid #fff; font-weight: 600; cursor: pointer; }
+paris-zones label + label { margin-left: -2px; }
+paris-zones label:has(:checked) { background: #fff; color: #000; }
+paris-zones label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 4px; }
+paris-zones input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+paris-zones svg { display: block; width: min(100%, 27rem); margin: 22px auto; }
+paris-zones .ring { fill: #0b5a43; stroke: #8fc7b3; stroke-width: 1.5; transition: fill .2s; }
+paris-zones .ring.in { fill: #ffd9ea; stroke: #0b5a43; }
+paris-zones text { fill: #fff; font: 600 16px var(--shell); text-anchor: middle; }
+paris-zones text.name { text-anchor: start; }
+paris-zones text.in { fill: #000; }
+paris-zones .airport circle { fill: #000; stroke: #fff; stroke-width: 2; }
+paris-zones .airport.in circle { fill: var(--sophia); stroke: #000; }
+.post .prose paris-zones p { margin: 0; min-height: 3.4em; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { paris-zones .ring { transition: none; } }

@@ -1,0 +1,48 @@
+/* Bool values: a hotel room at night. Every switch is one bit, and lights up its part of the room. */
+.room { background: #000; color: #fff; }
+.bits { display: flex; border: 0; margin: 0; padding: 0; min-width: 0; height: 44vh; min-height: 350px; max-height: 500px; }
+.bits legend { position: absolute; left: -9999px; }
+.bit { flex: 1 1 0; min-width: 0; display: grid; grid-template: auto 1fr auto / 1fr auto; padding: 28px clamp(16px, 2.4vw, 40px) 22px; background: #1d1b26; color: #aaa5ba; cursor: pointer; transition: background-color .2s, color .2s; }
+.bit[hidden] { display: none; }
+.bit + .bit { border-left: 1px solid #000; }
+.bits:not(:has(.masks:not([hidden]))) .oven, .masks { padding-left: var(--gutter); }
+.bit:has(:checked) { color: #000; background: var(--lamp); }
+.masks { --lamp: #7df0b2; }
+.oven { --lamp: #ff8a3c; }
+.microwave { --lamp: #ffdc4a; }
+.tv { --lamp: #8ccbff; }
+.bit svg { width: clamp(64px, 10vw, 150px); }
+.bit:not(:has(:checked)) .lit { visibility: hidden; }
+
+/* A wall switch: the rocker sits at the top when it is on. */
+.bit input { appearance: none; grid-column: 2; grid-row: 1; margin: 0; width: 54px; height: 84px; border-radius: 6px; background: #f4f1ea; border: 2px solid #000; cursor: pointer; display: grid; padding: 7px; }
+.bit input::before { content: ""; width: 100%; height: 50%; align-self: end; border-radius: 3px; background: #8b8678; }
+.bit input:checked::before { align-self: start; background: #000; }
+.bit input:disabled { cursor: default; }
+.bit:has(:focus-visible) { outline: 4px solid #fff; outline-offset: -8px; }
+.bit:has(:checked:focus-visible) { outline-color: #000; }
+.bit input:focus-visible { outline: none; }
+
+.digit { grid-column: 1 / -1; align-self: end; font-size: clamp(7rem, 14vw, 13rem); font-weight: 800; font-stretch: 125%; letter-spacing: -.04em; line-height: .74; padding-bottom: .09em; }
+.name { grid-column: 1 / -1; margin-top: 12px; font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+.name code { font-weight: 400; white-space: nowrap; }
+
+.stored { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 16px var(--gutter); min-height: 104px; }
+.total { min-width: 1.25em; font-size: 4rem; font-weight: 800; font-stretch: 125%; letter-spacing: -.04em; line-height: 1; }
+.sum { flex: 1 1 20rem; min-width: 0; font-size: 1rem; line-height: 1.5; }
+.stored button { min-height: 48px; padding: 0 20px; border: 0; background: #fff; color: #000; font: 600 1rem var(--text); cursor: pointer; }
+.stored button:hover { background: #7df0b2; }
+
+@media (max-width: 700px) {
+  .bits { height: auto; min-height: 0; }
+  .bit { grid-template: auto auto auto auto / 1fr; justify-items: start; gap: 18px; padding: 20px 8px 14px 12px; }
+  .bit svg { width: min(64px, 100%); }
+  .bit input { grid-column: 1; grid-row: 2; }
+  .digit { font-size: 6.5rem; }
+  .bits:has(.masks:not([hidden])) .digit { font-size: min(6.5rem, 22vw); }
+  .name { margin: 0; font-size: clamp(.75rem, 3.7vw, .875rem); }
+  .name code { display: block; }
+  .sum { flex-basis: 60%; font-size: .875rem; min-height: 6em; display: flex; align-items: center; }
+  .stored button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .bit { transition: none; } }

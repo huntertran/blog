@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" class="tutorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Enum pattern | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="An enum (short for “Enumeration”) is a value type that represents a set of named constants. This type allow you to define a set of named values that have underlying values, usually numeric ones.">
+<link rel="canonical" href="https://huntertran.ca/2025/01/01/The-Enum-pattern/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="The Enum pattern">
+<meta property="og:description" content="An enum (short for “Enumeration”) is a value type that represents a set of named constants. This type allow you to define a set of named values that have underlying values, usually numeric ones.">
+<meta property="og:url" content="https://huntertran.ca/2025/01/01/The-Enum-pattern/">
+<meta property="og:image" content="https://huntertran.ca/share/2025/01/01/The-Enum-pattern/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Enum pattern">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2025-01-01">
+<meta property="article:tag" content="Angular">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/archivo/wdth.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/tutorial.css">
+<link rel="stylesheet" href="/designs/20250101-The-Enum-pattern/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="tutorial-head">
+    <h1>The Enum pattern</h1>
+    <p>JavaScript and TypeScript<br><time datetime="2025-01-01">January 1, 2025</time></p>
+  </header>
+  
+<fieldset class="enum">
+  <legend>Pick a value of <code>Color</code></legend>
+  <label class="value red">
+    <input type="radio" name="color" value="1" checked>
+    <b>Red</b>
+    <code>1 #FF0000</code>
+    <span class="log"><code>console.log(Color.Red.Description);</code><span>A vibrant, bold, and attention-grabbing color</span></span>
+  </label>
+  <label class="value green">
+    <input type="radio" name="color" value="2">
+    <b>Green</b>
+    <code>2 #00FF00</code>
+    <span class="log"><code>console.log(Color.Green.Description);</code><span>A calming, soothing, and trustworthy color.</span></span>
+  </label>
+  <label class="value blue">
+    <input type="radio" name="color" value="3">
+    <b>Blue</b>
+    <code>3 #0000FF</code>
+    <span class="log"><code>console.log(Color.Blue.Description);</code><span>A fresh, natural, and balancing color.</span></span>
+  </label>
+</fieldset>
+
+  <div class="prose">
+<p>An enum (short for “Enumeration”) is a value type that represents a set of named constants. This type allow you to define a set of named values that have underlying values, usually numeric ones.</p>
+<p>In this post, we will discuss on how to extent this type to store more data, and use them in a simple Angular select list.</p>
+<!--more-->
+<h2 id="Enum-in-different-languages" tabindex="-1">Enum in different languages</h2>
+<p>In TypeScript, you can set enum value to a string</p>
+<pre class="language-ts"><code class="language-ts"><span class="token keyword">export</span> <span class="token keyword">enum</span> Color <span class="token punctuation">{</span>
+    Red <span class="token operator">=</span> <span class="token string">'red'</span><span class="token punctuation">,</span>
+    Green <span class="token operator">=</span> <span class="token string">'green'</span><span class="token punctuation">,</span>
+    Blue <span class="token operator">=</span> <span class="token string">'blue'</span>
+<span class="token punctuation">}</span></code></pre>
+<p>You can also get value of the enum by a function. Head <a href="https://www.typescriptlang.org/docs/handbook/enums.html">here</a> for more info. But be careful while using these. This is pretty wild, and prone to cause problems when the project get larger, and multiple devs joined.</p>
+<p>Enum in TypeScript is different from most of the other programming languages, where you can only set value of enum with numeric values like int, uint, long, etc.</p>
+<p>What if you want to include more data into your enum. In the above example, how can you add the hex color code, along side with a short description?</p>
+<h2 id="The-Enum-pattern" tabindex="-1">The Enum pattern</h2>
+<p>Simply put, you can declare your enum as a class with static property, then use them as a normal enum</p>
+<pre class="language-ts"><code class="language-ts"><span class="token comment">// for TypeScript</span>
+
+<span class="token keyword">export</span> <span class="token keyword">class</span> <span class="token class-name">Color</span> <span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token keyword">static</span> Red <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Color</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token string">"red"</span><span class="token punctuation">,</span> <span class="token string">"#FF0000"</span><span class="token punctuation">,</span> <span class="token string">"A vibrant, bold, and attention-grabbing color"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">public</span> <span class="token keyword">static</span> Green <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Color</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token string">"green"</span><span class="token punctuation">,</span> <span class="token string">"#00FF00"</span><span class="token punctuation">,</span> <span class="token string">"A calming, soothing, and trustworthy color."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">public</span> <span class="token keyword">static</span> Blue <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Color</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token string">"blue"</span><span class="token punctuation">,</span> <span class="token string">"#0000FF"</span><span class="token punctuation">,</span> <span class="token string">"A fresh, natural, and balancing color."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">public</span> <span class="token keyword">get</span> <span class="token function">Id</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">:</span> <span class="token builtin">number</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>id<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">public</span> <span class="token keyword">get</span> <span class="token function">Name</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">:</span> <span class="token builtin">string</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>name<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">public</span> <span class="token keyword">get</span> <span class="token function">Hex</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">:</span> <span class="token builtin">string</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>hex<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">public</span> <span class="token keyword">get</span> <span class="token function">Description</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">:</span> <span class="token builtin">string</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span>description<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+
+    <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token keyword">private</span> id<span class="token operator">:</span> <span class="token builtin">number</span><span class="token punctuation">,</span> <span class="token keyword">private</span> name<span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">,</span> <span class="token keyword">private</span> hex<span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">,</span> <span class="token keyword">private</span> description<span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>When you want to use it, you need to include the property you want to get</p>
+<pre class="language-ts"><code class="language-ts"><span class="token keyword">let</span> color<span class="token operator">:</span> Color <span class="token operator">=</span> Color<span class="token punctuation">.</span>Red<span class="token punctuation">;</span>
+<span class="token builtin">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>color<span class="token punctuation">.</span>Description<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// A vibrant, bold, and attention-grabbing color</span></code></pre>
+<p>In C#, the code is a little bit more complicated, and covered in this excellent article: <a href="https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/enumeration-classes-over-enum-types">Use enumeration classes instead of enum types</a></p>
+<p>That’s all for today. See you next time ;)</p>
+
+  </div>
+</article>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/JavaScript-and-TypeScript/">JavaScript and TypeScript</a> <a href="/tags/Angular/">#Angular</a> </p>
+  <nav aria-label="More posts"><a href="/2023/10/07/Canada-Express-Entry-Summary/">Older<b lang="en">Canada Express Entry Summary</b></a><a href="/2025/08/31/Grocery-stores-Price-per-Unit-add-on/">Newer<b lang="en">Grocery stores Price per Unit extension</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2025/01/01/The-Enum-pattern/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

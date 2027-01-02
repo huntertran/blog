@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ASP.NET] - Project Structure &amp; Package Manager | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="How do you organize your folders and files? Should you split things into several sub-projects? Should you use a package manager?">
+<link rel="canonical" href="https://huntertran.ca/2018/05/09/asp-net-project-structure-package-manager/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[ASP.NET] - Project Structure &amp; Package Manager">
+<meta property="og:description" content="How do you organize your folders and files? Should you split things into several sub-projects? Should you use a package manager?">
+<meta property="og:url" content="https://huntertran.ca/2018/05/09/asp-net-project-structure-package-manager/">
+<meta property="og:image" content="https://huntertran.ca/share/2018/05/09/asp-net-project-structure-package-manager/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[ASP.NET] - Project Structure &amp; Package Manager">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2018-05-09">
+<meta property="article:tag" content="architech">
+<meta property="article:tag" content="manager">
+<meta property="article:tag" content="package">
+<meta property="article:tag" content="project">
+<meta property="article:tag" content="structure">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#e4522b;color:#1b0702">
+    <div class="post-title">
+      <h1>[ASP.NET] - Project Structure &amp; Package Manager</h1>
+      <p><time datetime="2018-05-09">May 9, 2018</time></p>
+    </div>
+    <img src="/share/2018/05/09/asp-net-project-structure-package-manager/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Project-Solution">1. Project &amp; Solution</a></li><li class="level-3"><a href="#1-1-The-reasons">1.1. The reasons</a></li><li class="level-3"><a href="#1-2-Splitting-projects">1.2. Splitting projects</a></li><li class="level-2"><a href="#2-Package-Manager">2. Package Manager</a></li><li class="level-3"><a href="#2-1-For-backend-NUGET">2.1. For backend - NUGET</a></li><li class="level-3"><a href="#2-2-For-front-end-Yarn">2.2. For front-end - Yarn</a></li></ol>
+    </details>
+    <div class="prose">
+<p>How do you organize your folders and files? Should you split things into several sub-projects? Should you use a package manager?</p>
+<p>In this part I’ll lay out my personal experience with organizing and managing projects, and using a package manager</p>
+<!-- more -->
+<h2 id="1-Project-Solution" tabindex="-1">1. Project &amp; Solution</h2>
+<p>The easiest and simplest way is to have only 1 project. In Part 1 you also got “experience” typing the command to create a project.</p>
+<p>Visual Studio isn’t like that: it forces you into a concept called the “Solution”. With it, one or more projects live inside 1 solution. When you open a project created by the <code>dotnet new *</code> command in Visual Studio, it also creates some throwaway Solution and stuffs your project into it.</p>
+<p>It’s a good habit to create several projects for different purposes, serving your software project in general and ASP.NET in particular</p>
+<h3 id="1-1-The-reasons" tabindex="-1">1.1. The reasons</h3>
+<p>You wonder why you should split into so many projects? Wouldn’t keeping it all together save a ton of library-including work?</p>
+<h4 id="1-1-1-Reuse" tabindex="-1">1.1.1. Reuse</h4>
+<p>When some code with its own distinct purpose gets split into its own project, it becomes very easy to reuse in other projects.</p>
+<p>Say you have some helpers and classes that make connecting to a database fast and tidy. When it’s in its own project, you can easily push it to git, and other projects just clone it and use it. When you update that project on git, all of its clones get updated too.</p>
+<h4 id="1-1-2-Distribution" tabindex="-1">1.1.2. Distribution</h4>
+<p>Same example: your project is now at the library level, that is, it’s a library. You can lure your friends into using it, developing it further, contributing to it, packing it into a nuget package, blah blah blah and blah blah blah</p>
+<h4 id="1-1-3-Deployment" tabindex="-1">1.1.3. Deployment</h4>
+<p>Some company finds version 1.0 of your lib really nice and decides to download it and use it in their monstrous project. 10 years later you update your lib to version 2.0, reusing all the existing methods and functions, just changing the algorithm to make it run faster. The company only has to spend a minimal amount of effort to clone your lib, build it and replace the lib running in their production. Done. No need to rebuild the whole project, no need to redeploy.</p>
+<h4 id="1-1-4-You-name-it" tabindex="-1">1.1.4. You name it</h4>
+<p>The longer you stay in the coding trade, the more other benefits of this splitting you’ll discover.</p>
+<h3 id="1-2-Splitting-projects" tabindex="-1">1.2. Splitting projects</h3>
+<p>In the MVC pattern, Model-View-ViewModel are all tied together, so we don’t split them</p>
+<blockquote>
+<p>That said, some companies split the Model into its own project. This makes managing the code easier. Sometimes they split the Controller into a project too</p>
+</blockquote>
+<p>One rule I often use for splitting projects is based on its purpose. For example:</p>
+<ul>
+<li>Unit Test -&gt; <strong>split</strong></li>
+<li>Data Connection Layer -&gt; <strong>split</strong></li>
+<li>Encryption / Decryption -&gt; <strong>split</strong></li>
+<li>Encryption <em>on its own</em> -&gt; <strong>do NOT split</strong></li>
+</ul>
+<h2 id="2-Package-Manager" tabindex="-1">2. Package Manager</h2>
+<p>Building a website has 2 parts, front-end and back-end. And both parts have a package manager (with ASP.NET)</p>
+<h3 id="2-1-For-backend-NUGET" tabindex="-1">2.1. For backend - NUGET</h3>
+<p>On the backend, the benefit of using a package manager (nuget) is way too obvious. You just “<strong>search &amp; install</strong>” — no more sitting up late at night fiddling with cracking IDM to download some .dll library, then rummaging through the downloaded files to import it into the project.</p>
+<p>It also wipes out the platform compatibility problem with libs (a lib built for x64 only runs on x64, and likewise for x86)</p>
+<h3 id="2-2-For-front-end-Yarn" tabindex="-1">2.2. For front-end - Yarn</h3>
+<blockquote>
+<p>Bower is no longer supported</p>
+</blockquote>
+<p>What about the front-end? Doesn’t the site run just fine by adding the .css and .js files?</p>
+<p><strong>that’s right, BUT</strong></p>
+<ul>
+<li>the sources aren’t consistent</li>
+<li>this lib depends on that lib, that lib depends on the other one</li>
+<li>it works on my machine, so why doesn’t it work on another machine</li>
+</ul>
+<p>and front-end package managers were created to solve these problems</p>
+<p>So, where ASP.NET has only 1 (a few) package manager like Nuget, in the front-end world we have a dozen. I’ll briefly introduce a newly rising rookie that is very hot right now - YARN</p>
+<h4 id="2-2-1-Dependencies" tabindex="-1">2.2.1. Dependencies</h4>
+<p><code>JQuery</code> is a very popular lib, and a billion other libs are built needing it. But JQuery has quite a few different versions, and different libs use different versions of JQuery.</p>
+<p>Yarn removes this problem for you. When JQuery is installed through Yarn there is only 1 version, and every other package builds on that version.</p>
+<h4 id="2-2-2-Sources" tabindex="-1">2.2.2. Sources</h4>
+<p>Since all the packages are hosted on yarn, you just get them from Yarn and you’re done — no going to each lib’s website hunting for the download button.</p>
+<h4 id="2-2-3-Reproducibility" tabindex="-1">2.2.3. Reproducibility</h4>
+<p>Yarn uses a package.json file to store the information about the installed packages. Using this file, on any machine, it produces exactly the files your project needs to run just as nicely as it did during development</p>
+<figure class="landscape"><img src="/images/flickr/966/27130244167_1f468f1efa_o.png" alt="worked on my machine" width="730" height="548" loading="lazy"><figcaption>worked on my machine</figcaption></figure>
+<p>That’s it ;)</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/ASP-NET/">CSharp / ASP.NET</a> <a href="/tags/architech/">#architech</a> <a href="/tags/manager/">#manager</a> <a href="/tags/package/">#package</a> <a href="/tags/project/">#project</a> <a href="/tags/structure/">#structure</a> </p>
+  <nav aria-label="More posts"><a href="/2018/03/25/aspnet-for-beginner-part-4-crud-va-data-validation/">Older<b lang="en">[ASP.NET for Beginner] - Part 4 - CRUD và Data Validation</b></a><a href="/2018/06/12/aspnet-core-2-middleware/">Newer<b lang="en">[ASPNET Core 2] – Middleware</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2018/05/09/asp-net-project-structure-package-manager/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

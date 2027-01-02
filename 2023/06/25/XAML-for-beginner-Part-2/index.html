@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAML for beginner - Part 2 | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="This is part 2 of post “XAML for beginner”. In this part, I will introduce the list control: ListBox, GridView. Also included a super short introduction to MVVM and data binding in XAML.">
+<link rel="canonical" href="https://huntertran.ca/2023/06/25/XAML-for-beginner-Part-2/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="XAML for beginner - Part 2">
+<meta property="og:description" content="This is part 2 of post “XAML for beginner”. In this part, I will introduce the list control: ListBox, GridView. Also included a super short introduction to MVVM and data binding in XAML.">
+<meta property="og:url" content="https://huntertran.ca/2023/06/25/XAML-for-beginner-Part-2/">
+<meta property="og:image" content="https://huntertran.ca/share/2023/06/25/XAML-for-beginner-Part-2/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XAML for beginner - Part 2">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2023-06-25">
+<meta property="article:tag" content="XAML">
+<meta property="article:tag" content="Windows Store App">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>XAML for beginner - Part 2</h1>
+      <p><time datetime="2023-06-25">June 25, 2023</time></p>
+    </div>
+    <img src="/share/2023/06/25/XAML-for-beginner-Part-2/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-ListBox-control">1. ListBox control</a></li><li class="level-3"><a href="#1-1-ListBox-property-ItemsSource">1.1. ListBox property: ItemsSource</a></li><li class="level-3"><a href="#1-2-ListBox-property-SelectedIndex-and-SelectedItem">1.2. ListBox property: SelectedIndex and SelectedItem</a></li><li class="level-2"><a href="#2-DataBinding">2. DataBinding</a></li><li class="level-3"><a href="#2-1-Design-Pattern-for-DataBinding-MVVM">2.1. Design Pattern for DataBinding - MVVM</a></li><li class="level-3"><a href="#2-2-DataContext">2.2. DataContext</a></li><li class="level-3"><a href="#2-3-ItemTemplate-of-ListBox">2.3. ItemTemplate of ListBox</a></li><li class="level-2"><a href="#GridView-view-mode">GridView view mode</a></li><li class="level-2"><a href="#Source-Code">Source Code</a></li></ol>
+    </details>
+    <div class="prose">
+<p>This is part 2 of post “XAML for beginner”. In this part, I will introduce the list control: <code>ListBox</code>, <code>GridView</code>. Also included a super short introduction to MVVM and data binding in XAML.</p>
+<!-- more -->
+<h2 id="1-ListBox-control" tabindex="-1">1. <code>ListBox</code> control</h2>
+<p><code>ListBox</code> allows you to display a list of item. Each item in the list box would have the same type, with the same UI.</p>
+<p>For example, “top 30 most stream songs on Spotify” is a kind of data that we could use <code>ListBox</code> to display.</p>
+<figure class="landscape"><img src="/images/2023/06/7.png" alt="listbox" width="1432" height="668" loading="lazy"><figcaption>listbox</figcaption></figure>
+<h3 id="1-1-ListBox-property-ItemsSource" tabindex="-1">1.1. <code>ListBox</code> property: <code>ItemsSource</code></h3>
+<p><code>ItemsSource</code> is the source for the items that you want to display on the UI. <code>ItemsSource</code> can be a object of type <code>List</code>, or type <code>ObservableCollection</code>. We will talk a bit about this property in DataBinding section</p>
+<h3 id="1-2-ListBox-property-SelectedIndex-and-SelectedItem" tabindex="-1">1.2. <code>ListBox</code> property: <code>SelectedIndex</code> and <code>SelectedItem</code></h3>
+<p>When user select an item on the list box, both <code>SelectedIndex</code> and <code>SelectedItem</code> property will be updated with the corresponding data. The index is start from 0.</p>
+<h2 id="2-DataBinding" tabindex="-1">2. DataBinding</h2>
+<p>If you familiar with Angular, React, or Vuejs, you probably know what is data binding. In short, the data you have in memory will automatically displayed on UI. If the data got updated (by calculation, replaced from a call to API, user changed it), the UI will update the view as well.</p>
+<p>There are 3 types of <code>DataBinding</code>, which is <code>One time binding</code>, <code>One way binding</code> and <code>Two way binding</code></p>
+<ul>
+<li>In <code>One time binding</code>, the data got prepared, then send to the UI one time only, usually when you load the view.</li>
+<li>In <code>One way binding</code>, whenever the data updated in memory, the UI will update it view too. But when the data on UI updated (think of the user modify the data in a text box), the data in memory is not getting updated.</li>
+<li>In <code>Two way binding</code>, the data between UI and memory are kept in sync.</li>
+</ul>
+<h3 id="2-1-Design-Pattern-for-DataBinding-MVVM" tabindex="-1">2.1. Design Pattern for DataBinding - MVVM</h3>
+<blockquote>
+<p>This is optional, there are multiple way for you to “bind” the data with UI.</p>
+</blockquote>
+<p>Microsoft invented and advocated for the MVVM pattern. They support this pattern and use it everywhere in there newer first-party applications, especially the one that you can download from Windows Store (WPF, UWP apps)</p>
+<blockquote>
+<p>MVVM stands for Model-View-ViewModel. This pattern is a variation of Martin Flower’s Presentation design pattern.</p>
+</blockquote>
+<p>In short, <code>Model</code> is the model classes that define your data. In the Spotify example above, the model class could be like this:</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">Song</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// simplified for the blog post</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> Id <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Name <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name">DateTime</span> DatePublished <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p><code>ViewModel</code> is a special class that was use as a converter. It converts the data in model into something that can be displayed on screen. On the <code>ViewModel</code> class, you would need to handle the update mechanism of the data you have in <code>Model</code> to <code>View</code>.</p>
+<p>In other to do this, the <code>Model</code> would need to implement the interface <code>INotifyPropertyChanged</code>, or <code>INotifyCollectionChanged</code>.</p>
+<p><code>INotifyPropertyChanged</code> is for update the property of the model. <code>INotifyCollectionChanged</code> is for update the list if you add/remove/re-arrange the item in the list. <code>ObservableCollection</code> already implemented the <code>INotifyCollectionChanged</code> for you.</p>
+<p>Using the same Spotify example, the <code>ViewModel</code> would be something like this</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">MainViewModel</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name">ObservableCollection<span class="token punctuation">&lt;</span>Song<span class="token punctuation">></span></span> SongList <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Now you just need to populate the data for your song list, and put that in <code>DataContext</code> of the <code>MainWindow.xaml</code> page</p>
+<h3 id="2-2-DataContext" tabindex="-1">2.2. <code>DataContext</code></h3>
+<p><code>DataContext</code> is the way you tell the page which data to display on UI. You can set the data context by assigning the <code>DataContext</code> property of <code>Window</code> or <code>Page</code>.</p>
+<p>The code for the <code>MainWindow.xaml.cs</code> should look like this:</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">partial</span> <span class="token keyword">class</span> <span class="token class-name">MainWindow</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">Window</span></span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token class-name">MainViewModel</span> MainVm <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">MainViewModel</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">public</span> <span class="token function">MainWindow</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token comment">// Here I set the Window's data context</span>
+        DataContext <span class="token operator">=</span> MainVm<span class="token punctuation">;</span>
+        MainVm<span class="token punctuation">.</span>SongList <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">ObservableCollection<span class="token punctuation">&lt;</span>Song<span class="token punctuation">></span></span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Song</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token string">"Test 1"</span><span class="token punctuation">,</span> DateTime<span class="token punctuation">.</span>UtcNow<span class="token punctuation">.</span><span class="token function">AddDays</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Song</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token string">"Test 2"</span><span class="token punctuation">,</span> DateTime<span class="token punctuation">.</span>UtcNow<span class="token punctuation">.</span><span class="token function">AddDays</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Song</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token string">"Test 3"</span><span class="token punctuation">,</span> DateTime<span class="token punctuation">.</span>UtcNow<span class="token punctuation">.</span><span class="token function">AddDays</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token keyword">new</span> <span class="token constructor-invocation class-name">Song</span><span class="token punctuation">(</span><span class="token number">4</span><span class="token punctuation">,</span> <span class="token string">"Test 4"</span><span class="token punctuation">,</span> DateTime<span class="token punctuation">.</span>UtcNow<span class="token punctuation">.</span><span class="token function">AddDays</span><span class="token punctuation">(</span><span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+        <span class="token function">InitializeComponent</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<h3 id="2-3-ItemTemplate-of-ListBox" tabindex="-1">2.3. <code>ItemTemplate</code> of ListBox</h3>
+<p>You would need to declare a “template” for your data in <code>ListBox</code>. This is called <code>ItemTemplate</code>.</p>
+<p>Modify your XAML code as follow:</p>
+<pre class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ListBox</span> <span class="token attr-name">ItemsSource</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>{Binding SongList}<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ListBox.ItemTemplate</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>DataTemplate</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Grid</span><span class="token punctuation">></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Grid.ColumnDefinitions</span><span class="token punctuation">></span></span>
+                    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ColumnDefinition</span> <span class="token attr-name">Width</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>20<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+                    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ColumnDefinition</span> <span class="token attr-name">Width</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>*<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>Grid.ColumnDefinitions</span><span class="token punctuation">></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Grid.RowDefinitions</span><span class="token punctuation">></span></span>
+                    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>RowDefinition</span> <span class="token attr-name">Height</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>5*<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+                    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>RowDefinition</span> <span class="token attr-name">Height</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>5*<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>Grid.RowDefinitions</span><span class="token punctuation">></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>TextBlock</span> <span class="token attr-name">Grid.Row</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>0<span class="token punctuation">"</span></span>
+                           <span class="token attr-name">Grid.RowSpan</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2<span class="token punctuation">"</span></span>
+                           <span class="token attr-name">Grid.Column</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>0<span class="token punctuation">"</span></span>
+                           <span class="token attr-name">Text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>{Binding Id}<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>TextBlock</span> <span class="token attr-name">Grid.Row</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>0<span class="token punctuation">"</span></span>
+                           <span class="token attr-name">Grid.Column</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1<span class="token punctuation">"</span></span>
+                           <span class="token attr-name">Text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>{Binding Name}<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>TextBlock</span> <span class="token attr-name">Grid.Row</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1<span class="token punctuation">"</span></span>
+                           <span class="token attr-name">Grid.Column</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1<span class="token punctuation">"</span></span>
+                           <span class="token attr-name">Text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>{Binding DatePublished}<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>Grid</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>DataTemplate</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ListBox.ItemTemplate</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ListBox</span><span class="token punctuation">></span></span></code></pre>
+<p>In this xaml, we set <code>ItemsSource={Binding SongList}</code>, which is the name of the property in the <code>MainViewModel</code> class. Later, we bind each <code>TextBlock</code> to the property of <code>Song</code> class.</p>
+<p>Now if you run the application, you should see something like this:</p>
+<figure class="landscape"><img src="/images/2023/06/8.png" alt="wpf listbox" width="539" height="342" loading="lazy"><figcaption>wpf listbox</figcaption></figure>
+<p>It’s ugly, but hey it worked ;)</p>
+<h2 id="GridView-view-mode" tabindex="-1"><code>GridView</code> view mode</h2>
+<p><code>GridView</code> displays data as a table, with headers and rows. You would need to use <code>GridView</code> with <code>ListView</code> control, in <code>View</code> property</p>
+<pre class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ListView</span> <span class="token attr-name">ItemsSource</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>{Binding SongList}<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ListView.View</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>GridView</span> <span class="token attr-name">AllowsColumnReorder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>true<span class="token punctuation">"</span></span>
+                  <span class="token attr-name">ColumnHeaderToolTip</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Song list<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>GridViewColumn</span> <span class="token attr-name">DisplayMemberBinding</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>{Binding Id}<span class="token punctuation">"</span></span>
+                            <span class="token attr-name">Header</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>ID<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>GridViewColumn</span> <span class="token attr-name">DisplayMemberBinding</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>{Binding Name}<span class="token punctuation">"</span></span>
+                            <span class="token attr-name">Header</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Name<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>GridViewColumn</span> <span class="token attr-name">DisplayMemberBinding</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>{Binding DatePublished}<span class="token punctuation">"</span></span>
+                            <span class="token attr-name">Header</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Published date<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>GridView</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ListView.View</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ListView</span><span class="token punctuation">></span></span></code></pre>
+<p>Run the application, then you will see something like this:</p>
+<figure class="portrait"><img src="/images/2023/06/9.png" alt="wpf gridview" width="391" height="442" loading="lazy"><figcaption>wpf gridview</figcaption></figure>
+<h2 id="Source-Code" tabindex="-1">Source Code</h2>
+<p>Source code for this whole sample is available at: <a href="https://github.com/huntertran/SampleWPF">SampleWPF on Github</a></p>
+<p>I hope you can learn something new about XAML today. See you in next post</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/XAML/">XAML</a> <a href="/tags/XAML/">#XAML</a> <a href="/tags/Windows-Store-App/">#Windows Store App</a> </p>
+  <nav aria-label="More posts"><a href="/2023/06/24/XAML-for-beginner-Part-1/">Older<b lang="en">XAML for beginner - Part 1</b></a><a href="/2023/09/04/The-problem-with-Select-All-option/">Newer<b lang="en">The problem with Select All option</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2023/06/25/XAML-for-beginner-Part-2/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

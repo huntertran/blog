@@ -1,0 +1,36 @@
+/* Project page: a big title, the product itself, then the story. */
+.project {
+  --text: "Atkinson Hyperlegible Next", "Be Vietnam Pro", system-ui, sans-serif;
+  --brand: #ffd400;      /* override per post */
+  --brand-ink: #111;
+  --mark: var(--brand);
+}
+.project-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px 48px; padding: clamp(28px, 5vw, 72px) var(--gutter) clamp(28px, 4vw, 52px); background: var(--head-bg); color: var(--head-ink); }
+.project-title { flex: 1 1 26rem; }
+.project h1 { font-size: clamp(3rem, 9.5vw, 8rem); font-weight: 800; letter-spacing: -.035em; line-height: .92; }
+.tagline { margin: 18px 0 0; font-size: clamp(1.2rem, 2.2vw, 1.75rem); line-height: 1.3; }
+.project-meta p { margin: 16px 0 0; font-size: .9375rem; line-height: 1.5; max-width: 22rem; }
+.app-link { display: inline-block; background: var(--brand); color: var(--brand-ink); font-weight: 700; font-size: 1.125rem; padding: 13px 22px; text-decoration: none; border-radius: 6px; }
+.app-link:hover { text-decoration: underline; text-decoration-color: currentColor; }
+.project-hero { width: 100%; height: min(68vh, 760px); object-fit: cover; object-position: left top; }
+.project .comments, .project .post-end { max-width: 1120px; }
+.project .prose pre { background: #111; color: #fff; padding: 24px; font-size: .9375rem; line-height: 1.65; }
+.sections { position: sticky; top: 0; z-index: 2; background: var(--bg); }
+.sections ol { list-style: none; display: flex; margin: 0; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; position: relative; }
+.sections a { display: block; white-space: nowrap; padding: 14px 24px 14px 0; color: inherit; text-decoration: none; }
+.sections [aria-current] { font-weight: 700; }
+
+.project .prose { max-width: 1120px; margin: 0 auto; padding: 24px var(--gutter) 48px; font-size: 1.1875rem; line-height: 1.6; }
+.project .prose > * { max-width: 38rem; }
+.project .prose h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); font-weight: 800; letter-spacing: -.025em; margin: 88px 0 20px; }
+.project .prose h3 { font-size: 1.5rem; font-weight: 700; margin: 52px 0 12px; }
+.project .prose li { margin-block: .55em; }
+.project .prose ul { padding-left: 1.2em; }
+.project .prose .portrait { float: right; width: 270px; margin: 6px 0 40px 40px; }
+.project .portrait img { border-radius: 26px; border: 1px solid var(--rule); max-height: 560px; object-fit: cover; object-position: bottom; }
+.project figcaption { font-size: .9375rem; line-height: 1.4; color: var(--dim); margin-top: 12px; }
+@media (max-width: 1100px) {
+  .project .prose .portrait { float: none; margin: 24px 0; width: min(300px, 100%); }
+  .project-hero { height: auto; max-height: 68vh; }
+}
+@media (max-width: 600px) { .project-hero { height: 58vh; object-position: 62% center; } }

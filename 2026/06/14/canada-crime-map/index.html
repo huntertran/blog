@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" class="project">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canada Crime Map - Interactive Crime Visualization | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Canada Crime Map is an interactive web app that plots crime incidents across Canadian regions on a clustered map.">
+<link rel="canonical" href="https://huntertran.ca/2026/06/14/canada-crime-map/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="Canada Crime Map - Interactive Crime Visualization">
+<meta property="og:description" content="Canada Crime Map is an interactive web app that plots crime incidents across Canadian regions on a clustered map.">
+<meta property="og:url" content="https://huntertran.ca/2026/06/14/canada-crime-map/">
+<meta property="og:image" content="https://huntertran.ca/share/2026/06/14/canada-crime-map/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Canada Crime Map - Interactive Crime Visualization">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-06-14">
+<meta property="article:tag" content="SvelteKit">
+<meta property="article:tag" content="TypeScript">
+<meta property="article:tag" content="MapLibre">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/atkinson-hyperlegible-next/400.css">
+<link rel="stylesheet" href="/fonts/atkinson-hyperlegible-next/700.css">
+<link rel="stylesheet" href="/fonts/atkinson-hyperlegible-next/800.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/project.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+<article style="--brand:#d7263d;--brand-ink:#fff;--mark:#d7263d">
+  <header class="project-head">
+    <div class="project-title">
+      <h1>Canada Crime Map</h1>
+      <p class="tagline">Interactive crime visualization</p>
+    </div>
+    <div class="project-meta">
+      <a class="app-link" href="https://huntertran.github.io/canada-crime-map/">Open the live map</a>
+      <p><time datetime="2026-06-14">June 14, 2026</time><br>SvelteKit, TypeScript, MapLibre</p>
+    </div>
+  </header>
+  <img class="project-hero" src="/share/2026/06/14/canada-crime-map/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  <nav class="sections" aria-label="Sections">
+    <ol><li><a href="#What-it-does">What it does</a></li><li><a href="#How-it-works">How it works</a></li><li><a href="#Tech-stack">Tech stack</a></li><li><a href="#Built-to-extend">Built to extend</a></li><li><a href="#A-note-on-the-data">A note on the data</a></li><li><a href="#Try-it">Try it</a></li></ol>
+  </nav>
+  <div class="prose">
+<p><a href="https://huntertran.github.io/canada-crime-map/">Canada Crime Map</a> is an interactive web app that plots crime incidents across Canadian regions on a clustered map. It starts with Peel Region — Brampton, Mississauga, and Caledon — pulling live data straight from Peel Regional Police’s public ArcGIS server. No backend, no API keys, no sign-up.</p>
+<!--more-->
+<h2 id="What-it-does" tabindex="-1">What it does</h2>
+<p>Open the map and you see crime occurrences for the last 90 days grouped into numbered clusters. Zoom in and the clusters break apart into individual incidents. Click one and you get the offence type, date, municipality, and nearest street.</p>
+<p>A filter panel lets you narrow things down:</p>
+<ul>
+<li><strong>Date range</strong> — defaults to the last 90 days, adjustable.</li>
+<li><strong>Crime category</strong> — filter to the offence types you care about.</li>
+<li><strong>Municipality</strong> — focus on a single city within the region.</li>
+</ul>
+<p>Offence types are color-coded consistently across the map markers, the legend, and the detail panel, so the same crime always reads the same color.</p>
+<h2 id="How-it-works" tabindex="-1">How it works</h2>
+<p>The interesting part is that there is no server of my own involved. The browser queries Peel’s ArcGIS REST FeatureServer directly:</p>
+<ul>
+<li><strong>Live queries</strong> — the app hits the ArcGIS endpoint with CORS, paginating through results and rebuilding the query in real time as you change filters. If the live source is unreachable, it falls back to bundled demo data so the map never shows up empty.</li>
+<li><strong>Clustering</strong> — handled natively by <a href="https://maplibre.org/">MapLibre GL JS</a>, the open-source mapping library (no Mapbox token required).</li>
+<li><strong>Caching</strong> — results are memoized in memory and persisted to <code>localStorage</code>, so repeated views don’t hammer the API.</li>
+</ul>
+<h2 id="Tech-stack" tabindex="-1">Tech stack</h2>
+<ul>
+<li><strong>SvelteKit + TypeScript</strong> for the app</li>
+<li><strong>MapLibre GL JS</strong> for the map and clustering</li>
+<li><strong><code>adapter-static</code></strong> to build a pure static SPA, hosted free on GitHub Pages</li>
+</ul>
+<p>Because it compiles down to static files talking to a public ArcGIS layer, hosting costs nothing and there is nothing to maintain server-side.</p>
+<h2 id="Built-to-extend" tabindex="-1">Built to extend</h2>
+<p>The region logic is pluggable. Each police service is described by a <code>RegionConfig</code> object — its ArcGIS endpoint, field mappings, and offence categories — so adding another region is a matter of dropping in a new config rather than rewriting the map. Peel is the first; more can follow.</p>
+<h2 id="A-note-on-the-data" tabindex="-1">A note on the data</h2>
+<p>The incidents come from the Peel Regional Police Crime Occurrence layer, covering roughly 36 months of major crime categories as GeoJSON from ArcGIS Online. Locations are approximate — geocoded to the nearest intersection, not the exact address — so treat the map as a neighborhood-level picture, not a precise one.</p>
+<h2 id="Try-it" tabindex="-1">Try it</h2>
+<ul>
+<li><strong>Live map:</strong> <a href="https://huntertran.github.io/canada-crime-map/">huntertran.github.io/canada-crime-map</a></li>
+<li><strong>Source code:</strong> <a href="https://github.com/huntertran/canada-crime-map">github.com/huntertran/canada-crime-map</a></li>
+</ul>
+
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/Life/">Life</a> <a href="/tags/SvelteKit/">#SvelteKit</a> <a href="/tags/TypeScript/">#TypeScript</a> <a href="/tags/MapLibre/">#MapLibre</a> </p>
+  <nav aria-label="More posts"><a href="/2026/05/08/hunter-utilities-extension/">Older<b lang="en">Hunter Utilities - Browser Extension</b></a><a href="/2026/08/05/What-are-Software-Devs-doing-in-the-AI-era/">Newer<b lang="en">What are Software Devs doing in the AI era?</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2026/06/14/canada-crime-map/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

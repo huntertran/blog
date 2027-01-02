@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Design Pattern] - Dependency Injection trong ASP.NET Core | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Dependency Injection is an extremely common technique for loosening objects and the classes that depend on them. Sounds too confusing, right?">
+<link rel="canonical" href="https://huntertran.ca/2018/06/20/design-pattern-dependency-injection-trong-asp-net-core/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Design Pattern] - Dependency Injection trong ASP.NET Core">
+<meta property="og:description" content="Dependency Injection is an extremely common technique for loosening objects and the classes that depend on them. Sounds too confusing, right?">
+<meta property="og:url" content="https://huntertran.ca/2018/06/20/design-pattern-dependency-injection-trong-asp-net-core/">
+<meta property="og:image" content="https://huntertran.ca/share/2018/06/20/design-pattern-dependency-injection-trong-asp-net-core/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Design Pattern] - Dependency Injection trong ASP.NET Core">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2018-06-20">
+<meta property="article:tag" content="ASP.NET">
+<meta property="article:tag" content="dependency injection">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#ffd23f;color:#111">
+    <div class="post-title">
+      <h1>[Design Pattern] - Dependency Injection trong ASP.NET Core</h1>
+      <p><time datetime="2018-06-20">June 20, 2018</time></p>
+    </div>
+    <img src="/share/2018/06/20/design-pattern-dependency-injection-trong-asp-net-core/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-The-problem">1. The problem</a></li><li class="level-2"><a href="#2-The-benefits">2. The benefits</a></li><li class="level-2"><a href="#3-Back-to-code">3. Back to code</a></li><li class="level-3"><a href="#3-1-Interface">3.1. Interface</a></li><li class="level-3"><a href="#3-2-Implementation">3.2. Implementation</a></li><li class="level-2"><a href="#4-Register">4. Register</a></li><li class="level-3"><a href="#4-1-Lifetime">4.1. Lifetime</a></li><li class="level-3"><a href="#4-2-Contructor-Injection">4.2. Contructor Injection</a></li><li class="level-3"><a href="#4-3-Action-Injection">4.3. Action Injection</a></li><li class="level-3"><a href="#4-4-A-Service-inside-a-Service">4.4. A Service inside a Service</a></li></ol>
+    </details>
+    <div class="prose">
+<p>Dependency Injection is an extremely common technique for <em>loosening</em> objects and the classes that depend on them. Sounds too confusing, right?</p>
+<p>This post describes this technique and gives you an overview (hopefully an objective one) of DI</p>
+<!-- more -->
+<h2 id="1-The-problem" tabindex="-1">1. The problem</h2>
+<p>Imagine you want to drink a coke and there are no bottles left at home. You have to go out to Circle K, wander around the store looking for a bottle of coke, pay, and come home</p>
+<ul>
+<li>You could forget to pay</li>
+<li>You could fail to find any Circle K nearby</li>
+<li>You could fail to find any bottle of coke in the circle k</li>
+<li>You could grab a bottle of Chương Dương sarsi by mistake instead of coke</li>
+</ul>
+<p>With Dependency Injection things go differently</p>
+<p>You hand money to a kid whose job is buying soft drinks for the neighborhood. 5 minutes later they show up with your bottle of coke</p>
+<p>Someone else in the same neighborhood has almost the same need, but they want to drink pepsi</p>
+<p>Instead of also going to the store to buy pepsi themselves and hitting the same problems you hit, they also call that kid over, and 5 minutes later a chilled bottle of pepsi is in their hands. That kid is a <strong><em>Service</em></strong>, and you depend on that kid to have a soft drink</p>
+<h2 id="2-The-benefits" tabindex="-1">2. The benefits</h2>
+<p>Back to the example above: what do you gain from using the kid’s soft-drink-buying <strong><em>Service</em></strong>?</p>
+<ul>
+<li>You don’t have to care what the kid does to get you the drink</li>
+<li>You can ask for many different kinds of drink without knowing what they look like or where they’re sold</li>
+</ul>
+<h2 id="3-Back-to-code" tabindex="-1">3. Back to code</h2>
+<p>Back in code, how do you implement DI?</p>
+<h3 id="3-1-Interface" tabindex="-1">3.1. Interface</h3>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">interface</span> <span class="token class-name">IDrinkBuyer</span> <span class="token punctuation">{</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">BuyDrink</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> name<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span></code></pre>
+<p>When the drink-buying kid above grows old, they’ll want to pass the drink-buying job on to another kid, and so on. Every drink-buying kid in the neighborhood has one basic method, <code>BuyDrink</code>, taking one param: the name of the drink to buy. You play the role of the <code>WebApplication</code> and call this method to get a drink</p>
+<h3 id="3-2-Implementation" tabindex="-1">3.2. Implementation</h3>
+<p>The manager of these drink-buying kids assigns each kid their task</p>
+<ul>
+<li>Kid A buys at Circle K</li>
+<li>Kid B buys at Vinmart</li>
+</ul>
+<p>And they implement it like this</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">CircleKDrinkBuyer</span><span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">IDrinkBuyer</span></span> 
+<span class="token punctuation">{</span>
+  <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">BuyDrink</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> name<span class="token punctuation">)</span> 
+  <span class="token punctuation">{</span>
+    <span class="token comment">// Go to circle k </span>
+    <span class="token comment">// Find the -name- drink </span>
+    <span class="token comment">// Buy it and deliver </span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">VinmartDrinkBuyer</span><span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">IDrinkBuyer</span></span> 
+<span class="token punctuation">{</span>
+  <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">BuyDrink</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> name<span class="token punctuation">)</span> 
+  <span class="token punctuation">{</span>
+    <span class="token comment">// Go to Vinmart </span>
+    <span class="token comment">// Find the -name- drink </span>
+    <span class="token comment">// Buy it and deliver </span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>That’s it. When your house is near Vinmart, the manager posts kid B - VinmartDrinkBuyer - in front of your gate. Whenever you need to buy a drink, you call them. You have no idea that kid B only knows how to buy drinks at Vinmart. All you care about is that you call them and you get a drink</p>
+<h2 id="4-Register" tabindex="-1">4. Register</h2>
+<p>So how do you declare it in your app? When you create a new asp.net core 2 app, there are already a few methods to get you started right away</p>
+<figure class="landscape"><img src="/images/flickr/1750/42864104992_c6bcdb3276_o.png" alt="method in startup.cs" width="1273" height="599" loading="lazy"><figcaption>method in startup.cs</figcaption></figure>
+<p>by adding the line <code>services.AddScoped();</code> you have declared that every class using the <code>BuyDrink</code> method will buy drinks at CircleK</p>
+<h3 id="4-1-Lifetime" tabindex="-1">4.1. Lifetime</h3>
+<p><code>AddScoped</code> sets this service’s <em>lifetime</em>; there are 3 kinds:</p>
+<ul>
+<li>Transient: every call to it is a completely new instance. This only fits super lightweight services that hold no state</li>
+<li>Scoped: within one request it is created exactly once</li>
+<li>Singleton: it is created the first time it is called and lives on until your app dies</li>
+</ul>
+<h3 id="4-2-Contructor-Injection" tabindex="-1">4.2. Contructor Injection</h3>
+<p>After registering your service with a suitable lifetime, the next thing is <em>injecting</em> it where it’s needed (usually a controller). ASP.NET Core 2 lets you inject a service into a controller through that controller’s constructor</p>
+<figure class="landscape"><img src="/images/flickr/1753/42012713695_56fcb2b4a5_o.png" alt="inject to controller" width="806" height="402" loading="lazy"><figcaption>inject to controller</figcaption></figure>
+<h3 id="4-3-Action-Injection" tabindex="-1">4.3. Action Injection</h3>
+<p>Sometimes you only need this service in one specific action of the controller, and then the way is a bit different</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token return-type class-name">IActionResult</span> <span class="token function">About</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">FromServices</span></span><span class="token punctuation">]</span> <span class="token class-name">IDrinkBuyer</span> drinkBuyer<span class="token punctuation">)</span> 
+<span class="token punctuation">{</span>
+  drinkBuyer<span class="token punctuation">.</span><span class="token function">BuyDrink</span><span class="token punctuation">(</span><span class="token string">"coca"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> <span class="token function">View</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<h3 id="4-4-A-Service-inside-a-Service" tabindex="-1">4.4. A Service inside a Service</h3>
+<p>Nested services, child services, and so on and so on</p>
+<p>Sometimes you need a child service for the parent service to run — so how do you inject it?</p>
+<p>Very simple: constructor injection again</p>
+<p>Say the <code>DrinkBuyer</code> Service needs the <code>Trasport</code> service to run</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">interface</span> <span class="token class-name">ITransport</span>
+<span class="token punctuation">{</span>
+  <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Transport</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">BikeTransport</span><span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">ITransport</span></span>
+<span class="token punctuation">{</span>
+  <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Transport</span><span class="token punctuation">(</span><span class="token punctuation">)</span> 
+  <span class="token punctuation">{</span>
+    <span class="token comment">// transport by bike </span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">CarTransport</span><span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">ITransport</span></span>
+<span class="token punctuation">{</span>
+  <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Transport</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+  <span class="token punctuation">{</span>
+    <span class="token comment">// transport by car</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>first register it in <code>Startup.cs</code>: <code>services.AddScoped();</code></p>
+<p>then you inject it into <code>DrinkBuyer</code> like this</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">CircleKDrinkBuyer</span><span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">IDrinkBuyer</span></span> 
+<span class="token punctuation">{</span>
+  <span class="token keyword">private</span> <span class="token keyword">readonly</span> <span class="token class-name">ITransport</span> _transport<span class="token punctuation">;</span>
+  
+  <span class="token keyword">public</span> <span class="token function">CircleKDrinkBuyer</span><span class="token punctuation">(</span><span class="token class-name">ITransport</span> transport<span class="token punctuation">)</span> 
+  <span class="token punctuation">{</span>
+      _transport <span class="token operator">=</span> transport<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  
+  <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">BuyDrink</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> name<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// Go to circle k </span>
+    <span class="token comment">// Find the -name- drink </span>
+    <span class="token comment">// Buy it </span>
+    <span class="token comment">// Deliver </span>
+    _transport<span class="token punctuation">.</span><span class="token function">Transport</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>and that’s it :D</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/Design-Pattern/">Design Pattern</a> <a href="/tags/ASP-NET/">#ASP.NET</a> <a href="/tags/dependency-injection/">#dependency injection</a> </p>
+  <nav aria-label="More posts"><a href="/2018/06/12/aspnet-core-2-middleware/">Older<b lang="en">[ASPNET Core 2] – Middleware</b></a><a href="/2018/07/10/repository-va-unit-of-work-pattern/">Newer<b lang="en">Repository và Unit of Work Pattern</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2018/06/20/design-pattern-dependency-injection-trong-asp-net-core/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

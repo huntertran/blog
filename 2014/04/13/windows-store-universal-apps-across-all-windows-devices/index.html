@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Windows Store] Universal Apps across all Windows devices | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="At the BUILD 2014 conference, Microsoft talked about the Universal App — an app that can run on both Windows and Windows Phone">
+<link rel="canonical" href="https://huntertran.ca/2014/04/13/windows-store-universal-apps-across-all-windows-devices/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Windows Store] Universal Apps across all Windows devices">
+<meta property="og:description" content="At the BUILD 2014 conference, Microsoft talked about the Universal App — an app that can run on both Windows and Windows Phone">
+<meta property="og:url" content="https://huntertran.ca/2014/04/13/windows-store-universal-apps-across-all-windows-devices/">
+<meta property="og:image" content="https://huntertran.ca/share/2014/04/13/windows-store-universal-apps-across-all-windows-devices/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Windows Store] Universal Apps across all Windows devices">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2014-04-13">
+<meta property="article:tag" content="universal">
+<meta property="article:tag" content="windows phone">
+<meta property="article:tag" content="windows store">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>[Windows Store] Universal Apps across all Windows devices</h1>
+      <p><time datetime="2014-04-13">April 13, 2014</time></p>
+    </div>
+    <img src="/share/2014/04/13/windows-store-universal-apps-across-all-windows-devices/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Updating-Visual-Studio-2013-to-Update-2-RC">1. Updating Visual Studio 2013 to Update 2 RC</a></li><li class="level-2"><a href="#2-Creating-a-Universal-Project">2. Creating a Universal Project</a></li><li class="level-2"><a href="#3-Building-the-Model-and-ViewModel">3. Building the Model and ViewModel</a></li><li class="level-2"><a href="#4-Building-the-Template">4. Building the Template</a></li><li class="level-2"><a href="#5-Doing-the-same-thing-on-Windows-Phone-8-1">5. Doing the same thing on Windows Phone 8.1</a></li><li class="level-2"><a href="#6-Sharing-XAML-and-CodeBehind">6. Sharing XAML and CodeBehind</a></li></ol>
+    </details>
+    <div class="prose">
+<p>At the BUILD 2014 conference, Microsoft talked about the Universal App — an app that can run on both Windows and Windows Phone</p>
+<p>And right now, starting with the Update 2 RC of Visual Studio 2013, you can already build an app like that</p>
+<figure class="landscape"><img src="/images/2014/04/13789811995_025cfbd0bc_o.png" alt="" width="650" height="366" loading="lazy"><figcaption></figcaption></figure>
+<!-- more -->
+<h2 id="1-Updating-Visual-Studio-2013-to-Update-2-RC" tabindex="-1">1. Updating Visual Studio 2013 to Update 2 RC</h2>
+<p>April 13, 2014: download link: <a href="http://blogs.msdn.com/b/windowsazure/archive/2014/04/09/deep-dive-visual-studio-2013-update-2-rc-and-azure-sdk-2-3.aspx">http://blogs.msdn.com/b/windowsazure/archive/2014/04/09/deep-dive-visual-studio-2013-update-2-rc-and-azure-sdk-2-3.aspx</a></p>
+<h2 id="2-Creating-a-Universal-Project" tabindex="-1">2. Creating a Universal Project</h2>
+<p>Once it’s installed, you get a few new options in Visual Studio</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7212/13789855595_5d445495c2_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Pick New Project</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3808/13790231944_a53d45556f_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Pick Visual C# &gt; Store Apps &gt; Universal Apps</p>
+<p>Once the project is created, you get a Solution like the one in the picture below</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7447/13789942533_67c31f57db_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Just looking at it we already know: a Windows 8.1 Project and a Windows Phone 8.1 project</p>
+<p>And the “Shared” Project holds the shared files, specifically the Model and View Model</p>
+<p>Let’s build a simple RSS news reader app</p>
+<h2 id="3-Building-the-Model-and-ViewModel" tabindex="-1">3. Building the Model and ViewModel</h2>
+<p>Create 2 new folders named Model and ViewModel in the Shared Project</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7414/13790305334_ae2e50f650_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Say we take this page as our news source: <a href="http://nhipsongso.tuoitre.vn/RssFeeds.aspx?ChannelID=430">http://nhipsongso.tuoitre.vn/RssFeeds.aspx?ChannelID=430</a></p>
+<p>Then the Model consists of a title and a content</p>
+<p>We create a News class with 2 Properties, Title and Content, backed by 2 variables, title and content</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7387/13790346144_0eda252f4e_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Create the class file in the “Model” Folder</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7117/13790357494_ca7a9589b9_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>The result</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7261/13790057603_73d1eb4d5e_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Create 2 private variables and use Resharper to generate the Properties</p>
+<p>Oh, I forgot — you have to inherit from the INotifyPropertyChanged Interface</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3820/13790402894_fb134c2ecc_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Then use Resharper’s Generate Code</p>
+<figure class=""><img src="http://farm3.staticflickr.com/2934/13790084775_4662772e1a_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Pick Property</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7427/13790093875_eb1cc4a58d_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Pick exactly what’s in the picture and hit finish</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7437/13790126693_3277529e49_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>The Model is done</p>
+<p>Create a NewsViewModel class in the ViewModel Folder</p>
+<p>In that class, declare an ObservableCollection</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7440/13816583833_af8e4ff21f_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Create one more class, StaticViewModels, in the ViewModel Folder. This class file holds the static ViewModel variables we will use across the whole App (previously you would declare them directly in App.xaml.cs; now we gather them in one place so they are easier to manage)</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3811/13816896774_7eda94c0fd_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>In this file, declare an Instance of NewsViewModel</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7349/13817716275_cd906cb30a_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Create a Utilities folder and, inside it, a StaticMethod class. We’ll stuff the HTML-fetching code in here</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7066/13816648423_80664aab92_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>In here, type the following</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3718/13816652445_57b587715d_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Open NewsViewModel again and add a GetNewsAsyncTask method</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7090/13818091324_6f9567c7ce_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>The HtmlDocument library comes from HtmlAgilityPack on Nuget; you have to add it to the References of the Windows 8.1 Project</p>
+<p>Once that’s done, open the MainPage.xaml file of the Windows 8.1 Project and add a ListBox to display the news list</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7396/13818053024_8a8f63e046_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Then open the Code Behind file and add the following lines:</p>
+<figure class=""><img src="http://farm6.staticflickr.com/5095/13818062924_84818d20d1_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Run it</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7371/13817751965_3b549082de_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h2 id="4-Building-the-Template" tabindex="-1">4. Building the Template</h2>
+<p>Open the MainPage.xaml file in the Windows 8.1 Project</p>
+<p>Right click the ListBox &gt; Edit Additional Template &gt; Create Empty</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3794/13818117864_1bac953a3c_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>In the dialog that shows up, name it DataTemplate</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7308/13818173834_c9983506b6_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Edit it into this</p>
+<figure class=""><img src="http://farm3.staticflickr.com/2903/13817868373_46fdd7e116_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Hit the Local Machine button to run it</p>
+<figure class=""><img src="http://farm3.staticflickr.com/2844/13817864265_226b8940eb_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Great, isn’t it?</p>
+<h2 id="5-Doing-the-same-thing-on-Windows-Phone-8-1" tabindex="-1">5. Doing the same thing on Windows Phone 8.1</h2>
+<p>Open the MainPage.xaml file of the Windows Phone 8.1 Project, copy and paste the parts that are the same</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7457/13818218074_cfcbe1015f_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Then open the code behind and do the same</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3802/13818261174_95d475e43e_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Switch the Startup Project</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7433/13817947335_83e0d03ede_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Oh no, an error :'(</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3809/13818652393_97c16b491e_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>When you set the Startup Project to Windows Phone, since the Windows Phone References don’t have the HtmlAgilityPack library yet, every reference to that library errors out</p>
+<p>We add that library through Nuget</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3732/13818649855_10b7a8e826_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>An error shows up</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3786/13818700683_7345a9aa07_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>It complains that this package contains no file targeting Windows Phone 8.1.</p>
+<p>Because it shares one library set with Windows 8.1, Windows Phone 8.1 is able to add DLLs that are only compatible with Windows 8.1.</p>
+<p>Pick References &gt; Add References…</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3793/13818743355_40d8d045a1_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Pick Browse &gt; hit the Browse button, find the bin &gt; Debug folder of Windows 8.1 and add the HtmlAgilityPack library</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7361/13819126364_02dda6cce9_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class=""><img src="http://farm4.staticflickr.com/3763/13819120204_1aa2d2caff_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>And once it’s added, voila, every error is gone and the code is “green” again</p>
+<p>Note: copy the Annotation.cs file from the Property folder of the Windows 8.1 Project and Paste it anywhere in the Windows Phone Project (do this Copy and Paste in the Solution Explorer). If you have Resharper, you can let Resharper regenerate this file by deleting the OnPropertyChanged methods in the News Model and letting Resharper Implement it again</p>
+<p>Run the WP8.1 Project</p>
+<figure class=""><img src="http://farm3.staticflickr.com/2891/13818903143_7951e186c4_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Done — you just built a UniversalApp yourself</p>
+<h2 id="6-Sharing-XAML-and-CodeBehind" tabindex="-1">6. Sharing XAML and CodeBehind</h2>
+<p>As you can see in the picture above, the XAML and CodeBehind in both Projects are very similar, almost unchanged</p>
+<p>A long time ago, at a training session in the Microsoft office, someone asked “why not share the XAML for both Windows 8 and Windows Phone?”. The answer back then was that Windows 8 and Windows Phone have slightly different library sets, so some controls differ too. Now Microsoft has brought that “sharing” capability</p>
+<p>Create a Folder named View in the Shared Project</p>
+<p>Add New a BlankPage and name it MainPage</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7104/13819321114_2b92d23a10_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Copy and Paste the code from the Windows Phone Project (both the XAML and the code Behind)</p>
+<p>At the very top of the XAML Editor you’ll see an interesting Drop down list</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7269/13819008325_d5b627d827_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Here you can change the View type this XAML Code is compiled against; in the picture Windows Phone is selected</p>
+<p>Try switching it to Windows and you’ll see the Visual Editor UI change</p>
+<p>Open App.xaml.cs, scroll down to line 98 and change it to View.MainPage</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3730/13819137865_97f6aea455_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Set the Startup Project to Windows</p>
+<figure class=""><img src="http://farm6.staticflickr.com/5006/13819151033_e8fe2f0c54_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Run it</p>
+<figure class=""><img src="http://farm3.staticflickr.com/2937/13819149935_bea2bb72da_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Set the Startup Project to Windows Phone and hit run</p>
+<figure class=""><img src="http://farm3.staticflickr.com/2891/13818903143_7951e186c4_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>That’s it — you now have one Page that renders on both UIs.</p>
+<p>In future Blog posts I hope to explain more clearly which Controls are shared and how they render on the UI. In any case this is only a Release Candidate. Plenty will still change in the future.</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-Phone/Windows-Store-App/">CSharp / Windows Phone / Windows Store App</a> <a href="/tags/universal/">#universal</a> <a href="/tags/windows-phone/">#windows phone</a> <a href="/tags/windows-store/">#windows store</a> </p>
+  <nav aria-label="More posts"><a href="/2014/04/04/basic-for-absolute-beginner-part-5-analytics-for-your-apps/">Older<b lang="en">[Basic for Absolute Beginner] – [Part 5] – Analytics for your apps</b></a><a href="/2014/05/02/basic-for-absolute-beginner-part-6-source-control/">Newer<b lang="en">[Basic for Absolute Beginner] – [Part 6] – Source Control</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2014/04/13/windows-store-universal-apps-across-all-windows-devices/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

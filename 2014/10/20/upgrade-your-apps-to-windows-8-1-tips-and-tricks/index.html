@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrade your apps to Windows 8.1 – Tips and tricks | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="So Windows 8.1 has been out for a while now. For newly written apps the default target is already Windows 8.1. But what about the older apps?">
+<link rel="canonical" href="https://huntertran.ca/2014/10/20/upgrade-your-apps-to-windows-8-1-tips-and-tricks/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="Upgrade your apps to Windows 8.1 – Tips and tricks">
+<meta property="og:description" content="So Windows 8.1 has been out for a while now. For newly written apps the default target is already Windows 8.1. But what about the older apps?">
+<meta property="og:url" content="https://huntertran.ca/2014/10/20/upgrade-your-apps-to-windows-8-1-tips-and-tricks/">
+<meta property="og:image" content="https://huntertran.ca/share/2014/10/20/upgrade-your-apps-to-windows-8-1-tips-and-tricks/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Upgrade your apps to Windows 8.1 – Tips and tricks">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2014-10-20">
+<meta property="article:tag" content="retarget">
+<meta property="article:tag" content="upgrade">
+<meta property="article:tag" content="Visual Studio">
+<meta property="article:tag" content="windows 8.1">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>Upgrade your apps to Windows 8.1 – Tips and tricks</h1>
+      <p><time datetime="2014-10-20">October 20, 2014</time></p>
+    </div>
+    <img src="/share/2014/10/20/upgrade-your-apps-to-windows-8-1-tips-and-tricks/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#Retarget">Retarget</a></li><li class="level-2"><a href="#Fix-errors-and-Warning">Fix errors and Warning</a></li><li class="level-3"><a href="#The-References-errors">The References errors</a></li><li class="level-3"><a href="#Reinstall-Nuget-Package">Reinstall Nuget Package</a></li><li class="level-3"><a href="#Fixing-the-Resource-warning">Fixing the Resource warning</a></li><li class="level-3"><a href="#Fixing-the-query-for-Windows-Size-directly-error">Fixing the query for Windows Size directly error</a></li></ol>
+    </details>
+    <div class="prose">
+<p>So Windows 8.1 has been out for a while now. For newly written apps the default target is already Windows 8.1. But what about the older apps?</p>
+<p>Microsoft gives you a solution which, while not perfect, is very useful. All you have to do is press and click.</p>
+<!-- more -->
+<h2 id="Retarget" tabindex="-1">Retarget</h2>
+<p>Retargeting an app from windows 8 to 8.1 is very simple: right click the Project and hit Retarget to Windows 8.1</p>
+<figure class=""><img src="https://farm6.staticflickr.com/5597/14959569523_93a2eea021_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>A small panel shows up telling you that you should back up, blah blah blah. If you use version control like TFS, the best way to back up is to check in before retargeting</p>
+<p>Hit OK to let Visual Studio do the Retarget</p>
+<figure class=""><img src="https://farm6.staticflickr.com/5615/15556047406_d430b4f604_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>When you see this panel, you’re halfway there</p>
+<figure class=""><img src="https://farm6.staticflickr.com/5604/15577095301_919a00e1f7_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h2 id="Fix-errors-and-Warning" tabindex="-1">Fix errors and Warning</h2>
+<p>As you can see in the picture above, plenty of Errors and Warnings show up. Don’t worry — once you build the project you’ll see even more errors</p>
+<h3 id="The-References-errors" tabindex="-1">The References errors</h3>
+<p>As in the picture above, the old app uses the Microsoft Advertising SDK for Windows 8 (XAML) version 6.1. Since you upgraded to 8.1, you have to use a newer SDK version.</p>
+<p>Right click Reference in the Project Folder, pick Add Reference…</p>
+<figure class=""><img src="https://farm4.staticflickr.com/3942/14959045524_c16f0ccea0_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Uncheck the grayed-out rows and check the matching bright ones, like in the picture below. Once done, hit OK</p>
+<figure class=""><img src="https://farm4.staticflickr.com/3938/15393674778_6d1b670903_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h3 id="Reinstall-Nuget-Package" tabindex="-1">Reinstall Nuget Package</h3>
+<p>Some Nuget Packages still refuse to target Windows 8.1. We’ll retarget them by…reinstalling</p>
+<p>Open Tool &gt; Nuget Package Manager &gt; Package Manager Console</p>
+<figure class=""><img src="https://farm4.staticflickr.com/3951/15556131206_828262a120_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>There is an option that lets you Reinstall every nuget package, but that takes a while. You should only update the affected packages. The name of the affected Package is in the error message</p>
+<p>Type the following command. The last bit is the package name</p>
+<figure class=""><img src="https://farm4.staticflickr.com/3934/15580689642_679c2c614e_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>The Package Manager Console runs, looking very professional :3</p>
+<p>Note: when reinstalling the Google Analytics SDK you’ll see a file conflict. Type N so it skips overwriting that file.</p>
+<figure class=""><img src="https://farm4.staticflickr.com/3942/14959702053_fc3fe49d21_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Do the same for the other packages. This time you just hit the arrow key to paste the previous command back. Edit the package name and you’re done</p>
+<h3 id="Fixing-the-Resource-warning" tabindex="-1">Fixing the Resource warning</h3>
+<p>Those of you building Multiple language apps will hit this warning. The reason is that the GetValue method has been obsoleted, so you need a small upgrade</p>
+<figure class=""><img src="https://farm4.staticflickr.com/3939/15394661740_97dc995ef1_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Very simple. Add “ResourceContext.GetForCurrentView()” as the 2nd parameter and that’s it</p>
+<figure class=""><img src="https://farm6.staticflickr.com/5604/15577621901_91cf4673b5_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Change it to this</p>
+<figure class=""><img src="https://farm6.staticflickr.com/5611/15394171128_99a5fc56b2_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h3 id="Fixing-the-query-for-Windows-Size-directly-error" tabindex="-1">Fixing the query for Windows Size directly error</h3>
+<p>In windows 8.1 the window size can be read directly. So this line in the Layout Aware Page is out of date.</p>
+<figure class=""><img src="https://farm6.staticflickr.com/5607/15394693500_050c985474_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>We fix it by fixing the DetermineVisualState method</p>
+<p>Right click DetermineVisualState &gt; Go to Definition</p>
+<p>Change it to this</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">protected</span> <span class="token keyword">virtual</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> <span class="token function">DetermineVisualState</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name"><span class="token keyword">string</span></span> visualState <span class="token operator">=</span> <span class="token string">"FullScreenLandscape"</span><span class="token punctuation">;</span>
+    <span class="token class-name"><span class="token keyword">var</span></span> windowWidth <span class="token operator">=</span> Window<span class="token punctuation">.</span>Current<span class="token punctuation">.</span>Bounds<span class="token punctuation">.</span>Width<span class="token punctuation">;</span>
+    <span class="token class-name"><span class="token keyword">var</span></span> windowHeight <span class="token operator">=</span> Window<span class="token punctuation">.</span>Current<span class="token punctuation">.</span>Bounds<span class="token punctuation">.</span>Height<span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>windowWidth <span class="token operator">&lt;=</span> <span class="token number">500</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        visualState <span class="token operator">=</span> <span class="token string">"Snapped"</span> <span class="token operator">+</span> <span class="token string">"_Detail"</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>windowWidth <span class="token operator">&lt;=</span> <span class="token number">1366</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>windowWidth <span class="token operator">&lt;</span> windowHeight<span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            visualState <span class="token operator">=</span> <span class="token string">"FullScreenPortrait"</span> <span class="token operator">+</span> <span class="token string">"_Detail"</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">else</span>
+        <span class="token punctuation">{</span>
+            visualState <span class="token operator">=</span> <span class="token string">"FilledOrNarrow"</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> visualState<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Then replace the old method with this one. Note that this method takes no parameters</p>
+<p>That’s it. Build again and you’ll see there are no errors left :yay:</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-Store-App/">CSharp / Windows Store App</a> <a href="/tags/retarget/">#retarget</a> <a href="/tags/upgrade/">#upgrade</a> <a href="/tags/Visual-Studio/">#Visual Studio</a> <a href="/tags/windows-8-1/">#windows 8.1</a> </p>
+  <nav aria-label="More posts"><a href="/2014/10/09/windows-phone-when-the-design-pallet-not-working/">Older<b lang="en">[Windows Store] When the property window in Visual Studio not responding</b></a><a href="/2014/11/14/fix-your-glitch-bluetooth-mouse/">Newer<b lang="en">Fix your glitch Bluetooth mouse (or any bluetooth devices)</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2014/10/20/upgrade-your-apps-to-windows-8-1-tips-and-tricks/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

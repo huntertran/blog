@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Windows 10] SplitView Control (the sidebar on many apps) | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Windows 10’s design language is being refreshed, and part of it is a toolbar sitting on the side of every app.">
+<link rel="canonical" href="https://huntertran.ca/2015/06/18/windows-10-splitview-control-the-sidebar-on-many-apps/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Windows 10] SplitView Control (the sidebar on many apps)">
+<meta property="og:description" content="Windows 10’s design language is being refreshed, and part of it is a toolbar sitting on the side of every app.">
+<meta property="og:url" content="https://huntertran.ca/2015/06/18/windows-10-splitview-control-the-sidebar-on-many-apps/">
+<meta property="og:image" content="https://huntertran.ca/share/2015/06/18/windows-10-splitview-control-the-sidebar-on-many-apps/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Windows 10] SplitView Control (the sidebar on many apps)">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2015-06-18">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>[Windows 10] SplitView Control (the sidebar on many apps)</h1>
+      <p><time datetime="2015-06-18">June 18, 2015</time></p>
+    </div>
+    <img src="/share/2015/06/18/windows-10-splitview-control-the-sidebar-on-many-apps/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#SplitView-Control">SplitView Control</a></li><li class="level-2"><a href="#The-structure">The structure</a></li><li class="level-2"><a href="#Hamburger-Button">Hamburger Button</a></li></ol>
+    </details>
+    <div class="prose">
+<p>Windows 10’s design language is being refreshed, and part of it is a toolbar sitting on the side of every app.</p>
+<p>How do you imitate this design?</p>
+<!-- more -->
+<h2 id="SplitView-Control" tabindex="-1">SplitView Control</h2>
+<p>Microsoft built a dedicated control for it and called it the SplitView Control</p>
+<p>Basically it has 2 parts: the Pane and the Content</p>
+<p>The Pane is where the Menus, the various lists and so on go, while the Content shows the app’s main content.</p>
+<figure class=""><img src="http://lh4.ggpht.com/-UgAGBBcqi6I/VS7jhHAJx_I/AAAAAAAAQTY/N1TzXUut-dE/SplitView.gif?imgmax=800" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>There are many design styles for this SplitView, depending on what you pick. Here I’ll cover the basics</p>
+<p>Create a new Project using the Universal Application Platform (UAP) in Visual Studio</p>
+<p>In MainPage, paste in the following</p>
+<figure class=""><img src="https://farm1.staticflickr.com/529/18912097922_259833232b_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>In the structure above you can see that Pane is a property of SplitView. Think of the Pane as a parent control and add other controls inside it</p>
+<p>CompactPaneLength is the width of the SplitView when the user collapses it</p>
+<p>DisplayMode is how the SplitView is displayed. There are 4 kinds:</p>
+<ul>
+<li>CompactInline: when collapsed it turns back into a long bar on the side of the screen; when expanded it pushes the Content aside</li>
+<li>CompactOvelay: when collapsed it turns back into a long bar on the side of the screen; when expanded it OVERLAYS the Content</li>
+<li>Inline: same as CompactInline, but when collapsed it disappears from the screen</li>
+<li>Overlay: same as Overlay, but when collapsed it disappears from the screen</li>
+</ul>
+<h2 id="The-structure" tabindex="-1">The structure</h2>
+<p>The SplitView’s structure consists of the Pane and the Content. Inside the Pane there is the Hamburger Button and a list of other features. Following this structure:</p>
+<figure class=""><img src="https://farm1.staticflickr.com/551/18295463384_027ca53bd8_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>The code for the above is very simple:</p>
+<pre class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>SplitView</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>SplitView.Pane</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Grid</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Grid.RowDefinitions</span><span class="token punctuation">></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>RowDefinition</span> <span class="token attr-name">Height</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Auto<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>RowDefinition</span> <span class="token attr-name">Height</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>\*<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>Grid.RowDefinitions</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Button</span> <span class="token attr-name">Grid.Row</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>0<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ListView</span> <span class="token attr-name">Grid.Row</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>Grid</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>SplitView.Pane</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Grid</span> <span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>SplitView</span><span class="token punctuation">></span></span></code></pre>
+<h2 id="Hamburger-Button" tabindex="-1">Hamburger Button</h2>
+<p>The Hamburger Button isn’t hard either. Windows 10 has a whole font dedicated to icons:</p>
+<p>To create a button with a Hamburger icon, paste in the following code:</p>
+<pre class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Button</span> <span class="token attr-name"><span class="token namespace">x:</span>Name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>HamburgerButton<span class="token punctuation">"</span></span> <span class="token attr-name">FontFamily</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Segoe MDL2 Assets<span class="token punctuation">"</span></span> <span class="token attr-name">Content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span></code></pre>
+<p>The Content is a code from this chart: <a href="http://modernicons.io/segoe-mdl2/cheatsheet/">http://modernicons.io/segoe-mdl2/cheatsheet/</a></p>
+<p>To open and close the SplitView’s Pane, set the property “IsPaneOpen = true” or “IsPaneOpen = false” in the button’s click event.</p>
+<p>That’s it. Good luck</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-10/">CSharp / Windows 10</a> </p>
+  <nav aria-label="More posts"><a href="/2015/05/10/azure-create-proxy-server-on-azure-to-survive-the-broken-cable-2/">Older<b lang="en">[Azure] - Update - Create Proxy Server on Azure to survive the internet blackout or the broken cable</b></a><a href="/2015/07/13/computer-tips-part-1-be-an-advanced-user-of-web-browser/">Newer<b lang="en">[Computer Tips] [Part 1] Be an Advanced User of Web Browser</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2015/06/18/windows-10-splitview-control-the-sidebar-on-many-apps/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

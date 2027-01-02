@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Basic for Absolute Beginner] – [Part 6] – Source Control | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Imagine you have just finished some component of your app. You keep going and build something else, then hit Run.">
+<link rel="canonical" href="https://huntertran.ca/2014/05/02/basic-for-absolute-beginner-part-6-source-control/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Basic for Absolute Beginner] – [Part 6] – Source Control">
+<meta property="og:description" content="Imagine you have just finished some component of your app. You keep going and build something else, then hit Run.">
+<meta property="og:url" content="https://huntertran.ca/2014/05/02/basic-for-absolute-beginner-part-6-source-control/">
+<meta property="og:image" content="https://huntertran.ca/share/2014/05/02/basic-for-absolute-beginner-part-6-source-control/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Basic for Absolute Beginner] – [Part 6] – Source Control">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2014-05-02">
+<meta property="article:tag" content="source control">
+<meta property="article:tag" content="Team foundation">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>[Basic for Absolute Beginner] – [Part 6] – Source Control</h1>
+      <p><time datetime="2014-05-02">May 2, 2014</time></p>
+    </div>
+    <img src="/share/2014/05/02/basic-for-absolute-beginner-part-6-source-control/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#The-concept">The concept</a></li><li class="level-2"><a href="#Registering-an-account">Registering an account</a></li><li class="level-2"><a href="#On-the-Service">On the Service</a></li><li class="level-3"><a href="#Creating-a-Project">Creating a Project</a></li><li class="level-3"><a href="#Managing-members">Managing members</a></li><li class="level-2"><a href="#In-Visual-Studio">In Visual Studio</a></li><li class="level-3"><a href="#Connecting-to-your-account">Connecting to your account</a></li><li class="level-3"><a href="#Adding-the-Project-to-Source-Control">Adding the Project to Source Control</a></li><li class="level-3"><a href="#Editing-and-Checking-in">Editing and Checking in</a></li><li class="level-3"><a href="#Get-Latest-Version-–-Get-Specific-Version-–-Undo-Pending-Change">Get Latest Version – Get Specific Version – Undo Pending Change</a></li></ol>
+    </details>
+    <div class="prose">
+<p>Imagine you have just finished some component of your app. You keep going and build something else, then hit Run. And suddenly everything throws errors, bugs show up everywhere, you delete the code you just added but the errors are still there, and it feels like you’re missing something?</p>
+<p>Imagine further that your Team is working on some project, but each member is in a different place and you have no way to meet. How do you work together on one project?</p>
+<p>All those questions, and many more, are answered by a Visual Studio feature called “Team Foundation Server”</p>
+<figure class=""><img src="https://i2.wp.com/farm6.staticflickr.com/5032/14076910292_20d9511445_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<!-- more -->
+<p>The earlier parts:</p>
+<p><a href="https://huntertran.ca/2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/">[Basic for Absolute Beginner] – [Part 1] – Layout with XAML 1</a></p>
+<p><a href="/2014/01/20/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/">[Basic for Absolute Beginner] – [Part 2] – Layout with XAML 2</a></p>
+<p><a href="https://huntertran.ca/2014/02/26/basic-for-absolute-beginner-part-3-apps-structure-and-how-customized-it/">[Basic for Absolute Beginner] – [Part 3] – App’s Structure and how to customize it</a></p>
+<p><a href="https://huntertran.ca/2014/03/31/basic-for-absolute-beginner-part-4-basic-steps-for-a-new-app/">[Basic for Absolute Beginner] – [Part 4] – Basic Steps for a new app</a></p>
+<p><a href="https://huntertran.ca/2014/04/04/basic-for-absolute-beginner-part-5-analytics-for-your-apps/">[Basic for Absolute Beginner] – [Part 5] – Analytics for your apps</a></p>
+<p><a href="https://huntertran.ca/2014/05/02/basic-for-absolute-beginner-part-6-source-control/">[Basic for Absolute Beginner] - [Part 6] - Source Control</a></p>
+<h2 id="The-concept" tabindex="-1">The concept</h2>
+<p>Source Control is a way to manage your source code. Managing means you can look at versions, store them, restore them, share them, and so on and so forth. When you code something wrong, you can restore the previous code. You can create a new project from existing source, you can let a new member download the whole source code to work with you on a project, and that person can also view, delete, save versions and so on for their own code. At the most basic level, this blog post shows you how to use Team Foundation Server to version your source code</p>
+<h2 id="Registering-an-account" tabindex="-1">Registering an account</h2>
+<p>Microsoft’s Team Foundation Server, which has now been renamed Visual Studio Online, is a free service. You can create as many Projects as you like, but across all Projects you only get up to 5 free members. So when you register a Visual Studio Online (VSO) account, you get unlimited storage (that’s right, unlimited), at most 5 members, unlimited projects, and many other tools that require deeper knowledge to use <a href="http://www.visualstudio.com/">http://www.visualstudio.com/</a> Go to that page and hit the purple Get Started for Free button</p>
+<figure class=""><img src="https://i2.wp.com/farm8.staticflickr.com/7423/14077027941_131d9fe8b9_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>You are taken to a page; sign in there with a Microsoft account</p>
+<figure class=""><img src="https://i0.wp.com/farm8.staticflickr.com/7042/14077110182_67ddb90db7_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Fill in a bit more of the required information, or answer whatever questions it asks</p>
+<figure class=""><img src="https://i1.wp.com/farm8.staticflickr.com/7426/14057171186_c1f58d0d92_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Once signed in, you can create your first Project</p>
+<h2 id="On-the-Service" tabindex="-1">On the Service</h2>
+<h3 id="Creating-a-Project" tabindex="-1">Creating a Project</h3>
+<figure class=""><img src="https://i1.wp.com/farm3.staticflickr.com/2939/14077138942_7fc7d459e9_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Hit the New button to create a new Project</p>
+<figure class=""><img src="https://i1.wp.com/farm8.staticflickr.com/7337/13893692388_453e4325a5_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Fill in the required information and hit the Create Project button. Once it’s created, hit Navigate to Project to go to your Project management page. That page holds a lot of information; for now you only need to care about the Member section</p>
+<figure class=""><img src="https://i0.wp.com/farm8.staticflickr.com/7306/14100357193_a79e22a996_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>This shows every member in your project. Hit the Manage… button to add or remove members</p>
+<h3 id="Managing-members" tabindex="-1">Managing members</h3>
+<h4 id="Within-one-Project" tabindex="-1">Within one Project</h4>
+<figure class=""><img src="https://i0.wp.com/farm3.staticflickr.com/2937/13893748200_d0b2bfd795_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Each person’s name has a Remove button. Click it to delete a member. Hit Add to add a new one. Members are required to use a Microsoft account to use this service</p>
+<h4 id="Across-all-Projects" tabindex="-1">Across all Projects</h4>
+<p>On the first page, click the Users button to see the list of all members in your account</p>
+<figure class=""><img src="https://i0.wp.com/farm8.staticflickr.com/7426/14077207562_e677848f77_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Right now there are several account types: VS Ultimate with MSDN is the account for Microsoft Student Partners, and Early Adopter is the free account, which will later be renamed Basic</p>
+<figure class=""><img src="https://i2.wp.com/farm8.staticflickr.com/7420/14080365235_3f8073d7a7_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>If you are an MSP, you can use your MSDN Subscription to register for VSO. You can add unlimited VS Ultimate with MSDN accounts. But you can only add up to 5 Basic accounts. The picture below shows this</p>
+<figure class=""><img src="https://i1.wp.com/farm6.staticflickr.com/5455/13893764527_924181318e_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>That’s it. Now let’s open Visual Studio and set things up</p>
+<h2 id="In-Visual-Studio" tabindex="-1">In Visual Studio</h2>
+<h3 id="Connecting-to-your-account" tabindex="-1">Connecting to your account</h3>
+<p>Pick Menu &gt; Team &gt; Connect to Team Foundation Server. Sign in with the same Microsoft account you used to create the Online account</p>
+<figure class=""><img src="https://i2.wp.com/farm8.staticflickr.com/7181/14080415865_cea0f2115b_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>The Server has the form: <a href="https://nickname.visualstudio.com">https://nickname.visualstudio.com</a> After signing in, every Project available on the Server is listed. Tick the Projects you want to connect to (the projects you are working on) and hit Connect</p>
+<h3 id="Adding-the-Project-to-Source-Control" tabindex="-1">Adding the Project to Source Control</h3>
+<p>Open your Solution</p>
+<figure class=""><img src="https://i0.wp.com/farm8.staticflickr.com/7386/13893812187_43fc27c6e2_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Once it’s open, right click the Solution &gt; Add Solution to Source Control…, and you’ll be asked which service to use.</p>
+<figure class=""><img src="https://i0.wp.com/farm3.staticflickr.com/2928/14065466846_0be4d81154_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Git is a free service, and harder to use than Team Foundation. A panel shows up; pick the Project you just created on the Web and hit OK</p>
+<figure class=""><img src="https://i1.wp.com/farm6.staticflickr.com/5443/13902073928_3a5166bb42_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>The adding happens quietly. You might feel Visual Studio freeze for 2-3 seconds. After that, each file in the Solution has a + icon in front of it</p>
+<figure class=""><img src="https://i1.wp.com/farm8.staticflickr.com/7400/13902049219_54c1ce6b04_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>At this point your Project is managed by Team Foundation Server Source Control. However, this is still only a “change”. You have to Check in for these changes to be saved. Right click the Solution &gt; Check In…</p>
+<figure class=""><img src="https://i1.wp.com/farm8.staticflickr.com/7068/14065573286_3388d5ff11_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>In the Comment box, type the note for this check in</p>
+<figure class=""><img src="https://i2.wp.com/farm8.staticflickr.com/7451/13902095378_6c8b207a01_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>The Included Changes (number) section lists the files in the Solution that changed and will be saved to Source Control in this check in. Once you’ve reviewed all the details, hit Check in</p>
+<figure class=""><img src="https://i2.wp.com/farm6.staticflickr.com/5527/14085562102_33c66105e1_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>After a successful check in, a small notification shows up with the changeset number. You’ll need that number to restore later</p>
+<figure class=""><img src="https://i0.wp.com/farm6.staticflickr.com/5488/13902099877_0f0a7e14ab_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Back in the Solution Explorer, you’ll see a lock icon in front of each file, meaning that file hasn’t changed since the last check in</p>
+<figure class=""><img src="https://i1.wp.com/farm6.staticflickr.com/5484/14108858123_8884d622d9_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h3 id="Editing-and-Checking-in" tabindex="-1">Editing and Checking in</h3>
+<p>When you start editing some file, the lock icon changes</p>
+<figure class=""><img src="https://i0.wp.com/farm3.staticflickr.com/2905/14085667152_399a036b26_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>To save this change into Source Control, right click it and pick Check in. Note that when you change many files in a Project, you can pick the whole Project to check in. If you changed things across several Projects, you can pick the whole Solution to check in. Usually picking the whole Solution guarantees you don’t “Check in” less than you meant to. Team Foundation automatically finds the files you changed</p>
+<h3 id="Get-Latest-Version-–-Get-Specific-Version-–-Undo-Pending-Change" tabindex="-1">Get Latest Version – Get Specific Version – Undo Pending Change</h3>
+<p>If you work on a project with many members and the others finish their code and Check it in to the Server, you have to pull the newest code down. Right click the part you want to update &gt; Get Latest Version (Recursive)</p>
+<figure class=""><img src="https://i1.wp.com/farm3.staticflickr.com/2933/13902262929_2db6b4718f_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<ul>
+<li>Recursive means exactly that. Every file inside it gets updated too</li>
+</ul>
+<p>When you use this command and some of your files have changes not yet checked in, then if Team Foundation thinks it can handle it, it handles it for you by merging those changes together. However, if there are conflicting changes, you get the option to review the conflicts and decide</p>
+<ul>
+<li>
+<p>Get Specific version is another way to bring a Project or some file back to exactly the state of a particular check in. You can use the Changeset number, or a date, to search through all the check ins and decide what to “restore”</p>
+</li>
+<li>
+<p>Undo Pending Change discards all your changes and brings the Project or file back to the most recent Check in.</p>
+</li>
+</ul>
+<p>So you now hold a magical time machine to control your Source Code, and to collaborate as a Team effectively</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-Phone/Windows-Store-App/">CSharp / Windows Phone / Windows Store App</a> <a href="/tags/source-control/">#source control</a> <a href="/tags/Team-foundation/">#Team foundation</a> </p>
+  <nav aria-label="More posts"><a href="/2014/04/13/windows-store-universal-apps-across-all-windows-devices/">Older<b lang="en">[Windows Store] Universal Apps across all Windows devices</b></a><a href="/2014/06/27/not-so-basic-solve-your-problems/">Newer<b lang="en">[Not so Basic] – Solve your problems</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2014/05/02/basic-for-absolute-beginner-part-6-source-control/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

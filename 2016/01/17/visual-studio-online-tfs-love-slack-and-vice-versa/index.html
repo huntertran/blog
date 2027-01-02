@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Visual Studio Online] TFS love Slack, and vice versa | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="This post shows you how to integrate TFS into slack. Every time something happens in TFS, a message is posted in slack so all the members know about it">
+<link rel="canonical" href="https://huntertran.ca/2016/01/17/visual-studio-online-tfs-love-slack-and-vice-versa/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Visual Studio Online] TFS love Slack, and vice versa">
+<meta property="og:description" content="This post shows you how to integrate TFS into slack. Every time something happens in TFS, a message is posted in slack so all the members know about it">
+<meta property="og:url" content="https://huntertran.ca/2016/01/17/visual-studio-online-tfs-love-slack-and-vice-versa/">
+<meta property="og:image" content="https://huntertran.ca/share/2016/01/17/visual-studio-online-tfs-love-slack-and-vice-versa/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Visual Studio Online] TFS love Slack, and vice versa">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2016-01-17">
+<meta property="article:tag" content="online">
+<meta property="article:tag" content="slack">
+<meta property="article:tag" content="TFS">
+<meta property="article:tag" content="Visual Studio">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#c4cad1;color:#14181c">
+    <div class="post-title">
+      <h1>[Visual Studio Online] TFS love Slack, and vice versa</h1>
+      <p><time datetime="2016-01-17">January 17, 2016</time></p>
+    </div>
+    <img src="/share/2016/01/17/visual-studio-online-tfs-love-slack-and-vice-versa/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <div class="prose">
+<p>This post shows you how to integrate TFS into slack. Every time something happens in TFS, a message is posted in slack so all the members know about it</p>
+<p>Sounds nice, right?</p>
+<p>Here are the integration steps</p>
+<!-- more -->
+<h2 id="Turning-it-on-in-TFS" tabindex="-1">Turning it on in TFS</h2>
+<p>Open your project in TFS. The address is usually “blahblahblah.visualstudio.com”. You have to sign in, and only an admin has this permission</p>
+<p>Pick a Project you want to integrate</p>
+<figure class="portrait"><img src="/images/flickr/1547/23806986773_398ba374e6_o.png" alt="" width="709" height="774" loading="lazy"><figcaption></figcaption></figure>
+<p>Inside that Project, click Settings to go to the settings section</p>
+<figure class="landscape"><img src="/images/flickr/1693/24351380141_2d15dd5529_o.png" alt="" width="917" height="608" loading="lazy"><figcaption></figcaption></figure>
+<p>In Settings &gt; Service Hooks &gt; Create the first subscription for this project</p>
+<figure class="landscape"><img src="/images/flickr/1679/23807096673_7118fe4dcd_o.png" alt="" width="725" height="248" loading="lazy"><figcaption></figcaption></figure>
+<p>Scroll down, pick Slack and hit Next</p>
+<figure class="landscape"><img src="/images/flickr/1454/23805672984_a6c39c2d54_o.png" alt="" width="602" height="596" loading="lazy"><figcaption></figcaption></figure>
+<p>In the Trigger section you can pick the events you want notifications for. Here I’ll pick code checked in. Once picked, remember to double check the path to your project</p>
+<figure class="landscape"><img src="/images/flickr/1443/24325627642_f43b136bc1_o.png" alt="" width="604" height="602" loading="lazy"><figcaption></figcaption></figure>
+<p>In the next step you’ll need one setting: the Slack Webhook URL. You have to go into slack to get that one.</p>
+<figure class="landscape"><img src="/images/flickr/1467/24066128509_c91f25dd35_o.png" alt="" width="604" height="332" loading="lazy"><figcaption></figcaption></figure>
+<h2 id="Getting-the-Slack-Webhook-URL" tabindex="-1">Getting the Slack Webhook URL</h2>
+<p>Open slack, click the arrow after the team name &gt; Apps and Custom Integrations</p>
+<figure class="portrait"><img src="/images/flickr/1558/23811662364_c3b2482408_o.png" alt="" width="552" height="608" loading="lazy"><figcaption></figcaption></figure>
+<p>On the web page that opens, find the Incoming Webhook app</p>
+<figure class="landscape"><img src="/images/flickr/1458/24439861585_ac197f5bc0_o.png" alt="" width="799" height="629" loading="lazy"><figcaption></figcaption></figure>
+<p>You can sign in to several slack teams and install it for those teams all at once.</p>
+<figure class="landscape"><img src="/images/flickr/1639/24357442781_27f266d7fe_o.png" alt="" width="980" height="493" loading="lazy"><figcaption></figcaption></figure>
+<p>Then pick the channel the notifications will be posted to and hit the button</p>
+<figure class="landscape"><img src="/images/flickr/1505/24439921085_f4480688db_o.png" alt="" width="978" height="697" loading="lazy"><figcaption></figcaption></figure>
+<p>On the next page you’ll see the Webhook URL. Copy it and paste it into the field from step 1</p>
+<figure class="landscape"><img src="/images/flickr/1636/24413747666_afd642068f_o.png" alt="" width="1058" height="396" loading="lazy"><figcaption></figcaption></figure>
+<p>Hit Test to try it out</p>
+<figure class="landscape"><img src="/images/flickr/1570/24144370770_a32341cdef_o.png" alt="" width="922" height="608" loading="lazy"><figcaption></figcaption></figure>
+<p>Finally hit the Finish button, and you have integrated TFS into Slack</p>
+<figure class="landscape"><img src="/images/flickr/1545/24440021705_020a7008bf_o.png" alt="" width="922" height="331" loading="lazy"><figcaption></figcaption></figure>
+<blockquote>
+<p>Tips: you can add many more Trigger types</p>
+</blockquote>
+<p>That’s it :3</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/uncategorized/">uncategorized</a> <a href="/tags/online/">#online</a> <a href="/tags/slack/">#slack</a> <a href="/tags/TFS/">#TFS</a> <a href="/tags/Visual-Studio/">#Visual Studio</a> </p>
+  <nav aria-label="More posts"><a href="/2015/12/29/2015-in-review/">Older<b lang="en">2015 in review</b></a><a href="/2016/01/18/windows-implement-in-app-purchase-for-windows-10/">Newer<b lang="en">[Windows] Implement In-App Purchase for Windows 10</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2016/01/17/visual-studio-online-tfs-love-slack-and-vice-versa/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

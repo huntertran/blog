@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Windows Phone] - TextBlock Tips and Tricks – Part 2 – TextBox too | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="In the previous part you picked up some pretty interesting tips and tricks, right?">
+<link rel="canonical" href="https://huntertran.ca/2013/10/12/windows-phone-textblock-and-textbox-tips-and-tricks-part-2/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Windows Phone] - TextBlock Tips and Tricks – Part 2 – TextBox too">
+<meta property="og:description" content="In the previous part you picked up some pretty interesting tips and tricks, right?">
+<meta property="og:url" content="https://huntertran.ca/2013/10/12/windows-phone-textblock-and-textbox-tips-and-tricks-part-2/">
+<meta property="og:image" content="https://huntertran.ca/share/2013/10/12/windows-phone-textblock-and-textbox-tips-and-tricks-part-2/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Windows Phone] - TextBlock Tips and Tricks – Part 2 – TextBox too">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2013-10-12">
+<meta property="article:tag" content="textblock">
+<meta property="article:tag" content="textbox">
+<meta property="article:tag" content="tip">
+<meta property="article:tag" content="tips">
+<meta property="article:tag" content="trick">
+<meta property="article:tag" content="tricks">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>[Windows Phone] - TextBlock Tips and Tricks – Part 2 – TextBox too</h1>
+      <p><time datetime="2013-10-12">October 12, 2013</time></p>
+    </div>
+    <img src="/share/2013/10/12/windows-phone-textblock-and-textbox-tips-and-tricks-part-2/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Text-that-is-too-long-and-the-missing-characters-problem">1. Text that is too long and the missing characters problem</a></li><li class="level-3"><a href="#1-1-The-cause">1.1. The cause</a></li><li class="level-3"><a href="#1-2-The-fix">1.2. The fix</a></li><li class="level-2"><a href="#2-Selectable-TextBlock">2. Selectable TextBlock</a></li></ol>
+    </details>
+    <div class="prose">
+<p>In the previous part you picked up some pretty interesting tips and tricks, right?</p>
+<blockquote>
+<p>Link to the previous part: <a href="https://wp.me/p1V2Tb-43">[Windows Phone] - Textblock Tips and Tricks - Part 1</a></p>
+</blockquote>
+<figure class=""><img src="https://farm8.staticflickr.com/7407/10135898285_7ea60ebd9a_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>In this part there are even more interesting things ahead</p>
+<!-- more -->
+<h2 id="1-Text-that-is-too-long-and-the-missing-characters-problem" tabindex="-1">1. Text that is too long and the missing characters problem</h2>
+<figure class=""><img src="https://farm3.staticflickr.com/2834/10238287965_30e435db37_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>The text goes missing in a really bizarre way, doesn’t it?</p>
+<h3 id="1-1-The-cause" tabindex="-1">1.1. The cause</h3>
+<p>Every control in Windows Phone has a default size limit: 2000 pixels</p>
+<p>How big is 2000 pixels? A standard laptop screen is 1366 x 768. Compare that with 2000 x 2000. So it’s more than double</p>
+<p>But for some Windows Phone devices with a Full HD resolution (1900 x 1080), does doubling the width of the device give us the maximum size? No. The 2k size only applies to Windows Phone 7 apps</p>
+<h3 id="1-2-The-fix" tabindex="-1">1.2. The fix</h3>
+<p>The fix is very simple. Split your text into several pieces and put them into different textblocks. Wrap those textblocks in a ScrollViewer. Done!</p>
+<h2 id="2-Selectable-TextBlock" tabindex="-1">2. Selectable TextBlock</h2>
+<p>A Textblock, obviously, cannot be selected.</p>
+<p>So we will tweak a TextBox a little to look like a TextBlock, in order to take advantage of its “Selectable” behavior</p>
+<p>Add the following code to your resources</p>
+<pre class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Style</span> <span class="token attr-name"><span class="token namespace">x:</span>Key</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>TextBoxStyle1<span class="token punctuation">"</span></span> <span class="token attr-name">TargetType</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>TextBox<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token style"><span class="token language-css">
+    &lt;Setter Property=<span class="token string">"Background"</span> Value=<span class="token string">"{StaticResource PhoneBackgroundBrush}"</span> />
+    &lt;Setter Property=<span class="token string">"Foreground"</span> Value=<span class="token string">"{StaticResource PhoneForegroundBrush}"</span> />
+    &lt;Setter Property=<span class="token string">"BorderBrush"</span> Value=<span class="token string">"{StaticResource PhoneBackgroundBrush}"</span> />
+    &lt;Setter Property=<span class="token string">"SelectionBackground"</span> Value=<span class="token string">"{StaticResource PhoneAccentBrush}"</span> />
+    &lt;Setter Property=<span class="token string">"SelectionForeground"</span> Value=<span class="token string">"{StaticResource PhoneTextBoxSelectionForegroundBrush}"</span> />
+    &lt;Setter Property=<span class="token string">"Template"</span>>
+        &lt;Setter.Value>
+            &lt;ControlTemplate TargetType=<span class="token string">"TextBox"</span>>
+                &lt;Grid Background=<span class="token string">"Transparent"</span>>
+                    &lt;VisualStateManager.VisualStateGroups>
+                        &lt;VisualStateGroup <span class="token property">x</span><span class="token punctuation">:</span>Name=<span class="token string">"CommonStates"</span>>
+                            &lt;VisualState <span class="token property">x</span><span class="token punctuation">:</span>Name=<span class="token string">"ReadOnly"</span>>
+                                &lt;Storyboard>
+                                    &lt;ObjectAnimationUsingKeyFrames Storyboard.TargetName=<span class="token string">"EnabledBorder"</span> Storyboard.TargetProperty=<span class="token string">"Visibility"</span>>
+                                        &lt;DiscreteObjectKeyFrame KeyTime=<span class="token string">"0"</span>>
+                                            &lt;DiscreteObjectKeyFrame.Value>
+                                                &lt;Visibility>Collapsed&lt;/Visibility>
+                                            &lt;/DiscreteObjectKeyFrame.Value>
+                                        &lt;/DiscreteObjectKeyFrame>
+                                    &lt;/ObjectAnimationUsingKeyFrames>
+                                    &lt;ObjectAnimationUsingKeyFrames Storyboard.TargetName=<span class="token string">"DisabledOrReadonlyBorder"</span> Storyboard.TargetProperty=<span class="token string">"Visibility"</span>>
+                                        &lt;DiscreteObjectKeyFrame KeyTime=<span class="token string">"0"</span>>
+                                            &lt;DiscreteObjectKeyFrame.Value>
+                                                &lt;Visibility>Visible&lt;/Visibility>
+                                            &lt;/DiscreteObjectKeyFrame.Value>
+                                        &lt;/DiscreteObjectKeyFrame>
+                                    &lt;/ObjectAnimationUsingKeyFrames>
+                                    &lt;ObjectAnimationUsingKeyFrames Storyboard.TargetName=<span class="token string">"DisabledOrReadonlyBorder"</span> Storyboard.TargetProperty=<span class="token string">"Background"</span>>
+                                        &lt;DiscreteObjectKeyFrame KeyTime=<span class="token string">"0"</span> Value=<span class="token string">"{StaticResource PhoneBackgroundBrush}"</span> />
+                                    &lt;/ObjectAnimationUsingKeyFrames>
+                                    &lt;ObjectAnimationUsingKeyFrames Storyboard.TargetName=<span class="token string">"DisabledOrReadonlyBorder"</span> Storyboard.TargetProperty=<span class="token string">"BorderBrush"</span>>
+                                        &lt;DiscreteObjectKeyFrame KeyTime=<span class="token string">"0"</span> Value=<span class="token string">"{StaticResource PhoneBackgroundBrush}"</span> />
+                                    &lt;/ObjectAnimationUsingKeyFrames>
+                                    &lt;ObjectAnimationUsingKeyFrames Storyboard.TargetName=<span class="token string">"DisabledOrReadonlyContent"</span> Storyboard.TargetProperty=<span class="token string">"Foreground"</span>>
+                                        &lt;DiscreteObjectKeyFrame KeyTime=<span class="token string">"0"</span> Value=<span class="token string">"{StaticResource PhoneForegroundBrush}"</span> />
+                                    &lt;/ObjectAnimationUsingKeyFrames>
+                                &lt;/Storyboard>
+                            &lt;/VisualState>
+                        &lt;/VisualStateGroup>
+                    &lt;/VisualStateManager.VisualStateGroups>
+                    &lt;Border <span class="token property">x</span><span class="token punctuation">:</span>Name=<span class="token string">"EnabledBorder"</span>
+                            Margin=<span class="token string">"{StaticResource PhoneTouchTargetOverhang}"</span>
+                            Background=<span class="token string">"{TemplateBinding Background}"</span>
+                            BorderBrush=<span class="token string">"{TemplateBinding BorderBrush}"</span>
+                            BorderThickness=<span class="token string">"{TemplateBinding BorderThickness}"</span>>
+                        &lt;ContentControl <span class="token property">x</span><span class="token punctuation">:</span>Name=<span class="token string">"ContentElement"</span>
+                                        Margin=<span class="token string">"{StaticResource PhoneTextBoxInnerMargin}"</span>
+                                        HorizontalContentAlignment=<span class="token string">"Stretch"</span>
+                                        VerticalContentAlignment=<span class="token string">"Stretch"</span>
+                                        BorderThickness=<span class="token string">"0"</span>
+                                        Padding=<span class="token string">"{TemplateBinding Padding}"</span> />
+                    &lt;/Border>
+                    &lt;Border <span class="token property">x</span><span class="token punctuation">:</span>Name=<span class="token string">"DisabledOrReadonlyBorder"</span>
+                            Margin=<span class="token string">"{StaticResource PhoneTouchTargetOverhang}"</span>
+                            Background=<span class="token string">"Transparent"</span>
+                            BorderBrush=<span class="token string">"{StaticResource PhoneDisabledBrush}"</span>
+                            BorderThickness=<span class="token string">"{TemplateBinding BorderThickness}"</span>
+                            Visibility=<span class="token string">"Collapsed"</span>>
+                        &lt;TextBox <span class="token property">x</span><span class="token punctuation">:</span>Name=<span class="token string">"DisabledOrReadonlyContent"</span>
+                                 Background=<span class="token string">"Transparent"</span>
+                                 FontFamily=<span class="token string">"{TemplateBinding FontFamily}"</span>
+                                 FontSize=<span class="token string">"{TemplateBinding FontSize}"</span>
+                                 FontStyle=<span class="token string">"{TemplateBinding FontStyle}"</span>
+                                 FontWeight=<span class="token string">"{TemplateBinding FontWeight}"</span>
+                                 Foreground=<span class="token string">"{StaticResource PhoneDisabledBrush}"</span>
+                                 IsReadOnly=<span class="token string">"True"</span>
+                                 SelectionBackground=<span class="token string">"{TemplateBinding SelectionBackground}"</span>
+                                 SelectionForeground=<span class="token string">"{TemplateBinding SelectionForeground}"</span>
+                                 Template=<span class="token string">"{StaticResource PhoneDisabledTextBoxTemplate}"</span>
+                                 Text=<span class="token string">"{TemplateBinding Text}"</span>
+                                 TextAlignment=<span class="token string">"{TemplateBinding TextAlignment}"</span>
+                                 TextWrapping=<span class="token string">"{TemplateBinding TextWrapping}"</span> />
+                    &lt;/Border>
+                &lt;/Grid>
+            &lt;/ControlTemplate>
+        &lt;/Setter.Value>
+    &lt;/Setter>
+</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>Style</span><span class="token punctuation">></span></span></code></pre>
+<p>To use it, all you need is</p>
+<pre class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>TextBox</span> <span class="token attr-name"><span class="token namespace">x:</span>Name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>testTextBox<span class="token punctuation">"</span></span>
+         <span class="token attr-name">IsReadOnly</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>True<span class="token punctuation">"</span></span>
+         <span class="token special-attr"><span class="token attr-name">Style</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token value css language-css"><span class="token punctuation">{</span>StaticResource TextBoxStyle1<span class="token punctuation">}</span></span><span class="token punctuation">"</span></span></span>
+         <span class="token attr-name">Text</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Hello world<span class="token punctuation">"</span></span>
+         <span class="token attr-name">TextWrapping</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Wrap<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span></code></pre>
+<p>And that’s it</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-Phone/">CSharp / Windows Phone</a> <a href="/tags/textblock/">#textblock</a> <a href="/tags/textbox/">#textbox</a> <a href="/tags/tip/">#tip</a> <a href="/tags/tips/">#tips</a> <a href="/tags/trick/">#trick</a> <a href="/tags/tricks/">#tricks</a> </p>
+  <nav aria-label="More posts"><a href="/2013/10/07/windows-phone-textblock-tip-and-trick-part-1/">Older<b lang="en">[Windows Phone] Textblock tip and trick – Part 1</b></a><a href="/2013/11/02/windows-phone-where-to-put-load-data-method/">Newer<b lang="en">[Windows Phone] Where to put load data method?</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2013/10/12/windows-phone-textblock-and-textbox-tips-and-tricks-part-2/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

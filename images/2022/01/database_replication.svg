@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="535" viewBox="0 0 440 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="17" text-anchor="middle">
+<title>Servers write to the master and read from three slaves. The master copies its data to every slave.</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z"/></marker></defs>
+<rect width="440" height="420" fill="#8fdcff"/>
+<rect x="135" y="22" width="120" height="52" fill="#fff" stroke="#000" stroke-width="3"/><text x="195" y="54" font-weight="600" fill="#000">servers</text>
+<path d="M18 185v52a50 9 0 0 0 100 0v-52" fill="#1034e0" stroke="#000" stroke-width="3"/><ellipse cx="68" cy="185" rx="50" ry="9" fill="#fff" stroke="#000" stroke-width="3"/><text x="68" y="224" font-weight="600" fill="#fff">slave 1</text>
+<path d="M145 185v52a50 9 0 0 0 100 0v-52" fill="#1034e0" stroke="#000" stroke-width="3"/><ellipse cx="195" cy="185" rx="50" ry="9" fill="#fff" stroke="#000" stroke-width="3"/><text x="195" y="224" font-weight="600" fill="#fff">slave 2</text>
+<path d="M272 185v52a50 9 0 0 0 100 0v-52" fill="#1034e0" stroke="#000" stroke-width="3"/><ellipse cx="322" cy="185" rx="50" ry="9" fill="#fff" stroke="#000" stroke-width="3"/><text x="322" y="224" font-weight="600" fill="#fff">slave 3</text>
+<path d="M165 74L78 172" fill="none" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M195 74V172" fill="none" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M225 74L312 172" fill="none" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="92" y="120" text-anchor="middle">read</text>
+<text x="218" y="130" text-anchor="middle">read</text>
+<text x="300" y="120" text-anchor="middle">read</text>
+<path d="M135 337v54a60 9 0 0 0 120 0v-54" fill="#ffb300" stroke="#000" stroke-width="3"/><ellipse cx="195" cy="337" rx="60" ry="9" fill="#fff" stroke="#000" stroke-width="3"/><text x="195" y="377" font-weight="600" fill="#000">master</text>
+<path d="M165 330L78 250" fill="none" stroke="#000" stroke-width="2.5" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<path d="M195 326V250" fill="none" stroke="#000" stroke-width="2.5" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<path d="M225 330L312 250" fill="none" stroke="#000" stroke-width="2.5" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<text x="76" y="306" text-anchor="middle">replication</text>
+<path d="M255 48H404V366H259" fill="none" stroke="#000" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="392" y="300" text-anchor="end">write</text>
+</svg>

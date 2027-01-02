@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ASPNET Core 2] – Middleware | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="For English version: [ASPNET Core 2] – Middleware">
+<link rel="canonical" href="https://huntertran.ca/2018/06/12/aspnet-core-2-middleware/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[ASPNET Core 2] – Middleware">
+<meta property="og:description" content="For English version: [ASPNET Core 2] – Middleware">
+<meta property="og:url" content="https://huntertran.ca/2018/06/12/aspnet-core-2-middleware/">
+<meta property="og:image" content="https://huntertran.ca/share/2018/06/12/aspnet-core-2-middleware/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[ASPNET Core 2] – Middleware">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2018-06-12">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#f2b134;color:#1b1202">
+    <div class="post-title">
+      <h1>[ASPNET Core 2] – Middleware</h1>
+      <p><time datetime="2018-06-12">June 12, 2018</time></p>
+    </div>
+    <img src="/share/2018/06/12/aspnet-core-2-middleware/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-What-is-middleware">1. What is middleware</a></li><li class="level-2"><a href="#2-The-kinds-of-middleware">2. The kinds of middleware</a></li><li class="level-3"><a href="#Compared-with-the-ancient-ASP-NET-MVC5">Compared with the ancient ASP.NET MVC5</a></li><li class="level-2"><a href="#3-Default-middleware">3. Default middleware</a></li><li class="level-2"><a href="#4-Writing-a-middleware">4. Writing a middleware</a></li><li class="level-3"><a href="#4-1-Using-a-delegate">4.1. Using a delegate</a></li><li class="level-3"><a href="#4-2-Using-your-own-class">4.2. Using your own class</a></li><li class="level-3"><a href="#notes-when-using-Dependency-Injection">notes when using Dependency Injection</a></li></ol>
+    </details>
+    <div class="prose">
+<p>For English version: <a href="https://tuanmsp.wordpress.com/2018/06/08/aspnet-core-2-middleware/">[ASPNET Core 2] – Middleware</a></p>
+<p>Sometimes you get an awkward request: write Hello world in ASP.NET</p>
+<p>Dead easy: <code>dotnet new mvc</code>, then edit <code>Views/Home/Index.cshtml</code> so it returns one line</p>
+<pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span>hello world<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre>
+<p>Done, right? There is another way :D</p>
+<!-- more -->
+<!-- TOC -->
+<!-- /TOC -->
+<h2 id="1-What-is-middleware" tabindex="-1">1. What is middleware</h2>
+<p><a id="markdown-middleware-l%C3%A0-gi%E1%BB%81" name="middleware-l%C3%A0-gi%E1%BB%81"></a></p>
+<p>Imagine your asp.net app is a water pipe. Data is the water. The water at the start of the pipe (the request) is as dirty as the Nhiêu Lộc canal. You want the water at the end of the pipe (the response) to be as clean as Lavie mineral water. There must be some filter in the middle of the pipe, right? Middleware is exactly that filter. It plugs into the app to handle requests and responses</p>
+<figure class="landscape"><img src="/images/flickr/1751/27794903017_13f284ce64_o.png" alt="middleware" width="1400" height="517" loading="lazy"><figcaption>middleware</figcaption></figure>
+<blockquote>
+<p>middleware can decide whether to pass the request it handled on to the next middleware or not. When it cuts things off and passes nothing on, we call that a <code>short-circuit</code></p>
+</blockquote>
+<h2 id="2-The-kinds-of-middleware" tabindex="-1">2. The kinds of middleware</h2>
+<p><a id="markdown-c%C3%A1c-lo%E1%BA%A1i-middleware" name="c%C3%A1c-lo%E1%BA%A1i-middleware"></a></p>
+<p>There are 3 kinds of middleware, classified by how you implement it</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Can short-circuit</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use</td>
+<td>Yes</td>
+<td>Short-circuiting a request<br>Logic that produces a response</td>
+</tr>
+<tr>
+<td>Run</td>
+<td>No</td>
+<td>Ending the pipeline</td>
+</tr>
+<tr>
+<td>Map<br>MapWhen</td>
+<td>No</td>
+<td>Branching the pipeline based on the request path<br>MapWhen branches based on a condition<br>Supports Nesting (multi-level branching)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<h3 id="Compared-with-the-ancient-ASP-NET-MVC5" tabindex="-1">Compared with the ancient ASP.NET MVC5</h3>
+</blockquote>
+<p><a id="markdown-%3E-%23%23-so-s%C3%A1nh-v%E1%BB%9Bi-%C4%91%E1%BB%93-c%E1%BB%95-asp.net-mvc5" name="%3E-%23%23-so-s%C3%A1nh-v%E1%BB%9Bi-%C4%91%E1%BB%93-c%E1%BB%95-asp.net-mvc5"></a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>ASP.NET MVC5</th>
+<th>ASP.NET Core 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The concept</td>
+<td>HTTP Handlers<br><br>HTTP Modules</td>
+<td>middleware</td>
+</tr>
+<tr>
+<td>How is it chosen?</td>
+<td>HTTP Handlers =&gt; based on the filename extension<br><br>HTTP Modules =&gt; hooked into the life cycle using events</td>
+<td>Defined in a specific order with specific keywords<br><br>Run =&gt; ends the pipeline<br><br>Use =&gt; short-circuits and handles logic<br><br>Map =&gt; branches based on the path</td>
+</tr>
+<tr>
+<td>Easy to use?</td>
+<td>Requires a deep understanding of the ASP.NET life-cycle<br><br>Hard to use because many modules can hook into the same event</td>
+<td>Requires a specific order<br><br>Only 1 pipeline, easy to understand/use/debug</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-Default-middleware" tabindex="-1">3. Default middleware</h2>
+<p><a id="markdown-default-middleware" name="default-middleware"></a></p>
+<p>When you create a new asp.net core project, the .net cli adds a few middlewares for you</p>
+<ol>
+<li>Exception Handler: handles exceptions from the middlewares below it</li>
+<li>Static Files: returns files in wwwroots</li>
+<li>Mvc: routes requests to the actions in the controllers</li>
+</ol>
+<p>here’s the source code:</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Configure</span><span class="token punctuation">(</span><span class="token class-name">IApplicationBuilder</span> app<span class="token punctuation">,</span> <span class="token class-name">IHostingEnvironment</span> env<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>env<span class="token punctuation">.</span><span class="token function">IsDevelopment</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        app<span class="token punctuation">.</span><span class="token function">UseDeveloperExceptionPage</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">else</span>
+    <span class="token punctuation">{</span>
+        app<span class="token punctuation">.</span><span class="token function">UseExceptionHandler</span><span class="token punctuation">(</span><span class="token string">"/Error/500"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+ 
+    app<span class="token punctuation">.</span><span class="token function">UseStaticFiles</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    app<span class="token punctuation">.</span><span class="token function">UseAuthentication</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    app<span class="token punctuation">.</span><span class="token function">UseSession</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+ 
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>env<span class="token punctuation">.</span><span class="token function">IsDevelopment</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        app<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">UseMiddleware</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>ErrorHandlingMiddleware<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+ 
+    app<span class="token punctuation">.</span><span class="token function">UseMvc</span><span class="token punctuation">(</span>routes <span class="token operator">=></span>
+    <span class="token punctuation">{</span>
+        routes<span class="token punctuation">.</span><span class="token function">MapRoute</span><span class="token punctuation">(</span>
+            <span class="token named-parameter punctuation">name</span><span class="token punctuation">:</span> <span class="token string">"default"</span><span class="token punctuation">,</span>
+            <span class="token named-parameter punctuation">template</span><span class="token punctuation">:</span> <span class="token string">"{controller=Home}/{action=Index}/{id?}"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p><a href="https://docs.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-2.1&amp;tabs=aspnetcore2x#built-in-middleware">Here</a> is the list of built-in middlewares</p>
+<h2 id="4-Writing-a-middleware" tabindex="-1">4. Writing a middleware</h2>
+<p><a id="markdown-vi%E1%BA%BFt-m%E1%BB%99t-middleware" name="vi%E1%BA%BFt-m%E1%BB%99t-middleware"></a></p>
+<h3 id="4-1-Using-a-delegate" tabindex="-1">4.1. Using a delegate</h3>
+<p><a id="markdown-d%C3%B9ng-delegate" name="d%C3%B9ng-delegate"></a></p>
+<p>add code to <code>Startup.cs</code>, the <code>Configure</code> method</p>
+<pre class="language-csharp"><code class="language-csharp">app<span class="token punctuation">.</span><span class="token function">Use</span><span class="token punctuation">(</span><span class="token punctuation">(</span>context<span class="token punctuation">,</span> next<span class="token punctuation">)</span> <span class="token operator">=></span>
+<span class="token punctuation">{</span>
+    <span class="token class-name"><span class="token keyword">var</span></span> cultureQuery <span class="token operator">=</span> context<span class="token punctuation">.</span>Request<span class="token punctuation">.</span>Query<span class="token punctuation">[</span><span class="token string">"culture"</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token keyword">string</span><span class="token punctuation">.</span><span class="token function">IsNullOrWhiteSpace</span><span class="token punctuation">(</span>cultureQuery<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token class-name"><span class="token keyword">var</span></span> culture <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">CultureInfo</span><span class="token punctuation">(</span>cultureQuery<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        CultureInfo<span class="token punctuation">.</span>CurrentCulture <span class="token operator">=</span> culture<span class="token punctuation">;</span>
+        CultureInfo<span class="token punctuation">.</span>CurrentUICulture <span class="token operator">=</span> culture<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token comment">// Call the next delegate/middleware in the pipeline</span>
+    <span class="token keyword">return</span> <span class="token function">next</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<h3 id="4-2-Using-your-own-class" tabindex="-1">4.2. Using your own class</h3>
+<p><a id="markdown-x%C3%A0i-class-ri%C3%AAng" name="x%C3%A0i-class-ri%C3%AAng"></a></p>
+<p>more complicated, but more flexible in return. First, the code for the middleware</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">RequestCultureMiddleware</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">private</span> <span class="token keyword">readonly</span> <span class="token class-name">RequestDelegate</span> _next<span class="token punctuation">;</span>
+    <span class="token keyword">public</span> <span class="token function">RequestCultureMiddleware</span><span class="token punctuation">(</span><span class="token class-name">RequestDelegate</span> next<span class="token punctuation">)</span> <span class="token punctuation">{</span> _next <span class="token operator">=</span>next<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name">Task</span> <span class="token function">InvokeAsync</span><span class="token punctuation">(</span><span class="token class-name">HttpContext</span> context<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token class-name"><span class="token keyword">var</span></span> cultureQuery <span class="token operator">=</span> context<span class="token punctuation">.</span>Request<span class="token punctuation">.</span>Query<span class="token punctuation">[</span><span class="token string">"culture"</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token keyword">string</span><span class="token punctuation">.</span><span class="token function">IsNullOrWhiteSpace</span><span class="token punctuation">(</span>cultureQuery<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token class-name"><span class="token keyword">var</span></span> culture <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">CultureInfo</span><span class="token punctuation">(</span>cultureQuery<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            CultureInfo<span class="token punctuation">.</span>CurrentCulture <span class="token operator">=</span> culture<span class="token punctuation">;</span>
+            CultureInfo<span class="token punctuation">.</span>CurrentUICulture <span class="token operator">=</span> culture<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token comment">// Call the next delegate/middleware in the pipeline</span>
+        <span class="token keyword">return</span> <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">_next</span><span class="token punctuation">(</span>context<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>then the code for the extension so you can use that middleware in the <code>Configure</code> method</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token comment">// Expose through IApplicationBuilder</span>
+<span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token keyword">class</span> <span class="token class-name">RequestCultureMiddlewareExtensions</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name">IApplicationBuilder</span> <span class="token function">UseRequestCulture</span><span class="token punctuation">(</span><span class="token keyword">this</span> <span class="token class-name">IApplicationBuilder</span> builder<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> builder<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">UseMiddleware</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>RequestCultureMiddleware<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>finally, use it in the <code>Configure</code> method</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token comment">// Use in Startup.cs => Configure method</span>
+<span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Configure</span><span class="token punctuation">(</span><span class="token class-name">IApplicationBuilder</span> app<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    app<span class="token punctuation">.</span><span class="token function">UseRequestCulture</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    app<span class="token punctuation">.</span><span class="token function">Run</span><span class="token punctuation">(</span><span class="token keyword">async</span> <span class="token punctuation">(</span>context<span class="token punctuation">)</span> <span class="token operator">=></span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">await</span> context<span class="token punctuation">.</span>Response<span class="token punctuation">.</span><span class="token function">WriteAsync</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"Hello</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">CultureInfo<span class="token punctuation">.</span>CurrentCulture<span class="token punctuation">.</span>DisplayName</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<h3 id="notes-when-using-Dependency-Injection" tabindex="-1">notes when using Dependency Injection</h3>
+<p><a id="markdown-ghi-ch%C3%BA-khi-x%C3%A0i-dependency-injection" name="ghi-ch%C3%BA-khi-x%C3%A0i-dependency-injection"></a></p>
+<blockquote>
+<p>A <code>Scoped lifetime service</code> must be injected into the Invoke or InvokeAsync method. Injecting a <code>scoped lifetime service</code> through the constructor forces that service into being a singleton</p>
+</blockquote>
+<p>there are 3 lifetimes for a service in asp.net: <code>transient</code>, <code>scoped</code> and <code>singleton</code></p>
+<ul>
+<li><strong>Transient</strong> lifetime services are created every time they are called. This kind fits lightweight, stateless services.</li>
+<li><strong>Scoped</strong> lifetime services are created once per request.</li>
+<li><strong>Singleton</strong> lifetime services are created on the first request (or when ConfigureServices runs, if you create an instance of the service there) and every request after that reuses this instance.</li>
+</ul>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/ASP-NET/">CSharp / ASP.NET</a> </p>
+  <nav aria-label="More posts"><a href="/2018/05/09/asp-net-project-structure-package-manager/">Older<b lang="en">[ASP.NET] - Project Structure &amp; Package Manager</b></a><a href="/2018/06/20/design-pattern-dependency-injection-trong-asp-net-core/">Newer<b lang="en">[Design Pattern] - Dependency Injection trong ASP.NET Core</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2018/06/12/aspnet-core-2-middleware/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

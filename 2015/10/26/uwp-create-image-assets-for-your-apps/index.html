@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[UWP] Create image assets for your apps | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Windows 10 apps (aka Universal Windows Apps) require a lot of different image sizes in their project (currently 39 different sizes). How do you produce these images?">
+<link rel="canonical" href="https://huntertran.ca/2015/10/26/uwp-create-image-assets-for-your-apps/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[UWP] Create image assets for your apps">
+<meta property="og:description" content="Windows 10 apps (aka Universal Windows Apps) require a lot of different image sizes in their project (currently 39 different sizes). How do you produce these images?">
+<meta property="og:url" content="https://huntertran.ca/2015/10/26/uwp-create-image-assets-for-your-apps/">
+<meta property="og:image" content="https://huntertran.ca/share/2015/10/26/uwp-create-image-assets-for-your-apps/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[UWP] Create image assets for your apps">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2015-10-26">
+<meta property="article:tag" content="app">
+<meta property="article:tag" content="assets">
+<meta property="article:tag" content="automatically">
+<meta property="article:tag" content="generate">
+<meta property="article:tag" content="images">
+<meta property="article:tag" content="logo">
+<meta property="article:tag" content="maker">
+<meta property="article:tag" content="store">
+<meta property="article:tag" content="uwp">
+<meta property="article:tag" content="windows 10">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>[UWP] Create image assets for your apps</h1>
+      <p><time datetime="2015-10-26">October 26, 2015</time></p>
+    </div>
+    <img src="/share/2015/10/26/uwp-create-image-assets-for-your-apps/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-The-App">1. The App</a></li><li class="level-2"><a href="#2-Using-it">2. Using it</a></li><li class="level-2"><a href="#3-Add-custom-size-and-scale">3. Add custom size and scale</a></li><li class="level-2"><a href="#4-Settings">4. Settings</a></li><li class="level-2"><a href="#5-Rate-for-me-please-and-feedback">5. Rate for me, please, and feedback</a></li></ol>
+    </details>
+    <div class="prose">
+<p>Windows 10 apps (aka Universal Windows Apps) require a lot of different image sizes in their project (currently 39 different sizes). How do you produce these images? Open Photoshop or GIMP to crop, resize, save, and repeat 39 times? Today you can do it easily with 1 (a few) click. You can even create custom sizes.</p>
+<!-- more -->
+<h2 id="1-The-App" tabindex="-1">1. The App</h2>
+<p>There is an app named “Universal Logo Maker for Windows” on the Windows Store. It can produce every image you need, especially for a Windows 10 package.</p>
+<p>Link: <a href="https://www.microsoft.com/store/apps/9nblggh5zchk">https://www.microsoft.com/store/apps/9nblggh5zchk</a></p>
+<p>One look and you know how to use it, but let me walk you through it a bit anyway.</p>
+<h2 id="2-Using-it" tabindex="-1">2. Using it</h2>
+<figure class="landscape"><img src="/images/flickr/1528/25014426576_2bb0afed82_o.png" alt="" width="1920" height="1040" loading="lazy"><figcaption></figcaption></figure>
+<p>One look at the picture above and you know how to use it, right? You can also play with the sliders and the various buttons to understand the app better</p>
+<h2 id="3-Add-custom-size-and-scale" tabindex="-1">3. Add custom size and scale</h2>
+<p>Click the small + button</p>
+<figure class="landscape"><img src="/images/flickr/5627/22493108391_1a6c030571_o.png" alt="" width="230" height="182" loading="lazy"><figcaption></figcaption></figure>
+<p>On this page you can add your own new sizes</p>
+<figure class="landscape"><img src="/images/flickr/1536/25014463126_d77238d3c3_o.png" alt="" width="1027" height="643" loading="lazy"><figcaption></figcaption></figure>
+<p>Platform name is the name of your custom collection. By this way, you can create many platforms that match your need, and choose to generate images for these custom platform or not.</p>
+<p>Platform name is the name of your own list of different sizes. This way you can create as many platforms as you like. Give them different names so they’re easy to remember.</p>
+<p>The big text box below is where you type the size settings.</p>
+<p>The syntax:</p>
+<p>Each setting is separated by “:”. First the name, then the width, then the height. Dead easy.</p>
+<p>While you type, if it’s correct it previews the size that will be added to that platform</p>
+<p>Once done, hit Add and that size lands in the platform, and the new platform is added to the platform list.</p>
+<p>The nicest thing is that, over time, the list of platforms you created gets synced across every device you sign in to with the same Microsoft Account. Something like: create it and use it at the office, get home, open your machine and it’s already there to keep using.</p>
+<h2 id="4-Settings" tabindex="-1">4. Settings</h2>
+<p>There are quite a few options in settings. Where to save, about this app, feedback, blah blah blah. The best one is “Update Database”</p>
+<figure class="landscape"><img src="/images/flickr/1590/24922870222_cf003efd5f_o.png" alt="" width="727" height="219" loading="lazy"><figcaption></figcaption></figure>
+<p>Normally the app updates the database automatically. But for some reason (like being on 3g data, or your PC being on a flaky network), you can check for updates by hand. This only updates the default platform list, not the custom ones you made yourself, so it’s fine.</p>
+<h2 id="5-Rate-for-me-please-and-feedback" tabindex="-1">5. Rate for me, please, and feedback</h2>
+<p>Finally, if you find this app useful, please rate it. If you hit a bug or any problem, you can email me at <a href="mailto:cuoilennaocacban@hotmail.com">cuoilennaocacban@hotmail.com</a></p>
+<p>See you in other blog posts.</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-10/">CSharp / Windows 10</a> <a href="/tags/app/">#app</a> <a href="/tags/assets/">#assets</a> <a href="/tags/automatically/">#automatically</a> <a href="/tags/generate/">#generate</a> <a href="/tags/images/">#images</a> <a href="/tags/logo/">#logo</a> <a href="/tags/maker/">#maker</a> <a href="/tags/store/">#store</a> <a href="/tags/uwp/">#uwp</a> <a href="/tags/windows-10/">#windows 10</a> </p>
+  <nav aria-label="More posts"><a href="/2015/10/23/uwp-get-all-the-latest-sample-code-at-ease/">Older<b lang="en">[UWP] Get all the latest sample code at ease</b></a><a href="/2015/11/04/visual-studio-fighting-with-bugs-and-exception/">Newer<b lang="en">[Visual Studio] Fighting with Bugs and Exceptions</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2015/10/26/uwp-create-image-assets-for-your-apps/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

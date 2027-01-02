@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ASP.NET CORE] – My Road trip to ASP.NET Core – Building first API | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="So you have started a real Asp.net core project. This blog post shows you how to build a simple To-do list API yourself">
+<link rel="canonical" href="https://huntertran.ca/2016/07/12/asp-net-core-my-road-trip-to-asp-net-core-building-first-api/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[ASP.NET CORE] – My Road trip to ASP.NET Core – Building first API">
+<meta property="og:description" content="So you have started a real Asp.net core project. This blog post shows you how to build a simple To-do list API yourself">
+<meta property="og:url" content="https://huntertran.ca/2016/07/12/asp-net-core-my-road-trip-to-asp-net-core-building-first-api/">
+<meta property="og:image" content="https://huntertran.ca/share/2016/07/12/asp-net-core-my-road-trip-to-asp-net-core-building-first-api/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[ASP.NET CORE] – My Road trip to ASP.NET Core – Building first API">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2016-07-12">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#e4522b;color:#1b0702">
+    <div class="post-title">
+      <h1>[ASP.NET CORE] – My Road trip to ASP.NET Core – Building first API</h1>
+      <p><time datetime="2016-07-12">July 12, 2016</time></p>
+    </div>
+    <img src="/share/2016/07/12/asp-net-core-my-road-trip-to-asp-net-core-building-first-api/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Overview">1. Overview</a></li><li class="level-2"><a href="#2-Tools">2. Tools</a></li><li class="level-3"><a href="#2-1-Fiddler">2.1. Fiddler</a></li><li class="level-3"><a href="#2-2-Google-Chrome">2.2. Google Chrome</a></li><li class="level-2"><a href="#3-Start">3. Start</a></li><li class="level-3"><a href="#3-1-Creating-the-Project">3.1. Creating the Project</a></li><li class="level-3"><a href="#3-2-Adding-the-model">3.2. Adding the model</a></li><li class="level-3"><a href="#3-3-Adding-the-Repository">3.3. Adding the Repository</a></li><li class="level-3"><a href="#3-4-Registering-the-Repository">3.4. Registering the Repository</a></li><li class="level-3"><a href="#3-5-Adding-the-controller">3.5. Adding the controller</a></li><li class="level-3"><a href="#3-6-Getting-to-do-items">3.6. Getting to-do items</a></li><li class="level-2"><a href="#4-Routing-and-URL-Paths">4. Routing and URL Paths</a></li><li class="level-2"><a href="#5-Return-values">5. Return values</a></li><li class="level-2"><a href="#6-Adding-the-other-CRUD-methods">6. Adding the other CRUD methods</a></li><li class="level-3"><a href="#6-1-Create">6.1. Create</a></li><li class="level-3"><a href="#6-2-Update">6.2. Update</a></li><li class="level-3"><a href="#6-3-Delete">6.3. Delete</a></li></ol>
+    </details>
+    <div class="prose">
+<p>So you have started a real Asp.net core project. This blog post shows you how to build a simple To-do list API yourself</p>
+<!-- more -->
+<!-- TOC -->
+<!-- /TOC -->
+<h2 id="1-Overview" tabindex="-1">1. Overview</h2>
+<p><a id="markdown-overview" name="overview"></a></p>
+<p>If you don’t know what an API is</p>
+<p>API stands for Application Programming Interface, a kind of interface that lets you interact with some data.</p>
+<p>Take Uber for example: open the Uber app and you see a few Uber cars parked around you. How does Uber know this? By sending your GPS coordinates to the server, and the server returns the positions of the free cars around you. The Uber app pins them on the map.</p>
+<p>Here are the APIs we are going to build</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Description</th>
+<th>Request body</th>
+<th>Response body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET /api/todo</td>
+<td>Get all to-do items</td>
+<td>None</td>
+<td>Array of to-do items</td>
+</tr>
+<tr>
+<td>GET /api/todo/{id}</td>
+<td>Get an item by ID</td>
+<td>None</td>
+<td>To-do item</td>
+</tr>
+<tr>
+<td>POST /api/todo</td>
+<td>Add a new item</td>
+<td>To-do item</td>
+<td>To-do item</td>
+</tr>
+<tr>
+<td>PUT /api/todo/{id}</td>
+<td>Update an existing item</td>
+<td>To-do item</td>
+<td>None</td>
+</tr>
+<tr>
+<td>DELETE /api/todo/{id}</td>
+<td>Delete an item.</td>
+<td>None</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>The diagram</p>
+<figure class=""><img src="https://docs.microsoft.com/en-us/aspnet/core/mvc/overview/_static/mvc.png?view=aspnetcore-3.1" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Notes</p>
+<p>View: the app / web that will use the API. For now we don’t care about it</p>
+<p>Model: your data type. In this example the Model is the To-do item</p>
+<p>Controller: the thing that receives the HTTP Request and produces the HTTP Responses. This example has only 1 controller</p>
+<p>This example also doesn’t use a Database; it stores things directly in memory. A complete API would have a Database with it</p>
+<h2 id="2-Tools" tabindex="-1">2. Tools</h2>
+<p><a id="markdown-tools" name="tools"></a></p>
+<p>To make debugging and testing the API you built easier, you can use a few tools</p>
+<h3 id="2-1-Fiddler" tabindex="-1">2.1. Fiddler</h3>
+<p><a id="markdown-fiddler" name="fiddler"></a></p>
+<p>Download and install it here: <a href="https://www.telerik.com/download/fiddler">https://www.telerik.com/download/fiddler</a></p>
+<h3 id="2-2-Google-Chrome" tabindex="-1">2.2. Google Chrome</h3>
+<p><a id="markdown-google-chrome" name="google-chrome"></a></p>
+<p>Google Chrome is pretty good for all kinds of testing</p>
+<h2 id="3-Start" tabindex="-1">3. Start</h2>
+<p><a id="markdown-start" name="start"></a></p>
+<h3 id="3-1-Creating-the-Project" tabindex="-1">3.1. Creating the Project</h3>
+<p><a id="markdown-kh%E1%BB%9Fi-t%E1%BA%A1o-project" name="kh%E1%BB%9Fi-t%E1%BA%A1o-project"></a></p>
+<p>Create a new project, pick the ASP.NET Core Web Application (.NET Core) template, name it todoapi &gt; OK</p>
+<figure class="landscape"><img src="/images/flickr/7671/27642365454_2fb370b186_o.png" alt="" width="941" height="653" loading="lazy"><figcaption></figcaption></figure>
+<p>Pick the Web API template &gt; OK</p>
+<figure class="landscape"><img src="/images/flickr/7699/27976818140_4bfdcc1961_o.png" alt="" width="786" height="613" loading="lazy"><figcaption></figcaption></figure>
+<h3 id="3-2-Adding-the-model" tabindex="-1">3.2. Adding the model</h3>
+<p><a id="markdown-th%C3%AAm-model" name="th%C3%AAm-model"></a></p>
+<p>A model is an object representing your data in the app. In this example the only model is a to-do item.</p>
+<p>Tips: you should put all your models in their own folder, same as views and controllers (there is already a folder for controllers)</p>
+<p>Right click the Project &gt; Add &gt; New Folder</p>
+<figure class="landscape"><img src="/images/flickr/7302/28153979252_5efe49a850_o.png" alt="" width="846" height="314" loading="lazy"><figcaption></figcaption></figure>
+<p>Then right click the Models Folder &gt; Add &gt; Class, name the class TodoItem &gt; Ok</p>
+<figure class="landscape"><img src="/images/flickr/7451/27976883070_1c07f475c2_o.png" alt="" width="769" height="344" loading="lazy"><figcaption></figcaption></figure>
+<p>Add 3 Properties</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Key <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Name <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">bool</span></span> IsComplete <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span></code></pre>
+<h3 id="3-3-Adding-the-Repository" tabindex="-1">3.3. Adding the Repository</h3>
+<p><a id="markdown-th%C3%AAm-repository" name="th%C3%AAm-repository"></a></p>
+<p>A Repository — a place to store something — is a brand new technique in ASP.NET core. According to their documentation, a Repository is used to encapsulate data and hold the logic for accessing that data and passing it on to the Entity Model.</p>
+<p>Even though our app has no database, it’s still nice to understand how this pile of code works</p>
+<p>To start, we create a repository interface named ITodoRepository, using the add-class approach above but picking the Interface template</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">namespace</span> <span class="token namespace">todoapi<span class="token punctuation">.</span>Models</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token keyword">interface</span> <span class="token class-name">ITodoRepository</span>
+    <span class="token punctuation">{</span>
+        <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Add</span><span class="token punctuation">(</span><span class="token class-name">TodoItem</span> item<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token return-type class-name">IEnumerable<span class="token punctuation">&lt;</span>TodoItem<span class="token punctuation">></span></span> <span class="token function">GetAll</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token return-type class-name">TodoItem</span> <span class="token function">Find</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> key<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token return-type class-name">TodoItem</span> <span class="token function">Remove</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> key<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Update</span><span class="token punctuation">(</span><span class="token class-name">TodoItem</span> item<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>This interface defines the CRUD methods (Create - Read – Update – Delete)</p>
+<p>Next we add the TodoRepository class, implementing the methods in the Interface we just created</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">TodoRepository</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">ITodoRepository</span></span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">private</span> <span class="token keyword">static</span> <span class="token class-name">ConcurrentDictionary<span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">,</span> TodoItem<span class="token punctuation">></span></span> _todos <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">ConcurrentDictionary<span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">,</span> TodoItem<span class="token punctuation">></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">public</span> <span class="token function">TodoRepository</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token function">Add</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token constructor-invocation class-name">TodoItem</span> <span class="token punctuation">{</span> Name <span class="token operator">=</span> <span class="token string">"Item1"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+ 
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Add</span><span class="token punctuation">(</span><span class="token class-name">TodoItem</span> item<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        item<span class="token punctuation">.</span>Key <span class="token operator">=</span> Guid<span class="token punctuation">.</span><span class="token function">NewGuid</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">ToString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        _todos<span class="token punctuation">[</span>item<span class="token punctuation">.</span>Key<span class="token punctuation">]</span> <span class="token operator">=</span> item<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+ 
+    <span class="token keyword">public</span> <span class="token return-type class-name">IEnumerable<span class="token punctuation">&lt;</span>TodoItem<span class="token punctuation">></span></span> <span class="token function">GetAll</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> _todos<span class="token punctuation">.</span>Values<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+ 
+    <span class="token keyword">public</span> <span class="token return-type class-name">TodoItem</span> <span class="token function">Find</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> key<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token class-name">TodoItem</span> item<span class="token punctuation">;</span>
+        _todos<span class="token punctuation">.</span><span class="token function">TryGetValue</span><span class="token punctuation">(</span>key<span class="token punctuation">,</span> <span class="token keyword">out</span> item<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> item<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+ 
+    <span class="token keyword">public</span> <span class="token return-type class-name">TodoItem</span> <span class="token function">Remove</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> key<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token class-name">TodoItem</span> item<span class="token punctuation">;</span>
+        _todos<span class="token punctuation">.</span><span class="token function">TryGetValue</span><span class="token punctuation">(</span>key<span class="token punctuation">,</span> <span class="token keyword">out</span> item<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        _todos<span class="token punctuation">.</span><span class="token function">TryRemove</span><span class="token punctuation">(</span>key<span class="token punctuation">,</span> <span class="token keyword">out</span> item<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> item<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+ 
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Update</span><span class="token punctuation">(</span><span class="token class-name">TodoItem</span> item<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        _todos<span class="token punctuation">[</span>item<span class="token punctuation">.</span>Key<span class="token punctuation">]</span> <span class="token operator">=</span> item<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Once that’s done, build it to see whether anything is broken</p>
+<figure class="landscape"><img src="/images/flickr/7704/28154355492_f4120179dd_o.png" alt="" width="647" height="255" loading="lazy"><figcaption></figcaption></figure>
+<p>If the build comes out like this, it’s okay</p>
+<figure class="landscape"><img src="/images/flickr/7654/27977529060_f3fe9e74aa_o.png" alt="" width="363" height="219" loading="lazy"><figcaption></figcaption></figure>
+<h3 id="3-4-Registering-the-Repository" tabindex="-1">3.4. Registering the Repository</h3>
+<p><a id="markdown-register-c%C3%A1i-repository" name="register-c%C3%A1i-repository"></a></p>
+<p>By declaring the repository Interface, we can separate the repository class from the controller that uses it. Instead of creating an instance of TodoRepository inside the controller, we can poke the ITodoRepository straight into ASP.NET so we can use Dependency Injection later (don’t know what that is yet? documentation here: <a href="https://docs.asp.net/en/latest/fundamentals/dependency-injection.html">https://docs.asp.net/en/latest/fundamentals/dependency-injection.html</a>)</p>
+<p>This approach makes writing Unit Tests easier. The tests narrow down to the controller’s logic instead of testing the data access.</p>
+<p>To poke (inject) it into the controller, we have to register it. Open the Startup.cs file and add the following line at the top</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">using</span> <span class="token namespace">todoapi<span class="token punctuation">.</span>Models</span><span class="token punctuation">;</span></code></pre>
+<p>In the configureServices method, add the following code at the end</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token comment">//Add our repository type</span>
+services<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">AddSingleton</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>ITodoRepository<span class="token punctuation">,</span> TodoRepository<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<h3 id="3-5-Adding-the-controller" tabindex="-1">3.5. Adding the controller</h3>
+<p><a id="markdown-th%C3%AAm-controller" name="th%C3%AAm-controller"></a></p>
+<p>Right click the Controller folder &gt; Add &gt; New Item</p>
+<p>Pick Web API Controller Class and name it TodoController</p>
+<figure class="landscape"><img src="/images/flickr/7416/27643155223_70a57c877b_o.png" alt="" width="941" height="653" loading="lazy"><figcaption></figcaption></figure>
+<p>Delete all the code in the class and replace it with this</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">TodoController</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">Controller</span></span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name">ITodoRepository</span> TodoItems <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+ 
+    <span class="token keyword">public</span> <span class="token function">TodoController</span><span class="token punctuation">(</span><span class="token class-name">ITodoRepository</span> todoItems<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        TodoItems <span class="token operator">=</span> todoItems<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>So you have declared a controller with nothing inside it. In the next sections we’ll add the methods that implement the API.</p>
+<h3 id="3-6-Getting-to-do-items" tabindex="-1">3.6. Getting to-do items</h3>
+<p><a id="markdown-getting-to-do-items" name="getting-to-do-items"></a></p>
+<p>Add the following methods to TodoController</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token return-type class-name">IEnumerable<span class="token punctuation">&lt;</span>TodoItem<span class="token punctuation">></span></span> <span class="token function">GetAll</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">return</span> TodoItems<span class="token punctuation">.</span><span class="token function">GetAll</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+ 
+<span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">HttpGet</span><span class="token attribute-arguments"><span class="token punctuation">(</span><span class="token string">"{id}"</span><span class="token punctuation">,</span> Name <span class="token operator">=</span> <span class="token string">"GetToDo"</span><span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+<span class="token keyword">public</span> <span class="token return-type class-name">IActionResult</span> <span class="token function">GetById</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> id<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name"><span class="token keyword">var</span></span> item <span class="token operator">=</span> TodoItems<span class="token punctuation">.</span><span class="token function">Find</span><span class="token punctuation">(</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>item <span class="token operator">==</span> <span class="token keyword">null</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token function">NotFound</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">ObjectResult</span><span class="token punctuation">(</span>item<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>This gives us 2 gets</p>
+<ul>
+<li>GET /api/todo</li>
+<li>GET /api/todo/{id}</li>
+</ul>
+<p>Here is an example of the HTTP Response when calling the GetAll method</p>
+<blockquote>
+<p>HTTP/1.1 200 OK Content-Type: application/json; charset=utf-8 Server: Microsoft-IIS/10.0 Date: Thu, 18 Jun 2015 20:51:10 GMT Content-Length: 82</p>
+<p>[{“Key”:“4f67d7c5-a2a9-4aae-b030-16003dd829ae”,“Name”:“Item1”,“IsComplete”:false}]</p>
+</blockquote>
+<p>Later we’ll use Fiddler to test these methods</p>
+<h2 id="4-Routing-and-URL-Paths" tabindex="-1">4. Routing and URL Paths</h2>
+<p><a id="markdown-routing-v%C3%A0-url-paths" name="routing-v%C3%A0-url-paths"></a></p>
+<p>In the method above you’ll see [HttpGet]. This is called an Attribute, and this Attribute marks the method below it as a Get. The Url path is built like this</p>
+<ul>
+<li>Take the string in the Controller’s Route: [Route(“api/[controller]”)]</li>
+<li>Drop the [controller] part and replace it with the controller’s name (minus the word “Controller”, of course). For TodoController you just put Todo in</li>
+<li>If the HttpGet has a template string, append that string to the path. The example above doesn’t have one</li>
+</ul>
+<p>In the GetId method above, “{id}” is a placeholder value. When making the request, the client substitutes the TodoItem’s Id there.</p>
+<h2 id="5-Return-values" tabindex="-1">5. Return values</h2>
+<p><a id="markdown-return-values" name="return-values"></a></p>
+<p>The GetAll method returns a CLR Object type. MVC automatically turns it into JSON and writes the JSON into the Response message’s body. The Response code is 200. If there is an unhandled exception, the response code is 5xx</p>
+<ul>
+<li>If no item has such an Id, it returns response code 404. This is defined by the NotFound() method</li>
+</ul>
+<h2 id="6-Adding-the-other-CRUD-methods" tabindex="-1">6. Adding the other CRUD methods</h2>
+<p><a id="markdown-tri%E1%BB%83n-th%C3%AAm-c%C3%A1c-ph%C6%B0%C6%A1ng-th%E1%BB%A9c-crud-kh%C3%A1c" name="tri%E1%BB%83n-th%C3%AAm-c%C3%A1c-ph%C6%B0%C6%A1ng-th%E1%BB%A9c-crud-kh%C3%A1c"></a></p>
+<h3 id="6-1-Create" tabindex="-1">6.1. Create</h3>
+<p><a id="markdown-create" name="create"></a></p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">HttpPost</span></span><span class="token punctuation">]</span>
+<span class="token keyword">public</span> <span class="token return-type class-name">IActionResult</span> <span class="token function">Create</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">FromBody</span></span><span class="token punctuation">]</span> <span class="token class-name">TodoItem</span> item<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>item <span class="token operator">==</span> <span class="token keyword">null</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token function">BadRequest</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    TodoItems<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span>item<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token function">CreatedAtRoute</span><span class="token punctuation">(</span><span class="token string">"GetTodo"</span><span class="token punctuation">,</span> <span class="token keyword">new</span> <span class="token punctuation">{</span>id <span class="token operator">=</span> item<span class="token punctuation">.</span>Key<span class="token punctuation">}</span><span class="token punctuation">,</span> item<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>The Post method</p>
+<p>[FromBody] tells MVC that the TodoItem comes from the request message’s body</p>
+<p>Return CreatedAtRoute: returns the address of that item as well</p>
+<h3 id="6-2-Update" tabindex="-1">6.2. Update</h3>
+<p><a id="markdown-update" name="update"></a></p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">HttpPut</span><span class="token attribute-arguments"><span class="token punctuation">(</span><span class="token string">"{id}"</span><span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+<span class="token keyword">public</span> <span class="token return-type class-name">IActionResult</span> <span class="token function">Update</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> id<span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">FromBody</span></span><span class="token punctuation">]</span> <span class="token class-name">TodoItem</span> item<span class="token punctuation">)</span> 
+<span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>item <span class="token operator">==</span> <span class="token keyword">null</span> <span class="token operator">||</span> item<span class="token punctuation">.</span>Key <span class="token operator">!=</span> id<span class="token punctuation">)</span> 
+    <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token function">BadRequest</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+ 
+    <span class="token class-name"><span class="token keyword">var</span></span> todo <span class="token operator">=</span> TodoItems<span class="token punctuation">.</span><span class="token function">Find</span><span class="token punctuation">(</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>todo <span class="token operator">==</span> <span class="token keyword">null</span><span class="token punctuation">)</span> 
+    <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token function">NotFound</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    TodoItems<span class="token punctuation">.</span><span class="token function">Update</span><span class="token punctuation">(</span>item<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">NoContentResult</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Update is a lot like Create, but uses HttpPut. The standard Response is 204 (No Content)</p>
+<p>According to the HTTP documentation, a Put request requires the client to send the whole content of the item being updated, not a few scattered fields. To update only one field, use HttpPatch</p>
+<h3 id="6-3-Delete" tabindex="-1">6.3. Delete</h3>
+<p><a id="markdown-delete" name="delete"></a></p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">HttpDelete</span><span class="token attribute-arguments"><span class="token punctuation">(</span><span class="token string">"{id}"</span><span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+<span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Delete</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> id<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    TodoItems<span class="token punctuation">.</span><span class="token function">Remove</span><span class="token punctuation">(</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Void returns a 204 (No Content) response. Which means the client gets 204 whether the Item was deleted or the item never existed</p>
+<p>That’s it — wait for the next post</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/ASP-NET/">CSharp / ASP.NET</a> </p>
+  <nav aria-label="More posts"><a href="/2016/07/11/c-string-performance-tips-and-tricks/">Older<b lang="en">C# string performance – Tips and Tricks</b></a><a href="/2017/01/04/asp-net-tips-and-tricks-using-prompt-attribute-as-placeholder-for-mvc5/">Newer<b lang="en">[ASP.NET Tips and Tricks] Using Prompt Attribute as Placeholder for MVC5</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2016/07/12/asp-net-core-my-road-trip-to-asp-net-core-building-first-api/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

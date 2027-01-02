@@ -1,0 +1,47 @@
+/* Select all: an inbox of spam, on canned-meat pink. The biggest thing on the page is the checkbox. */
+:root { --pink: #ff8fbc; --head-bg: var(--pink); --head-ink: #000; --mark: #ff5c9e; }
+.inbox { display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px clamp(32px, 6vw, 96px); padding: clamp(16px, 2.5vw, 36px) var(--gutter) clamp(28px, 4vw, 56px); background: var(--pink); color: #000; }
+.inbox-title h1 { font-size: clamp(2.25rem, 4.7vw, 4.5rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.02; }
+.inbox-title p { margin: 18px 0 0; }
+
+/* Every checkbox is drawn in em, so the giant one is the small one with a bigger font. */
+.inbox input { appearance: none; flex: none; position: relative; width: 1em; height: 1em; margin: 0; border: .09em solid #000; background: #fff; font-size: 26px; cursor: pointer; }
+.inbox input::before { content: ""; position: absolute; inset: 0; background: #000; clip-path: polygon(0 0, 0 0, 0 0); }
+.inbox input:checked::before { clip-path: polygon(12% 50%, 25% 37%, 42% 54%, 76% 18%, 89% 31%, 42% 80%); }
+.inbox input:indeterminate::before, .inbox input[data-some]::before { clip-path: polygon(16% 40%, 84% 40%, 84% 60%, 16% 60%); }
+.inbox input:disabled { cursor: default; }
+.inbox :focus-visible { outline: 4px solid #000; outline-offset: 4px; }
+
+.master { align-self: end; justify-self: start; display: flex; align-items: end; gap: 20px; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 600; line-height: 1; cursor: pointer; }
+.master input { font-size: clamp(180px, 21vw, 310px); }
+.master.gone { visibility: hidden; }
+
+.mails { grid-area: 1 / 2 / span 2; align-self: end; background: #fff; border: 3px solid #000; }
+.bar, .notice, .pager { display: flex; align-items: center; gap: 10px; padding: 8px 18px; }
+.bar { min-height: 68px; justify-content: space-between; font-size: 1.375rem; }
+.bar b { font-weight: 600; }
+.notice { min-height: 64px; justify-content: space-between; background: #ffe0ec; border-block: 3px solid #000; line-height: 1.35; }
+.mails button { flex: none; min-height: 44px; padding: 0 16px; border: 2px solid #000; background: #fff; color: #000; font: 600 1rem var(--shell); cursor: pointer; }
+.mails button:hover { background: var(--pink); }
+.mails .delete { background: #000; color: #fff; }
+.mails .delete:hover { background: #fff; color: #000; }
+.mails button[aria-disabled=true] { background: #fff; color: #6b6b6b; border-color: #a0a0a0; cursor: default; }
+.mails button[hidden] { display: none; }
+.mails ul { list-style: none; margin: 0; padding: 0; min-height: 295px; }
+.mails li { border-bottom: 1px solid #000; }
+.mails li label { display: flex; align-items: center; gap: 16px; min-height: 58px; padding: 0 18px; cursor: pointer; }
+.mails li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mails li:has(:checked) { background: #000; color: #fff; }
+.mails li :focus-visible { outline-color: var(--pink); outline-offset: 2px; }
+.pager span { margin-right: auto; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  .inbox { grid-template: none / minmax(0, 1fr); gap: 24px; }
+  .mails { grid-area: auto; }
+  .master { align-items: center; }
+  .master input { font-size: clamp(110px, 34vw, 200px); }
+  .bar, .notice, .pager, .mails li label { padding-inline: 14px; }
+  .bar { font-size: 1.125rem; }
+  .notice { min-height: 96px; }
+}
+@media (forced-colors: active) { .inbox input { appearance: auto; } }

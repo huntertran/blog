@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[C++] Split class and header to separated files with Visual Studio | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Students have a habit of writing all their code in one single file. When you compile it, that file is huge, the program runs slowly, bugs creep in easily, and so on and so forth.">
+<link rel="canonical" href="https://huntertran.ca/2012/01/04/cpp-split-class-and-header-to-separated-files-with-visual-studio/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[C++] Split class and header to separated files with Visual Studio">
+<meta property="og:description" content="Students have a habit of writing all their code in one single file. When you compile it, that file is huge, the program runs slowly, bugs creep in easily, and so on and so forth.">
+<meta property="og:url" content="https://huntertran.ca/2012/01/04/cpp-split-class-and-header-to-separated-files-with-visual-studio/">
+<meta property="og:image" content="https://huntertran.ca/share/2012/01/04/cpp-split-class-and-header-to-separated-files-with-visual-studio/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[C++] Split class and header to separated files with Visual Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2012-01-03">
+<meta property="article:tag" content="class">
+<meta property="article:tag" content="Header (computing)">
+<meta property="article:tag" content="Separate class">
+<meta property="article:tag" content="Source">
+<meta property="article:tag" content="Visual Studio">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#0b5a9d;color:#fff">
+    <div class="post-title">
+      <h1>[C++] Split class and header to separated files with Visual Studio</h1>
+      <p><time datetime="2012-01-03">January 3, 2012</time></p>
+    </div>
+    <img src="/share/2012/01/04/cpp-split-class-and-header-to-separated-files-with-visual-studio/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-What-you-shouldn’t-do">1. What you shouldn’t do</a></li><li class="level-2"><a href="#2-What-you-should-do">2. What you should do</a></li><li class="level-2"><a href="#3-Example">3. Example</a></li><li class="level-2"><a href="#4-Splitting-a-class-into-its-own-file">4. Splitting a class into its own file</a></li><li class="level-2"><a href="#5-About-using-Namespaces">5. About using Namespaces</a></li></ol>
+    </details>
+    <div class="prose">
+<p>Students have a habit of writing all their code in one single file. When you compile it, that file is huge, the program runs slowly, bugs creep in easily, and so on and so forth. So how do you split the pieces of your code into separate files?</p>
+<!-- more -->
+<p>If you don’t have a background in object-oriented programming with C++ yet, come back to this blog as soon as you are ready.</p>
+<h2 id="1-What-you-shouldn’t-do" tabindex="-1">1. What you shouldn’t do</h2>
+<p>Putting a class in its own file forces you to include the same library several times: in the separate file and in the main program</p>
+<pre class="language-c"><code class="language-c"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">"stdafx.h"</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">"iostream"</span></span>
+using namespace std<span class="token punctuation">;</span></code></pre>
+<h2 id="2-What-you-should-do" tabindex="-1">2. What you should do</h2>
+<p>You don’t have to do that. Including the same library twice causes errors.</p>
+<p>Instead, in the class header file, add the following:</p>
+<pre class="language-c"><code class="language-c"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifndef</span> <span class="token expression">CLASSNAME_H</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">CLASSNAME_H</span></span>
+
+the libraries you need
+
+your code
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span></code></pre>
+<p>Then, in the main function, include the <code>header.h</code> file you just created</p>
+<h2 id="3-Example" tabindex="-1">3. Example</h2>
+<p>To make it easier to picture, here are a few screenshots</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2011/11/0411201174149pm.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2011/11/0411201174149pm.png" alt="04-11-2011 7-41-49 PM" title="04-11-2011 7-41-49 PM"></a></p>
+<p>Declaring the class in <code>PhoneNumber.h</code></p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2011/11/0411201174418pm.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2011/11/0411201174418pm.png" alt="04-11-2011 7-44-18 PM" title="04-11-2011 7-44-18 PM"></a></p>
+<p>Then, in the file that defines PhoneNumber’s member functions, we include the <code>PhoneNumber.h</code> file</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2011/11/0411201174544pm.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2011/11/0411201174544pm.png" alt="04-11-2011 7-45-44 PM" title="04-11-2011 7-45-44 PM"></a></p>
+<p>Finally, include it in the Main function. The program will run smoothly</p>
+<p>There is another, newer and simpler way (but it requires <a href="http://www.microsoft.com/visualstudio" title="Microsoft Visual Studio">Visual Studio 2005</a> or later as the compiler)</p>
+<pre class="language-c"><code class="language-c"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">pragma</span> <span class="token expression">once</span></span></code></pre>
+<p>Add this line at the top of the .h file. It tells the compiler to include the libraries only once.</p>
+<h2 id="4-Splitting-a-class-into-its-own-file" tabindex="-1">4. Splitting a class into its own file</h2>
+<p>To illustrate, I’ll create a simple MyInt class that represents an integer</p>
+<p>First, start Visual Studio</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012105758am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012105758am.png" alt="04-01-2012 10-57-58 AM" title="04-01-2012 10-57-58 AM"></a></p>
+<p>Pick the Project type you want, give it a name and hit OK</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012105917am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012105917am.png" alt="04-01-2012 10-59-17 AM" title="04-01-2012 10-59-17 AM"></a></p>
+<p>Hit Finish in the Project creation Wizard</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012110433am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012110433am.png" alt="04-01-2012 11-04-33 AM" title="04-01-2012 11-04-33 AM"></a></p>
+<p>Then Visual Studio (VS)</p>
+<p>creates a new project for you, with the name you gave it and stdadx.h as the precompiled header</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012110805am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012110805am.png" alt="04-01-2012 11-08-05 AM" title="04-01-2012 11-08-05 AM"></a></p>
+<p>To add a new class the usual way, right click on Header Files, pick Add &gt; New Item…</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012111110am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012111110am.png" alt="04-01-2012 11-11-10 AM" title="04-01-2012 11-11-10 AM"></a></p>
+<p>Pick Header File</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012111204am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012111204am.png" alt="04-01-2012 11-12-04 AM" title="04-01-2012 11-12-04 AM"></a></p>
+<p>Give it a name and hit Add</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012111253am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012111253am.png" alt="04-01-2012 11-12-53 AM" title="04-01-2012 11-12-53 AM"></a></p>
+<p>A brand new file named <code>MyInt.h</code> is created. This file is where the MyInt class is declared. You could also define the class in this file, but that is not recommended</p>
+<pre class="language-c"><code class="language-c"><span class="token comment">// MyInt class declaration</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">prama</span> <span class="token expression">once</span></span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">"stdafx.h"</span></span>
+
+class MyInt
+<span class="token punctuation">{</span>
+private<span class="token operator">:</span>
+    <span class="token keyword">int</span> data<span class="token punctuation">;</span>
+
+public<span class="token operator">:</span>
+    <span class="token function">MyInt</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">MyInt</span><span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+<p>As you can see, we use the <code>#pragma once</code> technique to avoid including libraries too many times. In the same way, Add a new MyInt.cpp file in the Source Files folder</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012111801am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012111801am.png" alt="04-01-2012 11-18-01 AM" title="04-01-2012 11-18-01 AM"></a></p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012111817am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012111817am.png" alt="04-01-2012 11-18-17 AM" title="04-01-2012 11-18-17 AM"></a></p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012111838am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012111838am.png" alt="04-01-2012 11-18-38 AM" title="04-01-2012 11-18-38 AM"></a></p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012111908am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012111908am.png" alt="04-01-2012 11-19-08 AM" title="04-01-2012 11-19-08 AM"></a></p>
+<p>Then define the fields and functions of the <code>MyInt</code> class in the <code>MyInt.cpp</code> file</p>
+<pre class="language-c"><code class="language-c"><span class="token comment">// MyInt class definition</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">"stdafx.h"</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">"iostream"</span></span>
+using std<span class="token operator">::</span>cin<span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">"MyInt.h"</span></span>
+
+MyInt<span class="token operator">::</span><span class="token function">MyInt</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token operator">:</span> <span class="token function">data</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+<span class="token punctuation">}</span>
+
+MyInt<span class="token operator">::</span><span class="token function">MyInt</span><span class="token punctuation">(</span><span class="token keyword">int</span> re<span class="token punctuation">)</span>
+    <span class="token operator">:</span> <span class="token function">data</span><span class="token punctuation">(</span>re<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+<span class="token punctuation">}</span></code></pre>
+<p>On line 7, because the <code>MyInt</code> class is declared in the <code>MyInt.h</code> header file, you have to include it in order to use it.</p>
+<p>That’s it. There is another way to create a class in its own file using the VS Wizard. In the Header Files folder, right click and pick Add &gt; Class…</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012112720am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012112720am.png" alt="04-01-2012 11-27-20 AM" title="04-01-2012 11-27-20 AM"></a></p>
+<p>Pick CPP class then hit Add</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012112847am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012112847am.png" alt="04-01-2012 11-28-47 AM" title="04-01-2012 11-28-47 AM"></a></p>
+<p>In the Wizard that shows up, you just type the class name, and the header file and source file names are filled in automatically</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012112946am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012112946am.png" alt="04-01-2012 11-29-46 AM" title="04-01-2012 11-29-46 AM"></a></p>
+<p>Hit Finish and right away 2 new files are created, with code already in them, placed in the matching folders</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012113311am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012113311am.png" alt="04-01-2012 11-33-11 AM" title="04-01-2012 11-33-11 AM"></a></p>
+<p>The generated code in the MyInt2.h header file</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012113208am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012113208am.png" alt="04-01-2012 11-32-08 AM" title="04-01-2012 11-32-08 AM"></a></p>
+<p>The generated code in the MyInt2.cpp source file</p>
+<p><a href="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012113512am.png"><img src="http://cuoilennaocacban2.files.wordpress.com/2012/01/04012012113512am.png" alt="04-01-2012 11-35-12 AM" title="04-01-2012 11-35-12 AM"></a></p>
+<p>So everything we did by hand, VS does automatically — but it also generates some redundant code. Many developers don’t like that; they still prefer creating their class files themselves.</p>
+<h2 id="5-About-using-Namespaces" tabindex="-1">5. About using Namespaces</h2>
+<p>As mentioned above, when doing object-oriented programming with VC++ 2010, students usually <code>#include</code> a lot of unnecessary libraries and then write <code>using namespace std;</code>. That is not needed. The <code>std</code> namespace, that is <code>STANDARD</code>, has plenty of built-in functions you never use. Declare only the functions you actually use. For example, in the picture above I use <code>cout</code>, <code>cin</code> and <code>endl</code>, so I only declare those 3.</p>
+<pre class="language-c"><code class="language-c"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">"stdafx.h"</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">"iostream"</span></span>
+using std<span class="token operator">::</span>cout<span class="token punctuation">;</span>
+using std<span class="token operator">::</span>cin<span class="token punctuation">;</span>
+using std<span class="token operator">::</span>endl<span class="token punctuation">;</span></code></pre>
+<p>These 3 functions live in the iostream library. Some commonly used libraries:</p>
+<ul>
+<li><code>stdafx.h</code> – the standard one for VC++ 2010</li>
+<li><code>iostream</code> – holds <code>cout</code>, <code>cin</code>, <code>endl</code></li>
+<li><code>string</code> – holds the string handling functions</li>
+<li><code>iomanip</code> – holds the output spacing functions (<code>setw</code>, <code>serfill</code>)</li>
+<li><code>conio.h</code> – holds <code>getch()</code>. This function is often used to pause the screen. But you shouldn’t use it.</li>
+</ul>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CPlusPlus/">CPlusPlus</a> <a href="/tags/class/">#class</a> <a href="/tags/Header-computing/">#Header (computing)</a> <a href="/tags/Separate-class/">#Separate class</a> <a href="/tags/Source/">#Source</a> <a href="/tags/Visual-Studio/">#Visual Studio</a> </p>
+  <nav aria-label="More posts"><a href="/2011/12/31/dang-ky-imagine-cup-2012/">Older<b lang="vi">Đăng ký Imagine Cup 2012</b></a><a href="/2012/01/14/ic03/">Newer<b lang="vi">[IC03] Tạo tài khoản Imagine Cup 2012</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2012/01/04/cpp-split-class-and-header-to-separated-files-with-visual-studio/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

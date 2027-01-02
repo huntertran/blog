@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ASP.NET for Beginner] - Part 1 - MVC | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="MVC, em-vee-cee, model-view-controller — everyone has heard of it, but if you’re just starting to learn it, how do you do it right?">
+<link rel="canonical" href="https://huntertran.ca/2018/03/04/asp-net-for-beginner-part-1-mvc/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[ASP.NET for Beginner] - Part 1 - MVC">
+<meta property="og:description" content="MVC, em-vee-cee, model-view-controller — everyone has heard of it, but if you’re just starting to learn it, how do you do it right?">
+<meta property="og:url" content="https://huntertran.ca/2018/03/04/asp-net-for-beginner-part-1-mvc/">
+<meta property="og:image" content="https://huntertran.ca/share/2018/03/04/asp-net-for-beginner-part-1-mvc/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[ASP.NET for Beginner] - Part 1 - MVC">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2018-03-04">
+<meta property="article:tag" content="beginner">
+<meta property="article:tag" content="mvc">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#e4522b;color:#1b0702">
+    <div class="post-title">
+      <h1>[ASP.NET for Beginner] - Part 1 - MVC</h1>
+      <p><time datetime="2018-03-04">March 4, 2018</time></p>
+    </div>
+    <img src="/share/2018/03/04/asp-net-for-beginner-part-1-mvc/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-What-is-MVC">1. What is MVC?</a></li><li class="level-3"><a href="#1-1-Model">1.1. Model</a></li><li class="level-3"><a href="#1-2-View">1.2. View</a></li><li class="level-3"><a href="#1-3-Controller">1.3. Controller</a></li><li class="level-2"><a href="#2-A-simple-example">2. A simple example</a></li><li class="level-3"><a href="#2-1-The-problem">2.1. The problem</a></li><li class="level-3"><a href="#2-2-The-analysis">2.2. The analysis</a></li><li class="level-3"><a href="#2-3-The-implementation">2.3. The implementation</a></li><li class="level-2"><a href="#3-Creating-the-project-yourself">3. Creating the project yourself</a></li><li class="level-3"><a href="#3-1-The-software-you-need">3.1. The software you need</a></li><li class="level-3"><a href="#3-2-Let’s-go">3.2. Let’s go</a></li><li class="level-3"><a href="#3-3-ASP-NET-Convention">3.3. ASP.NET Convention</a></li></ol>
+    </details>
+    <div class="prose">
+<p>MVC, em-vee-cee, model-view-controller — everyone has heard of it, but if you’re just starting to learn it, how do you do it right?</p>
+<p>This post lays out a few basic concepts and how to apply them in real code.</p>
+<!-- more -->
+<blockquote>
+<p>See the posts in this series</p>
+<ul>
+<li><a href="https://huntertran.ca/2018/03/04/asp-net-for-beginner-part-1-mvc/">Part 1: The MVC pattern</a></li>
+<li><a href="https://huntertran.ca/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/">Part 2: Connecting the Database and Model Binding</a></li>
+<li><a href="https://huntertran.ca/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/">Part 3: Which front end framework</a></li>
+<li><a href="https://huntertran.ca/2018/03/25/aspnet-for-beginner-part-4-crud-va-data-validation/">Part 4: CRUD and Data Validation</a></li>
+</ul>
+</blockquote>
+<!-- TOC -->
+<!-- /TOC -->
+<h2 id="1-What-is-MVC" tabindex="-1">1. What is MVC?</h2>
+<p><a id="markdown-mvc-l%C3%A0-g%C3%AC%3F" name="mvc-l%C3%A0-g%C3%AC%3F"></a></p>
+<p>MVC is a software architecture used to build quite a lot of the apps you use on the market. The MVC pattern peels the app’s 3 layers apart into 3 different components, making development easier.</p>
+<p>MVC stands for Model-View-Controller</p>
+<blockquote>
+<p>These 3 components have to go together, but for a beginner it is very hard to picture how they connect. Learning any one of them first is hard when you don’t understand the other two. So I suggest just picturing each component in your head, rather than immediately digging into how they connect.</p>
+</blockquote>
+<h3 id="1-1-Model" tabindex="-1">1.1. Model</h3>
+<p><a id="markdown-model" name="model"></a></p>
+<p>The Model is how you represent data in your code. Say your database has a Users table where each user has a name, age and address; then your model is</p>
+<pre class="language-cs"><code class="language-cs"><span class="token comment">// A basic model</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">User</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Name <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> Age <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Address <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<h3 id="1-2-View" tabindex="-1">1.2. View</h3>
+<p><a id="markdown-view" name="view"></a></p>
+<p>The View plays exactly one role: rendering the UI for the user. Textboxes (a box for typing text), dropdown lists (picking a value from a list), checkboxes (a yes/no box) are the things you usually see in a View.</p>
+<p>For example, to display 1 user on the screen, the asp.net code is</p>
+<pre class="language-html"><code class="language-html">@model User
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">></span></span>
+    @Model.Name
+    @Model.Age
+    @Model.Address
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
+<h3 id="1-3-Controller" tabindex="-1">1.3. Controller</h3>
+<p><a id="markdown-controller" name="controller"></a></p>
+<p>The Controller is what decides which View gets shown when the user types a URL. It is also what receives the data from the user when they fill in a form, click a button, and so on and so forth</p>
+<h2 id="2-A-simple-example" tabindex="-1">2. A simple example</h2>
+<p><a id="markdown-m%E1%BB%99t-v%C3%AD-d%E1%BB%A5-%C4%91%C6%A1n-gi%E1%BA%A3n" name="m%E1%BB%99t-v%C3%AD-d%E1%BB%A5-%C4%91%C6%A1n-gi%E1%BA%A3n"></a></p>
+<p>Since this example is here to help you understand the MVC pattern, you don’t have to follow along. Just keep reading</p>
+<h3 id="2-1-The-problem" tabindex="-1">2.1. The problem</h3>
+<p><a id="markdown-b%C3%A0i-to%C3%A1n" name="b%C3%A0i-to%C3%A1n"></a></p>
+<p>Thế giới di động needs a website that can display a list of phones and add/delete/edit some phone (ignoring all the requirements around security, sign-in and looks)</p>
+<h3 id="2-2-The-analysis" tabindex="-1">2.2. The analysis</h3>
+<p><a id="markdown-ph%C3%A2n-t%C3%ADch" name="ph%C3%A2n-t%C3%ADch"></a></p>
+<p>Reading it, we immediately see we need a model for the phone and 4 views for the 4 features: <code>list</code>, <code>add</code>, <code>delete</code>, <code>edit</code>. Since all 4 views work on the <code>phone</code> model, we only need 1 controller</p>
+<h3 id="2-3-The-implementation" tabindex="-1">2.3. The implementation</h3>
+<p><a id="markdown-tri%E1%BB%83n-khai" name="tri%E1%BB%83n-khai"></a></p>
+<h4 id="2-3-1-The-list-feature" tabindex="-1">2.3.1. The list feature</h4>
+<p><a id="markdown-t%C3%ADnh-n%C4%83ng-xem-danh-s%C3%A1ch" name="t%C3%ADnh-n%C4%83ng-xem-danh-s%C3%A1ch"></a></p>
+<p><strong>Model</strong></p>
+<pre class="language-cs"><code class="language-cs"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">MobilePhone</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// To identify which phones</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> Id <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+ 
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Name <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p><strong>Controller</strong></p>
+<pre class="language-cs"><code class="language-cs"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">MobilePhoneController</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">List</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token comment">// Get all phones from database</span>
+        <span class="token class-name"><span class="token keyword">var</span></span> allPhones <span class="token operator">=</span> database<span class="token punctuation">.</span>MobilePhones<span class="token punctuation">;</span>
+ 
+        <span class="token comment">// Return the View that render a list of phones</span>
+        <span class="token keyword">return</span> <span class="token function">View</span><span class="token punctuation">(</span>allPhones<span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p><strong>View</strong></p>
+<pre class="language-html"><code class="language-html">@model List<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>MobilePhone</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>table</span><span class="token punctuation">></span></span>
+        <span class="token comment">&lt;!--Table headers--></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>th</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span><span class="token punctuation">></span></span>Id<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span><span class="token punctuation">></span></span>Name<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>th</span><span class="token punctuation">></span></span>
+        <span class="token comment">&lt;!--Table body--></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>tbody</span><span class="token punctuation">></span></span>
+            @foreach(var phone in Model)
+            {
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>tr</span><span class="token punctuation">></span></span>
+                    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span><span class="token punctuation">></span></span>@phone.Id<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">></span></span>
+                    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>td</span><span class="token punctuation">></span></span>@phone.Name<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>td</span><span class="token punctuation">></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>tr</span><span class="token punctuation">></span></span>
+            }
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>tbody</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>table</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
+<p>ASP.NET automatically understands that the <code>MobilePhoneController</code> class has the path <code>/MobilePhone</code></p>
+<p>When the user points at the following URL:</p>
+<pre class="language-s"><code class="language-s">yourdomain/MobilePhone/List</code></pre>
+<p>then, by some magic, asp.net calls the <code>List</code> method in this controller, runs the code in it, and returns a table listing the phones for the user</p>
+<h4 id="2-3-2-The-add-feature" tabindex="-1">2.3.2. The add feature</h4>
+<p><a id="markdown-t%C3%ADnh-n%C4%83ng-th%C3%AAm" name="t%C3%ADnh-n%C4%83ng-th%C3%AAm"></a></p>
+<p>Reusing the old model, we only need to add code for the View and the Controller</p>
+<p><strong>Controller</strong></p>
+<pre class="language-cs"><code class="language-cs"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">MobilePhoneController</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">List</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token comment">// Get all phones from database</span>
+        <span class="token class-name"><span class="token keyword">var</span></span> allPhones <span class="token operator">=</span> database<span class="token punctuation">.</span>MobilePhones<span class="token punctuation">;</span>
+ 
+        <span class="token comment">// Return the View that render a list of phones</span>
+        <span class="token keyword">return</span> <span class="token function">View</span><span class="token punctuation">(</span>allPhones<span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+ 
+    <span class="token comment">// Render the Add form</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Add</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token function">View</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+ 
+    <span class="token comment">// Recieved the new phone input by user</span>
+    <span class="token punctuation">[</span>HttpPost<span class="token punctuation">]</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Add</span><span class="token punctuation">(</span><span class="token class-name">MobilePhone</span> newPhone<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token class-name"><span class="token keyword">var</span></span> existedPhone <span class="token operator">=</span> database<span class="token punctuation">.</span>MobilePhones<span class="token punctuation">.</span><span class="token function">Find</span><span class="token punctuation">(</span>newPhone<span class="token punctuation">.</span>Id<span class="token punctuation">)</span>
+ 
+        <span class="token keyword">if</span><span class="token punctuation">(</span>existedPhone <span class="token operator">!=</span> <span class="token keyword">null</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token comment">// Phone is existed, return the Add View</span>
+            <span class="token keyword">return</span> <span class="token function">View</span><span class="token punctuation">(</span>newPhone<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+ 
+        <span class="token comment">// Add new data to database</span>
+        database<span class="token punctuation">.</span>MobilePhones<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span>newPhone<span class="token punctuation">)</span><span class="token punctuation">;</span>
+ 
+        <span class="token comment">// Save the changes</span>
+        database<span class="token punctuation">.</span><span class="token function">SaveChanges</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<blockquote>
+<p>Why are there 2 Add methods? In the first method ASP.NET returns an empty form for the user to fill in values. The 2nd method takes a newPhone parameter. That method is responsible for receiving the information posted by the user. ASP.NET is smart enough to understand on its own that it is a MobilePhone object, and this is called <code>Model Binding</code>. We’ll look into that topic later.</p>
+</blockquote>
+<p><strong>View</strong></p>
+<pre class="language-html"><code class="language-html">add the file Add.cshtml</code></pre>
+<p>For ASP.NET Core</p>
+<pre class="language-html"><code class="language-html">@model MobilePhone
+ 
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>form</span> <span class="token attr-name">asp-action</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Add<span class="token punctuation">"</span></span> <span class="token attr-name">asp-controller</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>MobilePhone<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span><span class="token punctuation">></span></span>Id<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">asp-for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Id<span class="token punctuation">"</span></span><span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span><span class="token punctuation">></span></span>Name<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">asp-for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Name<span class="token punctuation">"</span></span><span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>form</span><span class="token punctuation">></span></span></code></pre>
+<p>For the older ASP.NET MVC</p>
+<pre class="language-html"><code class="language-html">@model MobilePhone
+ 
+@using(Html.BeginForm("Add","MobilePhone",Method.Post))
+{
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span><span class="token punctuation">></span></span>Id<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span>
+    @Html.TextBoxFor(x => x.Id)
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span><span class="token punctuation">></span></span>Name<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span>
+    @Html.TextBoxFor(x => x.Name)
+}</code></pre>
+<h2 id="3-Creating-the-project-yourself" tabindex="-1">3. Creating the project yourself</h2>
+<p><a id="markdown-t%E1%BB%B1-t%E1%BA%A1o-project" name="t%E1%BB%B1-t%E1%BA%A1o-project"></a></p>
+<p>From here on you’ll need to follow along step by step</p>
+<p>ASP.NET has quite a few versions: <code>MVC1</code>, <code>MVC2</code>, <code>MVC3</code>, <code>MVC4</code>, and most recently <code>MVC5</code> and <code>MVC Core</code>. Version 5 and below are the old way of building, running only on Windows; <code>MVC Core</code> and later are the new way, able to run on <code>Linux</code>, <code>Windows</code> or <code>MacOS</code>. If you’re learning, I’d encourage starting from <code>MVC Core</code> and up, since that’s what’s hot</p>
+<h3 id="3-1-The-software-you-need" tabindex="-1">3.1. The software you need</h3>
+<p><a id="markdown-ph%E1%BA%A7n-m%E1%BB%81m-c%E1%BA%A7n-thi%E1%BA%BFt" name="ph%E1%BA%A7n-m%E1%BB%81m-c%E1%BA%A7n-thi%E1%BA%BFt"></a></p>
+<ul>
+<li><a href="https://www.microsoft.com/net/core">.NET Core SDK 2.0</a> or later</li>
+<li><a href="https://code.visualstudio.com/">Visual Studio Code</a></li>
+<li>The VS Code <a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode.csharp">C# extension</a></li>
+</ul>
+<h3 id="3-2-Let’s-go" tabindex="-1">3.2. Let’s go</h3>
+<p><a id="markdown-tri%E1%BB%83n" name="tri%E1%BB%83n"></a></p>
+<p>Open VSCode, press Ctrl + ` to show the Terminal, or do it as in the picture</p>
+<figure class="landscape"><img src="/images/flickr/4710/39714628535_591c6163e7_o.png" alt="show termial" width="901" height="618" loading="lazy"><figcaption>show termial</figcaption></figure>
+<p>use <code>cd</code> commands to point at the folder where you want to create your project</p>
+<p>or</p>
+<figure class="landscape"><img src="/images/flickr/4712/39898696364_c24a372543_o.png" alt="open in vscode" width="933" height="675" loading="lazy"><figcaption>open in vscode</figcaption></figure>
+<p>type</p>
+<pre class="language-s"><code class="language-s">dotnet new mvc</code></pre>
+<p>Press F5 &gt; pick .NET Core</p>
+<p>If you get asked “Required assets to build and debug are missing from blah blah blah”, hit Yes</p>
+<figure class="landscape"><img src="/images/flickr/4800/38800136200_57afdcf698_o.png" alt="yes to build" width="1010" height="761" loading="lazy"><figcaption>yes to build</figcaption></figure>
+<p>So you have created your first MVC project using ASP.NET Core. You can open the HomeController class to better understand the MVC pattern I described above.</p>
+<h3 id="3-3-ASP-NET-Convention" tabindex="-1">3.3. ASP.NET Convention</h3>
+<p><a id="markdown-asp.net-convention" name="asp.net-convention"></a></p>
+<p>Above I mentioned MobilePhoneController, whose path is /MobilePhone; likewise, in the project you just created, HomeController has the path /Home. ASP.NET understands your controller on its own and gives it the matching path.</p>
+<p>By default, the <code>Index</code> methods in your controller are the ones called when the URL has nothing after it. For example with the HomeController above, if you only type <a href="https://localhost:5000/Home/">https://localhost:5000/Home/</a> then the <code>Index</code> method is called and the <code>Index.cshtml</code> View is displayed.</p>
+<p>So you now understand the MVC pattern well enough. In <a href="/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/">the next part</a> I’ll continue with connecting the database and what you can do with the Model to keep it <em>standard</em></p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/ASP-NET/">CSharp / ASP.NET</a> <a href="/tags/beginner/">#beginner</a> <a href="/tags/mvc/">#mvc</a> </p>
+  <nav aria-label="More posts"><a href="/2018/03/03/asp-net-core-razor-page-lets-think-straight/">Older<b lang="en">[ASP.NET Core] - Razor Page - Let&#39;s think straight</b></a><a href="/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/">Newer<b lang="en">[ASP.NET for Beginner] - Part 2 - Connect Database and Model Binding</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2018/03/04/asp-net-for-beginner-part-1-mvc/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

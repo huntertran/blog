@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix your glitch Bluetooth mouse (or any bluetooth devices) | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Fix your glitch Bluetooth mouse (or any bluetooth devices)">
+<link rel="canonical" href="https://huntertran.ca/2014/11/14/fix-your-glitch-bluetooth-mouse/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="Fix your glitch Bluetooth mouse (or any bluetooth devices)">
+<meta property="og:description" content="Fix your glitch Bluetooth mouse (or any bluetooth devices)">
+<meta property="og:url" content="https://huntertran.ca/2014/11/14/fix-your-glitch-bluetooth-mouse/">
+<meta property="og:image" content="https://huntertran.ca/share/2014/11/14/fix-your-glitch-bluetooth-mouse/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fix your glitch Bluetooth mouse (or any bluetooth devices)">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2014-11-14">
+<meta property="article:tag" content="tips">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#c4cad1;color:#14181c">
+    <div class="post-title">
+      <h1>Fix your glitch Bluetooth mouse (or any bluetooth devices)</h1>
+      <p><time datetime="2014-11-14">November 14, 2014</time></p>
+    </div>
+    <img src="/share/2014/11/14/fix-your-glitch-bluetooth-mouse/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <div class="prose">
+<p><a href="/images/2014/11/2_5f00_77b60b43.jpg"><img src="/images/2014/11/2_5f00_77b60b43.jpg" alt="2_5F00_77B60B43"></a></p>
+<p>You have an excellent Bluetooth mouse. Heavy, comfort for your hand, BlueTrack Technology, etc. Everything is great, but… the mouse got frozen or lagged sometimes.</p>
+<p>How to fix this?</p>
+<!-- more -->
+<h2 id="Root-cause" tabindex="-1">Root cause</h2>
+<p>The root cause of this problem, after so many searches, is because Windows is allowed to turn off some devices when they’re not active after a while to save battery.</p>
+<h2 id="Solution" tabindex="-1">Solution</h2>
+<p>Right-click on Start button &gt; Device Manager</p>
+<figure class=""><img src="https://farm9.staticflickr.com/8661/15167914553_df323bc4bd_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Find <code>Bluetooth</code> category, find the devices with “Adaptor” in the name</p>
+<figure class=""><img src="https://farm6.staticflickr.com/5609/15601546119_b9cc814b86_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Right-click on that device &gt; Properties &gt; Power Management &gt; Uncheck “Allow the computer to turn off this device to save power.”</p>
+<figure class=""><img src="https://farm8.staticflickr.com/7513/15788949452_8f09bede17_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>That’s it :3</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/Computer-Tips/">Computer Tips</a> <a href="/tags/tips/">#tips</a> </p>
+  <nav aria-label="More posts"><a href="/2014/10/20/upgrade-your-apps-to-windows-8-1-tips-and-tricks/">Older<b lang="en">Upgrade your apps to Windows 8.1 – Tips and tricks</b></a><a href="/2014/11/16/xaml-styler-bug-and-fixes/">Newer<b lang="en">XAML Styler – Bug and fixes</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2014/11/14/fix-your-glitch-bluetooth-mouse/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

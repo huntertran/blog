@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The problem with Select All option | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="In a list of checkbox, it’s convenient to have a Select all option at the top. But this option is not as simple as it seems. Let’s walk through the ideas, and the logic behind it.">
+<link rel="canonical" href="https://huntertran.ca/2023/09/04/The-problem-with-Select-All-option/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="The problem with Select All option">
+<meta property="og:description" content="In a list of checkbox, it’s convenient to have a Select all option at the top. But this option is not as simple as it seems. Let’s walk through the ideas, and the logic behind it.">
+<meta property="og:url" content="https://huntertran.ca/2023/09/04/The-problem-with-Select-All-option/">
+<meta property="og:image" content="https://huntertran.ca/share/2023/09/04/The-problem-with-Select-All-option/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The problem with Select All option">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2023-09-04">
+<meta property="article:tag" content="ui">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<link rel="stylesheet" href="/designs/20230904-The-problem-with-Select-All-option/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  
+<header class="inbox" data-subjects="[&quot;90% off socks you never asked for&quot;,&quot;You left nothing in your cart&quot;,&quot;We miss you, stranger&quot;,&quot;LAST CHANCE (until tomorrow)&quot;,&quot;Your free gift costs $49.99&quot;,&quot;Socks. Socks. Socks.&quot;,&quot;Is this still your email?&quot;,&quot;The sale ended. It is back.&quot;,&quot;Someone near you bought socks&quot;,&quot;Thanks for unsubscribing! Now read this&quot;]">
+  <div class="inbox-title">
+    <h1>The problem with Select All option</h1>
+    <p><time datetime="2023-09-04">September 4, 2023</time></p>
+  </div>
+  <label class="master">
+    <input type="checkbox" autocomplete="off" data-some disabled>
+    <span>Select all</span>
+  </label>
+  <section class="mails" aria-label="An inbox full of spam to try Select all on">
+    <div class="bar">
+      <b class="count">2 of 50 selected</b>
+      <button type="button" class="delete" hidden>Delete</button>
+    </div>
+    <div class="notice"><span role="status">50 mails from a sock store you have never heard of.</span> <button type="button" hidden></button></div>
+    <ul>
+      <li><label><input type="checkbox" autocomplete="off" disabled><span>90% off socks you never asked for</span></label></li>
+      <li><label><input type="checkbox" autocomplete="off" checked disabled><span>You left nothing in your cart</span></label></li>
+      <li><label><input type="checkbox" autocomplete="off" checked disabled><span>We miss you, stranger</span></label></li>
+      <li><label><input type="checkbox" autocomplete="off" disabled><span>LAST CHANCE (until tomorrow)</span></label></li>
+      <li><label><input type="checkbox" autocomplete="off" disabled><span>Your free gift costs $49.99</span></label></li>
+    </ul>
+    <div class="pager">
+      <span>1–5 of 50</span>
+      <button type="button" class="newer" hidden>Newer</button>
+      <button type="button" class="older" hidden>Older</button>
+    </div>
+  </section>
+</header>
+
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-The-idea-of-Select-All">1. The idea of Select All</a></li><li class="level-2"><a href="#2-The-complication-behind-Select-All">2. The complication behind Select All</a></li><li class="level-2"><a href="#3-What-user-expected-from-Select-All">3. What user expected from Select All</a></li><li class="level-2"><a href="#4-Implementation-logic">4. Implementation logic</a></li><li class="level-3"><a href="#4-1-Approach-1-Select-All-as-an-option-in-data">4.1. Approach 1: Select All as an option in data</a></li><li class="level-3"><a href="#4-2-Approach-2-Select-All-as-an-special-option-in-the-view">4.2. Approach 2: Select All as an special option in the view</a></li></ol>
+    </details>
+    <div class="prose">
+<p>In a list of checkbox, it’s convenient to have a <code>Select all</code> option at the top. But this option is not as simple as it seems. Let’s walk through the ideas, and the logic behind it.</p>
+<!--more-->
+<h2 id="1-The-idea-of-Select-All" tabindex="-1">1. The idea of Select All</h2>
+<p>You’ve got an email. It is a spam mail from an online store that you’ve never heard of. The other 50 mails in your inbox is the same. You want to delete all of them. Selecting each of these email is taking too much time.</p>
+<p>Luckily, we all familiar with that <code>Select all</code> checkbox on top</p>
+<figure class="landscape"><img src="/images/2023/09/001.png" alt="Select all checkbox" width="655" height="293" loading="lazy"><figcaption>Select all checkbox</figcaption></figure>
+<h2 id="2-The-complication-behind-Select-All" tabindex="-1">2. The complication behind Select All</h2>
+<p>How can something as simple as a select all option can get complicated? Because we didn’t know what is the expectation of the users. Everyone has their own ideas and expectation on how a certain function works.</p>
+<p>So what are the expectation of <code>Select All</code> function?</p>
+<ul>
+<li>Does the <code>Select All</code> has 3 states? Checked - Unchecked - Indeterminate (between checked and unchecked)</li>
+<li>If there are multiple pages of item, does the item on other pages affected too?</li>
+<li>If there are only 1 item in the list, do you need to show the <code>select all</code> option?</li>
+</ul>
+<p>Also, there is some other expectations, from the point of view of a developer</p>
+<ul>
+<li>Is <code>Select All</code> option an option from the data?
+<ul>
+<li>If it is a special option and not present in the data, should it be styled the same way as other option?</li>
+</ul>
+</li>
+<li>Should you put the <code>Select All</code> option on the top of the list</li>
+</ul>
+<blockquote>
+<p>Obviously, the below implementation of select all in Angular doesn’t looks good</p>
+<figure class="landscape"><img src="/images/2023/09/002.png" alt="Select all as a special option" width="351" height="294" loading="lazy"><figcaption>Select all as a special option</figcaption></figure>
+<p>From this <a href="https://stackblitz.com/edit/angular-material-select-all-checkbox?file=src%2Fapp%2Fapp.component.html">StackBlitz</a></p>
+</blockquote>
+<p>Each of these expectation add some complication to the existing code. For some points, you would need to change the model of the data as well to support it.</p>
+<h2 id="3-What-user-expected-from-Select-All" tabindex="-1">3. What user expected from <code>Select All</code></h2>
+<p>As a developer, I would like to give my users an adequate amount of information, not too little (so they would need to infer), not too much (so they would lost in all the non-necessary information). Here is my list</p>
+<ol>
+<li>Has 3 states
+<ol>
+<li>If all items selected: Checked</li>
+<li>If some items selected: Indeterminate</li>
+<li>If no items selected: Unchecked</li>
+</ol>
+</li>
+<li>Only affect the current page
+<ol>
+<li>Will notify user that only items of the current page are selected.</li>
+<li>Provide a way to select all item</li>
+</ol>
+</li>
+<li>Hide if there is only <code>n</code> items in the list. <code>n</code> could be 1, 2, or 5</li>
+<li>On top of the list, and sticky too</li>
+</ol>
+<h2 id="4-Implementation-logic" tabindex="-1">4. Implementation logic</h2>
+<h3 id="4-1-Approach-1-Select-All-as-an-option-in-data" tabindex="-1">4.1. Approach 1: Select All as an option in data</h3>
+<p>Meaning that you have a list, let’s say <code>Steak</code>, <code>Pizza</code>, and <code>Tacos</code>. The <code>Select All</code> would be an item in that list too.</p>
+<p>Pros:</p>
+<ul>
+<li>Implementation once, reuse as many as you like (if your language of choice support inheritance)</li>
+<li>No need to special care on styling. The option is rendered just like a regular item</li>
+</ul>
+<p>Cons:</p>
+<ul>
+<li>Show/Hide it could be a problem</li>
+<li>Extra noise/pollution in the model class</li>
+<li>May not be able to use the built-in interation to loop through items</li>
+</ul>
+<h3 id="4-2-Approach-2-Select-All-as-an-special-option-in-the-view" tabindex="-1">4.2. Approach 2: Select All as an special option in the view</h3>
+<p>Meaning that when render the view, you “inject” the <code>select all</code> option and it’s logic</p>
+<p>Pros:</p>
+<ul>
+<li>Pure data model</li>
+<li>You can customize the behavior</li>
+</ul>
+<p>Cons:</p>
+<ul>
+<li>You need to style the option to match with other item (could not be a problem if you use the default style)</li>
+<li>Need to re-implement for each list (could be a lot of work)</li>
+<li>May hit on performance (the state of the <code>Select all</code> checkbox depend on the state of all other items)</li>
+</ul>
+<p>I’m sure that there are other hidden problem with each approach, depending on the frontend framework you’re using, the data you’re handling, and a bunch of other things that not in the picture yet.</p>
+<p>Choose wisely, my fellow developers</p>
+<figure class="landscape"><img src="/images/2023/09/003.webp" alt="Choose wisely" width="400" height="170" loading="lazy"><figcaption>Choose wisely</figcaption></figure>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/UI/">UI</a> <a href="/tags/ui/">#ui</a> </p>
+  <nav aria-label="More posts"><a href="/2023/06/25/XAML-for-beginner-Part-2/">Older<b lang="en">XAML for beginner - Part 2</b></a><a href="/2023/10/07/Canada-Express-Entry-Summary/">Newer<b lang="en">Canada Express Entry Summary</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2023/09/04/The-problem-with-Select-All-option/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+<script type="module" src="/designs/20230904-The-problem-with-Select-All-option/script.js"></script>
+</body>
+</html>

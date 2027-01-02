@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning - 1.1 - Introduction | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="The opening post of a self-study Machine Learning series. The basic concepts are introduced in this post.">
+<link rel="canonical" href="https://huntertran.ca/2018/09/14/machine-learning-introduction/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="Machine Learning - 1.1 - Introduction">
+<meta property="og:description" content="The opening post of a self-study Machine Learning series. The basic concepts are introduced in this post.">
+<meta property="og:url" content="https://huntertran.ca/2018/09/14/machine-learning-introduction/">
+<meta property="og:image" content="https://huntertran.ca/share/2018/09/14/machine-learning-introduction/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Machine Learning - 1.1 - Introduction">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2018-09-14">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#f3f3f3;color:#111">
+    <div class="post-title">
+      <h1>Machine Learning - 1.1 - Introduction</h1>
+      <p><time datetime="2018-09-14">September 14, 2018</time></p>
+    </div>
+    <img src="/share/2018/09/14/machine-learning-introduction/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-What-is-machine-learning">1. What is machine learning</a></li><li class="level-2"><a href="#2-The-categories">2. The categories</a></li><li class="level-3"><a href="#2-1-Supervised-Learning">2.1. Supervised Learning</a></li><li class="level-3"><a href="#2-2-Unsupervised-Learning">2.2. Unsupervised Learning</a></li></ol>
+    </details>
+    <div class="prose">
+<p>The opening post of a self-study Machine Learning series. The basic concepts are introduced in this post.</p>
+<!-- more -->
+<p>See the other posts at <a href="https://huntertran.ca/machine-learning-course/">Machine Learning Course Structure</a></p>
+<h2 id="1-What-is-machine-learning" tabindex="-1">1. What is machine learning</h2>
+<p>There are 2 definitions of machine learning:</p>
+<blockquote>
+<p>The field of study that gives computers the ability to learn without being explicitly programmed.</p>
+<p><em>Arthur Samuel</em></p>
+</blockquote>
+<p>The second definition:</p>
+<blockquote>
+<p>A computer program is said to learn from experience <strong>E</strong> with respect to some class of tasks <strong>T</strong> and performance measure <strong>P</strong>, if its performance at tasks in <strong>T</strong>, as measured by <strong>P</strong>, improves with experience <strong>E</strong>.</p>
+<p><em>Tom Mitchell</em></p>
+</blockquote>
+<p>It reads long-winded, but put it in an example and it’s immediately clear:</p>
+<p><strong>Playing chess</strong></p>
+<ul>
+<li><strong>E</strong>(xperience): the experience of playing chess (the more you play, the better you get).</li>
+<li><strong>T</strong>(ask): the task is playing chess.</li>
+<li><strong>P</strong>(robability): the chance that the computer wins the next game.</li>
+</ul>
+<h2 id="2-The-categories" tabindex="-1">2. The categories</h2>
+<p>Every Machine learning program can be split into 2 kinds:</p>
+<ol>
+<li>Supervised Learning</li>
+<li>Unsupervised Learning</li>
+</ol>
+<h3 id="2-1-Supervised-Learning" tabindex="-1">2.1. Supervised Learning</h3>
+<p>In this kind we know the input data and the results in advance. Imagine it as a kind of chart.</p>
+<p>Based on this chart we can predict the relationship between the input and the output. Then, given any input, we can compute the output.</p>
+<p>Supervised learning splits into 2 kinds: <strong>regression</strong> and <strong>classification</strong>.</p>
+<h4 id="2-1-1-Regression" tabindex="-1">2.1.1. Regression</h4>
+<p>Based on the relationship between input and output, we predict the result</p>
+<figure class="landscape"><img src="/images/flickr/1856/42867061930_e41c2f94c0_o.png" alt="bieu do" width="849" height="713" loading="lazy"><figcaption>bieu do</figcaption></figure>
+<h4 id="2-1-2-Classification" tabindex="-1">2.1.2. Classification</h4>
+<p>Based on the input’s characteristics, we place it into a specific category</p>
+<figure class="landscape"><img src="/images/flickr/1879/43958802164_a713ef73dc_o.png" alt="classification" width="1024" height="1024" loading="lazy"><figcaption>classification</figcaption></figure>
+<h3 id="2-2-Unsupervised-Learning" tabindex="-1">2.2. Unsupervised Learning</h3>
+<p>In this “genre” of machine learning we have no idea in advance what the result will be.</p>
+<p>For example:</p>
+<ol>
+<li>Among 1 million pictures, find a way to group the pictures sharing the same subject (houses, vehicles, people).</li>
+<li>Find and separate out the speech and the music at a noisy party with many kinds of sound (<a href="https://en.wikipedia.org/wiki/Cocktail_party_effect">Cocktail Party Algorithm</a>).</li>
+</ol>
+<p>These are the opening concepts of Machine Learning; in the later posts you’ll increasingly have to research and dig into more complex and more interesting concepts yourself.</p>
+<p>See you in the next posts!</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/Machine-Learning/">Machine Learning</a> </p>
+  <nav aria-label="More posts"><a href="/2018/07/10/repository-va-unit-of-work-pattern/">Older<b lang="en">Repository và Unit of Work Pattern</b></a><a href="/2018/09/22/ml-model-and-cost-function/">Newer<b lang="en">Machine Learning - 1.2 - Model and Cost Function</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2018/09/14/machine-learning-introduction/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

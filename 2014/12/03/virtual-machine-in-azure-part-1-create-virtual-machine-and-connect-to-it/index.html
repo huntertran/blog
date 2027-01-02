@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Machine in Azure Part 1: Create virtual machine and connect to it | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Hi everyone — azure is now officially available for registration in Vietnam.">
+<link rel="canonical" href="https://huntertran.ca/2014/12/03/virtual-machine-in-azure-part-1-create-virtual-machine-and-connect-to-it/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="Virtual Machine in Azure Part 1: Create virtual machine and connect to it">
+<meta property="og:description" content="Hi everyone — azure is now officially available for registration in Vietnam.">
+<meta property="og:url" content="https://huntertran.ca/2014/12/03/virtual-machine-in-azure-part-1-create-virtual-machine-and-connect-to-it/">
+<meta property="og:image" content="https://huntertran.ca/share/2014/12/03/virtual-machine-in-azure-part-1-create-virtual-machine-and-connect-to-it/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Virtual Machine in Azure Part 1: Create virtual machine and connect to it">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2014-12-03">
+<meta property="article:tag" content="azure">
+<meta property="article:tag" content="virtual machine">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#8fd0f5;color:#04263f">
+    <div class="post-title">
+      <h1>Virtual Machine in Azure Part 1: Create virtual machine and connect to it</h1>
+      <p><time datetime="2014-12-03">December 3, 2014</time></p>
+    </div>
+    <img src="/share/2014/12/03/virtual-machine-in-azure-part-1-create-virtual-machine-and-connect-to-it/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <div class="prose">
+<p>Hi everyone — azure is now officially available for registration in Vietnam.</p>
+<p>And one very nice Azure service is the virtual machine. You are allowed to create a virtual machine just like a real one, running Windows Server 2012 or 2014, or even create a virtual machine to try out the Windows 10 Technical Preview.</p>
+<!-- more -->
+<h2 id="Creating-the-virtual-machine" tabindex="-1">Creating the virtual machine</h2>
+<p>Sign in to the azure portal and create a Storage Account. This step can be done automatically, but creating it by hand lets you give it a meaningful name: <a href="https://manage.windowsazure.com" title="https://manage.windowsazure.com">https://manage.windowsazure.com</a></p>
+<p>Next, create a Virtual Machine from the Gallery</p>
+<figure class=""><img src="https://farm8.staticflickr.com/7490/15316844594_6ea298d7d3_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Here you can pick from a lot of Images, including images with Visual Studio 2013 preinstalled, and even the Windows 10 Enterprise Technical Preview</p>
+<figure class=""><img src="https://farm8.staticflickr.com/7555/15938450692_9b8b964e62_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Give it a name that is easy for you to remember. For example Windows81VM or something like that</p>
+<p>Pick the specs for your machine. If you pick an Image with a lot of stuff preinstalled, you should go for slightly higher specs. Note that the higher the specs, the more it costs</p>
+<p>Create your username and password. You must remember this username and password</p>
+<figure class=""><img src="https://farm8.staticflickr.com/7487/15938466492_dfc0b4d6f0_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Availability means your VM is backed up in a few other places besides where you created it. Of course it costs money</p>
+<figure class=""><img src="https://farm8.staticflickr.com/7554/15751845320_971cdc5574_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Once everything is done, hit Create. Wait while it partitions, creates the virtual machine, registers it, boots it, blah blah blah — it takes a long time.</p>
+<h2 id="Signing-in" tabindex="-1">Signing in</h2>
+<p>Once it’s created you have to sign in. And you sign in with Windows Remote Desktop</p>
+<p>After the virtual machine has finished booting, click the connect button to download an .RDP file. The connect button only shows up on the dashboard of the Virtual Machine you created</p>
+<figure class=""><img src="https://farm9.staticflickr.com/8668/15319517683_95abc6ee6a_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Double click this file to run it and you’ll see a sign-in box. Now comes the awkward part</p>
+<p>Select “Other Account”. In the username box, type it in the form “hostname\username”. Get the hostname from the virtual machine’s dashboard in Azure. For the password, type the password you set when creating the virtual machine</p>
+<figure class=""><img src="https://farm9.staticflickr.com/8646/15938501022_5b036859a4_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>You will run into a few certificate warnings. Just allow them. At this point you can sign in to the virtual machine.</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/Azure/">Azure</a> <a href="/tags/azure/">#azure</a> <a href="/tags/virtual-machine/">#virtual machine</a> </p>
+  <nav aria-label="More posts"><a href="/2014/11/16/xaml-styler-bug-and-fixes/">Older<b lang="en">XAML Styler – Bug and fixes</b></a><a href="/2014/12/29/virtual-machine-in-azure-part-2-configure-to-login-with-microsoft-account-make-it-ftp-server/">Newer<b lang="en">Virtual Machine in Azure Part 2: Configure to login with Microsoft Account &amp; make it FTP Server</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2014/12/03/virtual-machine-in-azure-part-1-create-virtual-machine-and-connect-to-it/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

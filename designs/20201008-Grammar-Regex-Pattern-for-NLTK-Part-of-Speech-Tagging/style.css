@@ -1,0 +1,72 @@
+/* NLTK tagging: the sentence as a type specimen, with a paper tag under every word. What a pattern matches turns white. */
+@import url("/fonts/literata/600.css");
+:root { --tag: #ffc233; --head-bg: var(--tag); --head-ink: #000; --mark: light-dark(#e09c00, #ffc233); }
+.tagged { color-scheme: light; background: var(--tag); color: #000; }
+.tagged-title { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 48px; padding: clamp(12px, 2vw, 28px) var(--gutter) 0; }
+.tagged-title h1 { flex: 0 1 21em; font: 600 clamp(1.625rem, 3vw, 2.75rem)/1.12 "Literata", Georgia, serif; letter-spacing: -.02em; }
+.tagged-title p { margin: 0; }
+
+/* The type size follows the width, so the lines always break after "as", or after "needs", "as" and "needs" on a phone. */
+.sentence { container-type: inline-size; max-width: 118rem; margin-inline: var(--gutter); padding-block: clamp(20px, 3vw, 44px); }
+.sentence ol { --line: 13.5; display: flex; flex-wrap: wrap; row-gap: .1em; list-style: none; margin: 0 -.17em; padding: 0; font: 600 calc(100cqi / var(--line))/1 "Literata", Georgia, serif; letter-spacing: -.03em; }
+.sentence li { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; padding: .3em .17em .16em; color: #5a4200; }
+.sentence li:nth-child(5) { margin-right: 1.9em; } /* leaves no room for the next "a", so "a sword needs" stays together */
+.tag { position: relative; margin-top: .35em; padding: .95em .6em .4em; background: radial-gradient(circle at 50% .5em, var(--hole, var(--tag)) .16em, var(--paper, #e39d00) .19em); color: var(--print, #000); clip-path: polygon(28% 0, 72% 0, 100% .7em, 100% 100%, 0 100%, 0 .7em); font: 700 max(15px, .23em)/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; transform-origin: 50% 0; }
+
+/* One white slab for each chunk. A slab that runs over a line end keeps its square edge there. */
+.chunk { display: none; position: absolute; z-index: -1; inset: 0; background: #fff; font: 400 max(13px, .15em)/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; color: #000; padding: .6em; white-space: nowrap; }
+.chunk.first { left: 3px; border-radius: 10px 0 0 10px; }
+.chunk.last { right: 3px; border-radius: 0 10px 10px 0; }
+.chunk.first.last { border-radius: 10px; }
+.tagged:has([value="1"]:checked) .chunk-1, .tagged:has([value="2"]:checked) .chunk-2, .tagged:has([value="3"]:checked) .chunk-3 { display: block; }
+.tagged:has([value="1"]:checked) .in-1, .tagged:has([value="2"]:checked) .in-2, .tagged:has([value="3"]:checked) .in-3 { color: #000; --hole: #fff; --paper: #000; --print: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .tagged:has([value="1"]:checked) .in-1 .tag, .tagged:has([value="2"]:checked) .in-2 .tag, .tagged:has([value="3"]:checked) .in-3 .tag { animation: swing .6s ease-out; }
+  @keyframes swing { 25% { transform: rotate(14deg); } 55% { transform: rotate(-9deg); } 80% { transform: rotate(4deg); } }
+}
+
+.patterns { display: grid; grid-template-columns: repeat(3, 1fr); border: 0; margin: 0; padding: 0; min-width: 0; }
+.patterns legend { padding: 0 var(--gutter) 10px; }
+.patterns label { display: flex; gap: 14px; padding: 18px 20px 20px; border-top: 2px solid #000; cursor: pointer; font-weight: 600; line-height: 1.35; }
+.patterns label:first-of-type { padding-left: var(--gutter); }
+.patterns label + label { border-left: 2px solid #000; }
+.patterns label:hover { background: #ffd578; }
+.patterns label:has(:checked) { background: #fff; }
+.patterns input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: #000; cursor: pointer; }
+.patterns code { display: block; margin-top: 4px; font-size: 1.0625rem; font-weight: 400; }
+.patterns label:has(:focus-visible) { outline: 4px solid #000; outline-offset: -8px; }
+.patterns input:focus-visible { outline: none; }
+
+@media (max-width: 760px) {
+  .sentence ol { --line: 7.66; }
+  .sentence li { padding-top: .6em; }
+  .sentence li:nth-child(5) { margin-right: 2.9em; }
+  .patterns { grid-template-columns: minmax(0, 1fr); }
+  .patterns label { padding: 12px var(--gutter); }
+  .patterns label + label { border-left: 0; }
+}
+
+/* Reading: headings in the specimen's type, and code runs to the edge because its lines are long. */
+.post .prose h2, .post .prose h3 { font-family: "Literata", Georgia, serif; }
+.post .prose h2 { font-size: 2.125rem; }
+.post .prose h3 { font-size: 1.5rem; }
+@media (min-width: 761px) {
+  .post .prose { grid-column: 2 / -1; }
+  .post .prose > * { max-width: 40rem; }
+  .post .prose > :is(.code, pre) { max-width: none; }
+  .post .prose > table { max-width: 46rem; }
+}
+.post figure img { max-height: 220px; }
+
+/* The tag table. Only a tag's first row has a name, the rows after it are example words. */
+.find { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 20px; }
+.find label { font-weight: 600; }
+.find input { flex: 1 1 12rem; min-width: 0; height: 52px; padding: 0 14px; border: 2px solid currentColor; border-radius: 0; background: var(--bg); color: inherit; font: 400 1.125rem var(--shell); }
+.find input::placeholder { color: var(--dim); opacity: 1; }
+.find p { flex: 1 0 100%; margin: 0 !important; }
+.post .prose table { font-size: 1.0625rem; line-height: 1.5; }
+.prose td, .prose th { border: 0; padding: 2px 0; }
+.prose td:first-child:empty + td { color: var(--dim); }
+.prose td:first-child { width: 5.5rem; min-width: 5.5rem; }
+.prose tr:has(td:first-child:not(:empty)) td { padding-top: 22px; font-weight: 600; }
+.prose td:first-child:not(:empty) { font-family: "JetBrains Mono", ui-monospace, monospace; background: radial-gradient(circle at .75rem 35px, var(--bg) 3.5px, var(--tag) 4px); color: #000; padding-left: 1.45rem; clip-path: polygon(0 28px, .6rem 20px, 4.5rem 20px, 4.5rem 50px, .6rem 50px, 0 42px); }

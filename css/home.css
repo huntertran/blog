@@ -1,0 +1,18 @@
+/* Home: each post brings its own cover, so the page changes with every post. */
+.home-head { padding: clamp(20px, 3vw, 40px) var(--gutter) clamp(24px, 3vw, 40px); }
+.home-head h1 { font-size: clamp(1.9rem, 4.6vw, 3.5rem); font-weight: 600; letter-spacing: -.035em; max-width: 18em; }
+.posts { list-style: none; margin: 0; padding: 0 var(--gutter) 72px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 52px 32px; }
+.posts a { display: block; text-decoration: none; }
+.posts img { width: 100%; }
+.posts h2 { font-size: clamp(1.25rem, 1.7vw, 1.5rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin-top: 18px; }
+.posts a:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; }
+.posts img { aspect-ratio: 1200 / 630; object-fit: cover; }
+.posts p { margin: 10px 0; max-width: 38rem; color: var(--dim); font-size: 1rem; line-height: 1.6; }
+.posts time { color: var(--dim); font-size: .9375rem; }
+.first li:first-child { grid-column: 1 / -1; }
+.first li:first-child img { aspect-ratio: 21 / 9; object-fit: cover; }
+.first li:first-child h2 { font-size: clamp(1.6rem, 3.6vw, 3rem); }
+.pages { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 0 var(--gutter) 56px; font-weight: 600; }
+.pages a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 1000px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .posts { grid-template-columns: minmax(0, 1fr); gap: 44px; } .first li:first-child img { aspect-ratio: 1200 / 630; } }

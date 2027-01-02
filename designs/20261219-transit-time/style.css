@@ -1,0 +1,55 @@
+/* Transit Time: the page is a subway line, and each section is a station. */
+:root {
+  --line1: #d5c82b;
+  --line2: #00853f;
+  --brand: var(--line1);
+  --bg: light-dark(#fff, #141414);
+  --head-bg: #000;
+  --head-ink: #fff;
+}
+.sections { border-bottom: 1px solid var(--rule); }
+.sections ol { padding-block: 20px 12px; }
+.sections li { position: relative; flex: 1 0 auto; }
+.sections li::before { content: ""; position: absolute; top: 5px; left: 0; right: 0; height: 9px; background: var(--line1); }
+.sections li:last-child { flex-grow: 0; }
+.sections li:last-child::before { right: auto; width: 10px; }
+.sections a { position: relative; padding: 26px 34px 4px 0; font-size: .9375rem; }
+.sections a::before { content: ""; position: absolute; top: 0; left: 0; width: 19px; height: 19px; border-radius: 50%; background: #fff; border: 4px solid #111; box-sizing: border-box; }
+.sections [aria-current]::before { background: #111; box-shadow: 0 0 0 3px var(--line1); }
+
+/* The same line runs down the page. */
+.project .prose { position: relative; padding-left: calc(var(--gutter) + 58px); }
+.prose::before { content: ""; position: absolute; left: calc(var(--gutter) + 5px); top: 0; bottom: 0; width: 14px; background: var(--line1); }
+.prose h2, .prose h3 { position: relative; }
+.prose h2::before { content: ""; position: absolute; left: -64px; top: .08em; width: 38px; height: 38px; border-radius: 50%; background: #fff; border: 8px solid #111; }
+.prose h3::before { content: ""; position: absolute; left: -51px; top: .32em; width: 12px; height: 12px; border-radius: 50%; background: #111; }
+@media (prefers-color-scheme: dark) {
+  .prose h2::before, .sections a::before { border-color: #141414; box-shadow: 0 0 0 2px #fff; }
+}
+
+train-estimate { display: block; max-width: 46rem !important; margin: 36px 0; padding: 24px clamp(20px, 4vw, 40px) 22px; background: #000; color: #fff; border-radius: 8px; }
+train-estimate label { font-weight: 700; font-size: 1.25rem; line-height: 1.35; }
+train-estimate output { white-space: nowrap; color: var(--line1); }
+train-estimate input { display: block; width: 100%; height: 44px; margin: 6px 0 0; accent-color: var(--line1); }
+train-estimate .track { position: relative; height: 104px; margin: 14px 44px 0; }
+train-estimate .track::before { content: ""; position: absolute; left: -44px; right: -44px; top: 34px; height: 12px; background: var(--line1); }
+train-estimate .stop { position: absolute; top: 29px; transform: translateX(-50%); font-size: .9375rem; line-height: 1.2; text-align: center; }
+train-estimate .stop i { display: block; width: 22px; height: 22px; margin: 0 auto 14px; border-radius: 50%; background: #fff; border: 5px solid #000; }
+train-estimate .train { position: absolute; top: 20px; width: 62px; height: 40px; margin-left: -31px; display: grid; place-items: center; background: var(--line1); color: #111; font-weight: 800; font-size: 1.25rem; border: 3px dashed #111; outline: 2px solid var(--line1); border-radius: 8px; transition: left .35s ease; }
+train-estimate p { margin: 0; font-size: 1.25rem; font-weight: 700; }
+train-estimate small { display: block; margin-top: 6px; font-size: .875rem; color: #bdbdbd; }
+@media (max-width: 600px) {
+  /* The line sits under the first station of the section bar, and stays clear of the screen edge. */
+  .project .prose { padding-left: calc(var(--gutter) + 32px); }
+  .prose::before { left: calc(var(--gutter) + 4.5px); width: 10px; }
+  .prose h2::before { left: -35.5px; top: .14em; width: 26px; height: 26px; border-width: 6px; }
+  .prose h3::before { left: -26.5px; width: 8px; height: 8px; top: .42em; }
+  .prose h2 { margin-top: 64px; }
+  .project .portrait img { max-height: none; }
+  .prose train-estimate { margin-left: -10px; }
+  train-estimate .track { margin-inline: 30px; height: 112px; }
+  train-estimate .track::before { left: -30px; right: -30px; }
+  train-estimate .stop { font-size: .8125rem; width: 62px; }
+  train-estimate .train { width: 46px; margin-left: -23px; }
+}
+@media (prefers-reduced-motion: reduce) { train-estimate .train { transition: none; } }

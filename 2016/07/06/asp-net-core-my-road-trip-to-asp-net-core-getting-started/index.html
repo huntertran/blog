@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ASP.NET CORE] – My road trip to ASP.NET core – Getting Started | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="This post is my personal opinion, so please don’t throw rocks at my head.">
+<link rel="canonical" href="https://huntertran.ca/2016/07/06/asp-net-core-my-road-trip-to-asp-net-core-getting-started/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[ASP.NET CORE] – My road trip to ASP.NET core – Getting Started">
+<meta property="og:description" content="This post is my personal opinion, so please don’t throw rocks at my head.">
+<meta property="og:url" content="https://huntertran.ca/2016/07/06/asp-net-core-my-road-trip-to-asp-net-core-getting-started/">
+<meta property="og:image" content="https://huntertran.ca/share/2016/07/06/asp-net-core-my-road-trip-to-asp-net-core-getting-started/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[ASP.NET CORE] – My road trip to ASP.NET core – Getting Started">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2016-07-06">
+<meta property="article:tag" content="core">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#f2b134;color:#1b1202">
+    <div class="post-title">
+      <h1>[ASP.NET CORE] – My road trip to ASP.NET core – Getting Started</h1>
+      <p><time datetime="2016-07-06">July 6, 2016</time></p>
+    </div>
+    <img src="/share/2016/07/06/asp-net-core-my-road-trip-to-asp-net-core-getting-started/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Introduction">1. Introduction</a></li><li class="level-2"><a href="#2-Documentation">2. Documentation</a></li><li class="level-2"><a href="#3-For-devs-not-on-Windows">3. For devs not on Windows</a></li><li class="level-2"><a href="#4-Hello-world">4. Hello world</a></li><li class="level-2"><a href="#5-Publishing-to-Azure">5. Publishing to Azure</a></li></ol>
+    </details>
+    <div class="prose">
+<p>This post is my personal opinion, so please don’t throw rocks at my head.</p>
+<p>Microsoft is cool again</p>
+<p>On June 27, 2016, MS released 3 hugely powerful products in a row that promise to shift the balance of power and redraw the Server map: .NET core, ASP.NET core and Entity Framework Core. All of them numbered 1.0</p>
+<p>So you ask yourself, what are they?</p>
+<!-- more -->
+<h2 id="1-Introduction" tabindex="-1">1. Introduction</h2>
+<p>Back in the day, when you wanted to build a website you had endless options:</p>
+<ul>
+<li>
+<p>Fast, simple, free: PHP, plus PHP my assmin, along with Apache Tomcat or XAMPP or whatever</p>
+</li>
+<li>
+<p>For security, Java Server Pages, guaranteed slow</p>
+</li>
+<li>
+<p>A few newly rising options like Node.js, and so on</p>
+</li>
+<li>
+<p>The last option, still ASP.NET, because it demanded:</p>
+<ul>
+<li>Running on Windows Server</li>
+<li>Writing code in .NET (C#)</li>
+<li>Few hosts supporting it (because the server costs license fees)</li>
+<li>Support for few databases (SQL Server, for instance)</li>
+</ul>
+</li>
+</ul>
+<p>With ASP.NET Core you keep the advantages — writing C#, easy debugging, a monstrous IDE — and the drawbacks are gone (it runs on Mac, Win, Linux, Docker, free to use, open source, blah blah blah)</p>
+<h2 id="2-Documentation" tabindex="-1">2. Documentation</h2>
+<p>Back in the day, to learn ASP.NET you had quite a few options, each with a drawback. One had too little information, one cost money, one was sloppy, and most of it was scattered around out there.</p>
+<p>Now all the documentation is gathered in one place:</p>
+<ul>
+<li>General documentation for all products: <a href="https://docs.microsoft.com/en-us/">https://docs.microsoft.com/en-us/</a></li>
+<li>Documentation for ASP.NET: <a href="https://docs.asp.net/en/latest/">https://docs.asp.net/en/latest/</a></li>
+</ul>
+<h2 id="3-For-devs-not-on-Windows" tabindex="-1">3. For devs not on Windows</h2>
+<p>ASP.NET core can be written in all sorts of things like Sublime, Visual Studio Code, or your editor of choice.</p>
+<h2 id="4-Hello-world" tabindex="-1">4. Hello world</h2>
+<p>Start visual studio &gt; New Project &gt; pick ASP.NET Core Web Application (.NET Core)</p>
+<figure class="landscape"><img src="/images/flickr/7352/28088746726_3720e218f0_o.png" alt="" width="941" height="653" loading="lazy"><figcaption></figcaption></figure>
+<p>After hitting OK, pick Empty &gt; uncheck Host in the cloud (for now let’s just test locally) &gt; OK</p>
+<figure class="landscape"><img src="/images/flickr/7379/28122930625_bc23f52a5b_o.png" alt="" width="786" height="613" loading="lazy"><figcaption></figcaption></figure>
+<p>After you hit OK, Visual Studio starts creating the project. Once the project is created, it starts restoring the NuGet Packages.</p>
+<p>The nice thing about ASP.NET Core is that it no longer rests on one fixed library like the old ASP.NET versions — it rests entirely on Nuget Packages.</p>
+<figure class="landscape"><img src="/images/flickr/7431/28088835376_acf5813b9c_o.png" alt="" width="648" height="300" loading="lazy"><figcaption></figcaption></figure>
+<p>Finally, hit the button to run it and see the result</p>
+<figure class="landscape"><img src="/images/flickr/7336/27843235500_3a0cfbc3af_o.png" alt="" width="504" height="296" loading="lazy"><figcaption></figcaption></figure>
+<figure class="landscape"><img src="/images/flickr/7574/28045741121_29641faf2f_o.png" alt="" width="529" height="240" loading="lazy"><figcaption></figcaption></figure>
+<h2 id="5-Publishing-to-Azure" tabindex="-1">5. Publishing to Azure</h2>
+<p>Right click the Web Application &gt; Publish</p>
+<figure class="landscape"><img src="/images/flickr/7442/27508633903_a7451490d9_o.png" alt="" width="853" height="576" loading="lazy"><figcaption></figcaption></figure>
+<p>Pick Azure as the Publish target</p>
+<figure class="landscape"><img src="/images/flickr/7328/28123967115_9334fb7a48_o.png" alt="" width="706" height="558" loading="lazy"><figcaption></figcaption></figure>
+<p>If you want a Resource Group of your own, create a new one</p>
+<figure class="landscape"><img src="/images/flickr/7389/28089848636_3a27dcdc72_o.png" alt="" width="800" height="600" loading="lazy"><figcaption></figcaption></figure>
+<p>Remember to pick the settings you need</p>
+<figure class="landscape"><img src="/images/flickr/7350/27509151714_dcde6a8641_o.png" alt="" width="800" height="600" loading="lazy"><figcaption></figcaption></figure>
+<p>The free App Service Plan is fine</p>
+<figure class="portrait"><img src="/images/flickr/7342/28021061142_26fe033b23_o.png" alt="" width="480" height="540" loading="lazy"><figcaption></figcaption></figure>
+<p>Once you reach this screen, just hit publish</p>
+<figure class="landscape"><img src="/images/flickr/7379/28021077182_9ced5d2930_o.png" alt="" width="706" height="558" loading="lazy"><figcaption></figcaption></figure>
+<p>Admire the result</p>
+<figure class="landscape"><img src="/images/flickr/7321/27509194014_95f55d6dbd_o.png" alt="" width="458" height="209" loading="lazy"><figcaption></figcaption></figure>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/ASP-NET/">CSharp / ASP.NET</a> <a href="/tags/core/">#core</a> </p>
+  <nav aria-label="More posts"><a href="/2016/03/23/896ee3ee6c6ca8ca682b74cc17b88126/">Older<b lang="en">Alexandre Carvalho - 2016-03-24 08:34:27</b></a><a href="/2016/07/11/c-string-performance-tips-and-tricks/">Newer<b lang="en">C# string performance – Tips and Tricks</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2016/07/06/asp-net-core-my-road-trip-to-asp-net-core-getting-started/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

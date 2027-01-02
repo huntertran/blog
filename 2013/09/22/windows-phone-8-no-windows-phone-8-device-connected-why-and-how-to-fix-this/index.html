@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Windows Phone 8] No Windows Phone 8 Device connected – Why and How to fix this? | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="A lot of Windows Phone features require a real device to test (NFC, Pinch Zoom). Or, in the end, we simply need a real device to see how the app behaves.">
+<link rel="canonical" href="https://huntertran.ca/2013/09/22/windows-phone-8-no-windows-phone-8-device-connected-why-and-how-to-fix-this/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Windows Phone 8] No Windows Phone 8 Device connected – Why and How to fix this?">
+<meta property="og:description" content="A lot of Windows Phone features require a real device to test (NFC, Pinch Zoom). Or, in the end, we simply need a real device to see how the app behaves.">
+<meta property="og:url" content="https://huntertran.ca/2013/09/22/windows-phone-8-no-windows-phone-8-device-connected-why-and-how-to-fix-this/">
+<meta property="og:image" content="https://huntertran.ca/share/2013/09/22/windows-phone-8-no-windows-phone-8-device-connected-why-and-how-to-fix-this/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Windows Phone 8] No Windows Phone 8 Device connected – Why and How to fix this?">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2013-09-22">
+<meta property="article:tag" content="deploy">
+<meta property="article:tag" content="no device">
+<meta property="article:tag" content="windows phone">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>[Windows Phone 8] No Windows Phone 8 Device connected – Why and How to fix this?</h1>
+      <p><time datetime="2013-09-22">September 22, 2013</time></p>
+    </div>
+    <img src="/share/2013/09/22/windows-phone-8-no-windows-phone-8-device-connected-why-and-how-to-fix-this/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Causes">1. Causes</a></li><li class="level-2"><a href="#2-Symptoms">2. Symptoms</a></li><li class="level-2"><a href="#3-The-fix">3. The fix</a></li></ol>
+    </details>
+    <div class="prose">
+<p>A lot of Windows Phone features require a real device to test (NFC, Pinch Zoom). Or, in the end, we simply need a real device to see how the app behaves.</p>
+<p>Plug the phone into the USB port, pick Device in Visual Studio. Hit run. But:</p>
+<figure class=""><img src="http://www.f5debug.net/image.axd?picture=image_620.png" alt="bug" loading="lazy"><figcaption>bug</figcaption></figure>
+<!-- more -->
+<p>It is clearly connected. Let’s check again in Device Manager:</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3711/9867408893_b658aee6fb_o.png" alt="lumia" loading="lazy"><figcaption>lumia</figcaption></figure>
+<p>All normal. So what is causing this?</p>
+<h2 id="1-Causes" tabindex="-1">1. Causes</h2>
+<ol>
+<li><strong>Wrong date and time:</strong> the date and time on your phone is way off compared to the date and time on your computer</li>
+<li><strong>Connections not turned on:</strong> this usually happens with a device that has not been dev unlocked yet. When unlocking, the phone has to turn on the connections it has (Wifi / 3G or both) so it can request the unlock from Microsoft’s side. If those connections are off, it can’t connect and of course can’t unlock.</li>
+<li><strong>Running Windows 8 on a somewhat old laptop or desktop:</strong> these laptops use the Intel Chipset 6 Series, which currently has compatibility problems with Windows 8 and later. These chipsets drive the USB connections. The machines that break most often are the ones that have both a native USB 3.0 port and an older USB 2.0 port</li>
+<li><strong>Broken USB cable:</strong> if something inside the USB cable is cut, the connection usually goes dead silent with nothing happening at all. Otherwise, the cable may be picking up interference</li>
+</ol>
+<h2 id="2-Symptoms" tabindex="-1">2. Symptoms</h2>
+<p>Everything looks normal. You can see the photo, music and video folders on the phone. You can sync, copy more files over, but you absolutely cannot deploy a XAP file to it</p>
+<h2 id="3-The-fix" tabindex="-1">3. The fix</h2>
+<ol>
+<li>Set the date and time again so it matches the computer. Your computer should have automatic time updates turned on so its time is accurate</li>
+<li>Turn the connections on</li>
+<li>Disable/Enable the faulty Intel Chipset 6 drivers. It will go back to working normally.</li>
+</ol>
+<p>After doing the steps above, go into Device Manager again and uninstall the drivers related to your phone (Portable Devices and Universal Serial Bus devices). The point of this step is to remove the broken Registry Keys. Otherwise your machine will never be able to Deploy, no matter what else you try, because it will not overwrite those Registry Keys</p>
+<ol>
+<li>Then switch to a USB 2.0 port (to guard against the Legacy feature on USB 3.0 not working)</li>
+<li>Plug the phone in and wait for it to install the driver</li>
+<li>Try your luck again</li>
+</ol>
+<p>I tried it, and it worked. How about you?</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-Phone/">CSharp / Windows Phone</a> <a href="/tags/deploy/">#deploy</a> <a href="/tags/no-device/">#no device</a> <a href="/tags/windows-phone/">#windows phone</a> </p>
+  <nav aria-label="More posts"><a href="/2013/09/18/windows-phone-input-scope/">Older<b lang="en">[Windows Phone] Input Scope</b></a><a href="/2013/09/26/windows-phone-simulate-the-hard-key-on-emulator/">Newer<b lang="en">[Windows Phone] Simulate the hard key on Emulator</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2013/09/22/windows-phone-8-no-windows-phone-8-device-connected-why-and-how-to-fix-this/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

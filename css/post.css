@@ -1,0 +1,65 @@
+/* Default post: header art drawn for the subject, then an easy column to read. */
+.post { --bg: light-dark(#fff, #151515); --ink: light-dark(#191919, #e9e9e9); }
+.post-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: min(52vh, 460px); }
+.post-title { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(24px, 4vw, 56px) 40px clamp(24px, 3vw, 40px) var(--gutter); }
+.post-title h1 { font-size: clamp(1.9rem, 3.9vw, 3.5rem); font-weight: 600; letter-spacing: -.03em; }
+.post-title p { margin: 0; }
+.post-head img { width: 100%; height: 100%; min-height: 0; object-fit: cover; position: relative; }
+/* A cover from a share.js has text in it, so never crop it. */
+.post-head.whole img { height: auto; aspect-ratio: 1200 / 630; align-self: end; }
+.post-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40rem) minmax(0, 1fr); column-gap: 48px; padding: clamp(32px, 5vw, 64px) var(--gutter) 16px; }
+.post .prose { grid-column: 2; }
+.page { max-width: calc(44rem + 2 * var(--gutter)); margin: 0 auto; padding: clamp(24px, 4vw, 56px) var(--gutter) 64px; }
+.page h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 600; letter-spacing: -.03em; margin-bottom: 32px; }
+
+.post .prose { font-size: 1.125rem; line-height: 1.7; }
+.post .prose > :first-child { margin-top: 0; }
+.post .prose p, .post .prose ul, .post .prose ol { margin: 0 0 1.2em; }
+.post .prose li { margin-block: .35em; }
+.post .prose h2 { font-size: 1.875rem; font-weight: 600; letter-spacing: -.02em; margin: 2.2em 0 .7em; }
+.post .prose h3 { font-size: 1.4375rem; font-weight: 600; margin: 2em 0 .6em; }
+.post .prose h4, .post .prose h5, .post .prose h6 { font-size: 1.125rem; font-weight: 600; margin: 1.8em 0 .5em; }
+.post .prose blockquote { margin: 1.8em 0; padding: 18px 24px; background: light-dark(#f1f1f1, #242424); }
+.post .prose blockquote > :first-child { margin-top: 0; }
+.post .prose blockquote > :last-child { margin-bottom: 0; }
+.post .prose figure { margin: 2em 0; }
+.post figure img { max-height: 82vh; width: auto; }
+.post figcaption { margin-top: 10px; font-size: .9375rem; line-height: 1.45; color: var(--dim); }
+.post figcaption:empty { display: none; }
+.post .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2.4em 0; }
+.post .code, .post .prose > pre { margin: 1.6em 0; }
+.post .prose pre { background: light-dark(#141414, #000); color: #f4f4f4; padding: 24px; font-size: .9375rem; line-height: 1.65; }
+.post .code pre { padding-top: 48px; }
+
+.contents { font-size: .9375rem; line-height: 1.4; }
+.contents summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.contents summary::before { content: "+"; width: 1.2em; }
+.contents[open] summary::before { content: "–"; }
+.contents ol { list-style: none; margin: 0; padding: 0; }
+.contents a { display: block; padding: 6px 0; color: var(--dim); text-decoration: none; }
+.contents a:hover { text-decoration: underline; }
+.contents .level-3 { padding-left: 16px; }
+.contents [aria-current] { color: var(--ink); font-weight: 600; }
+@media (min-width: 1151px) {
+  .contents { grid-column: 1; grid-row: 1; justify-self: end; width: min(15rem, 100%); }
+  .contents::details-content { content-visibility: visible; display: block; height: auto; }
+  .contents summary { display: none; }
+  .contents ol { position: sticky; top: 32px; max-height: calc(100vh - 64px); overflow-y: auto; }
+  /* The list must be able to stick past the end of the short details box. */
+  .contents, .contents::details-content { height: 100%; }
+}
+@media (max-width: 1150px) {
+  .post-body { grid-template-columns: minmax(0, 1fr) minmax(0, 40rem) minmax(0, 1fr); column-gap: 0; }
+  .contents { grid-column: 2; margin-bottom: 24px; border-block: 1px solid var(--rule); padding-block: 4px; }
+  .post .prose { grid-row: 2; }
+}
+@media (max-width: 760px) {
+  .post-head { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .post-head img { order: -1; height: 42vw; }
+  .post-title { padding: 24px var(--gutter); gap: 20px; }
+  .post-body { grid-template-columns: minmax(0, 1fr); }
+  .contents, .post .prose { grid-column: 1; }
+  .post .prose { font-size: 1.0625rem; }
+  .post .code, .post .prose > pre { margin-inline: calc(-1 * var(--gutter)); }
+  .post .prose pre { font-size: .8125rem; padding-inline: var(--gutter); }
+}

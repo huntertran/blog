@@ -1,0 +1,28 @@
+/* Tutorial: code is the main content, so it gets the width and the contrast. */
+.tutorial {
+  --text: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --bg: light-dark(#fff, #0b0b0b);
+  --ink: light-dark(#000, #f2f2f2);
+  --code-bg: light-dark(#000, #1a1a1a);
+}
+.tutorial-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; padding: clamp(20px, 3vw, 44px) var(--gutter) clamp(20px, 2.5vw, 34px); }
+.tutorial h1 { font-size: clamp(2.6rem, 8.2vw, 7rem); font-weight: 800; font-stretch: 125%; letter-spacing: -.04em; line-height: .95; }
+.tutorial-head p { margin: 0; font-size: .9375rem; line-height: 1.5; }
+.tutorial .prose { padding: clamp(32px, 5vw, 72px) var(--gutter) 24px; max-width: 1360px; }
+.tutorial .prose > * { max-width: 40rem; }
+.tutorial .prose p { font-size: 1.1875rem; line-height: 1.6; margin: 0 0 1.1em; }
+.tutorial .prose h2 { font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 800; font-stretch: 115%; letter-spacing: -.025em; margin: 1.9em 0 .6em; }
+
+.tutorial .prose h3 { font-size: clamp(1.375rem, 2.2vw, 1.75rem); font-weight: 750; font-stretch: 110%; letter-spacing: -.015em; margin: 1.8em 0 .6em; }
+.tutorial .prose blockquote { margin: 1.8em 0; padding: 20px 24px; background: light-dark(#f0f0f0, #222); }
+.tutorial .prose blockquote > :last-child { margin-bottom: 0; }
+.tutorial .prose table { max-width: 100%; margin: 28px 0 36px; font-size: 1.0625rem; line-height: 1.5; }
+
+.tutorial .comments, .tutorial .post-end { max-width: 1360px; margin: 0; }
+
+.tutorial .prose > .code, .tutorial .prose > pre { max-width: 100%; margin: 28px 0 36px; }
+.tutorial pre[class*=language-] { background: var(--code-bg); color: #fff; padding: 30px clamp(18px, 3vw, 40px); font: 400 clamp(.8125rem, 1.25vw, 1rem)/1.7 "JetBrains Mono", ui-monospace, monospace; }
+@media (max-width: 700px) {
+  .tutorial .prose > .code, .tutorial .prose > pre { margin-inline: calc(-1 * var(--gutter)); max-width: none; }
+  .tutorial pre[class*=language-] { padding-top: 52px; }
+}

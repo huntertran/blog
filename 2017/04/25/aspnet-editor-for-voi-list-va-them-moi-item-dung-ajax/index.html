@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ASPNET] Editor for với List và thêm mới item dùng AJAX | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Imagine you have a list of items in your ViewModel">
+<link rel="canonical" href="https://huntertran.ca/2017/04/25/aspnet-editor-for-voi-list-va-them-moi-item-dung-ajax/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[ASPNET] Editor for với List và thêm mới item dùng AJAX">
+<meta property="og:description" content="Imagine you have a list of items in your ViewModel">
+<meta property="og:url" content="https://huntertran.ca/2017/04/25/aspnet-editor-for-voi-list-va-them-moi-item-dung-ajax/">
+<meta property="og:image" content="https://huntertran.ca/share/2017/04/25/aspnet-editor-for-voi-list-va-them-moi-item-dung-ajax/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[ASPNET] Editor for với List và thêm mới item dùng AJAX">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2017-04-25">
+<meta property="article:tag" content="ajax">
+<meta property="article:tag" content="editorfor">
+<meta property="article:tag" content="editorformany">
+<meta property="article:tag" content="list">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#f2b134;color:#1b1202">
+    <div class="post-title">
+      <h1>[ASPNET] Editor for với List và thêm mới item dùng AJAX</h1>
+      <p><time datetime="2017-04-25">April 25, 2017</time></p>
+    </div>
+    <img src="/share/2017/04/25/aspnet-editor-for-voi-list-va-them-moi-item-dung-ajax/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-EditorFor-Control">1. EditorFor Control</a></li><li class="level-2"><a href="#2-Class">2. Class</a></li><li class="level-3"><a href="#2-1-C-code">2.1. C# code</a></li><li class="level-3"><a href="#2-2-JavaScript-Code">2.2. JavaScript Code</a></li><li class="level-2"><a href="#3-How-to-use-it">3. How to use it</a></li><li class="level-3"><a href="#3-1-Preparing-the-model">3.1. Preparing the model</a></li><li class="level-3"><a href="#3-2-Razor-code">3.2. Razor code</a></li><li class="level-2"><a href="#4-The-result">4. The result</a></li><li class="level-2"><a href="#5-How-it-works">5. How it works</a></li><li class="level-3"><a href="#5-1-The-steps">5.1. The steps</a></li><li class="level-3"><a href="#5-2-Why-do-we-need-the-Index">5.2. Why do we need the Index</a></li></ol>
+    </details>
+    <div class="prose">
+<p>Imagine you have a list of items in your ViewModel</p>
+<p>What if you want to let the user add a new item, or edit any item in the list?</p>
+<p>After reading this post you’ll know how</p>
+<!-- more -->
+<!-- TOC -->
+<!-- /TOC -->
+<h2 id="1-EditorFor-Control" tabindex="-1">1. EditorFor Control</h2>
+<p><a id="markdown-editorfor-control" name="editorfor-control"></a></p>
+<p>In <a href="https://huntertran.ca/2017/04/20/asp-net-mo-rong-editorfor/">the previous post</a> you learned how to use the EditorFor and EditorForModel controls.</p>
+<p>One limitation of those two is that they don’t create inputs for your custom classes</p>
+<p>And for a list of items, even less so.</p>
+<p>Displaying a list is easy — one for (or foreach) loop and you’re done</p>
+<p>But an “Editor” for a whole list isn’t supported, so you have to build it yourself</p>
+<p>Starting from an interesting post by Matt Lunn <a href="https://www.mattlunn.me.uk/blog/2014/08/how-to-dynamically-via-ajax-add-new-items-to-a-bound-list-model-in-asp-mvc-net/">here</a>, we’ll change it a little to make it easier to use and better suited to our needs</p>
+<h2 id="2-Class" tabindex="-1">2. Class</h2>
+<p><a id="markdown-class" name="class"></a></p>
+<h3 id="2-1-C-code" tabindex="-1">2.1. C# code</h3>
+<p><a id="markdown-c%23-code" name="c%23-code"></a></p>
+<pre class="language-cs"><code class="language-cs"><span class="token keyword">namespace</span> <span class="token namespace">Yournamespace<span class="token punctuation">.</span>Utilities</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">using</span> <span class="token namespace">System</span><span class="token punctuation">;</span>
+    <span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Collections<span class="token punctuation">.</span>Generic</span><span class="token punctuation">;</span>
+    <span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Linq</span><span class="token punctuation">;</span>
+    <span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Linq<span class="token punctuation">.</span>Expressions</span><span class="token punctuation">;</span>
+    <span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Text</span><span class="token punctuation">;</span>
+    <span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Web<span class="token punctuation">.</span>Mvc</span><span class="token punctuation">;</span>
+    <span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Web<span class="token punctuation">.</span>Mvc<span class="token punctuation">.</span>Html</span><span class="token punctuation">;</span>
+ 
+    <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token keyword">class</span> <span class="token class-name">HtmlHelperExtensions</span>
+    <span class="token punctuation">{</span>
+        <span class="token comment">/// &lt;summary></span>
+        <span class="token comment">/// Generate appropriate control for a list of data</span>
+        <span class="token comment">/// &lt;/summary></span>
+        <span class="token comment">/// &lt;typeparam name="TModel">The Model contain the list&lt;/typeparam></span>
+        <span class="token comment">/// &lt;typeparam name="TValue">The Model of list of items&lt;/typeparam></span>
+        <span class="token comment">/// &lt;param name="html">&lt;/param></span>
+        <span class="token comment">/// &lt;param name="propertyExpression">Which property&lt;/param></span>
+        <span class="token comment">/// &lt;param name="indexResolverExpression">Select the property to be the index&lt;/param></span>
+        <span class="token comment">/// &lt;param name="isIncludeNewItem">Set to true to include a default new item&lt;/param></span>
+        <span class="token comment">/// &lt;param name="includeIndexField">Set to true to include Index in values sent to server&lt;/param></span>
+        <span class="token comment">/// &lt;returns>HTML codes of editorfor a list of items&lt;/returns></span>
+        <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name">MvcHtmlString</span> <span class="token generic-method"><span class="token function">EditorForMany</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>TModel<span class="token punctuation">,</span> TValue<span class="token punctuation">></span></span></span><span class="token punctuation">(</span>
+            <span class="token keyword">this</span> <span class="token class-name">HtmlHelper<span class="token punctuation">&lt;</span>TModel<span class="token punctuation">></span></span> html<span class="token punctuation">,</span>
+            <span class="token class-name">Expression<span class="token punctuation">&lt;</span>Func<span class="token punctuation">&lt;</span>TModel<span class="token punctuation">,</span> IEnumerable<span class="token punctuation">&lt;</span>TValue<span class="token punctuation">></span><span class="token punctuation">></span><span class="token punctuation">></span></span> propertyExpression<span class="token punctuation">,</span>
+            <span class="token class-name">Expression<span class="token punctuation">&lt;</span>Func<span class="token punctuation">&lt;</span>TValue<span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">></span><span class="token punctuation">></span></span> indexResolverExpression <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">,</span>
+            <span class="token class-name"><span class="token keyword">bool</span></span> isIncludeNewItem <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">,</span>
+            <span class="token class-name"><span class="token keyword">bool</span></span> includeIndexField <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">)</span>
+            <span class="token keyword">where</span> <span class="token class-name">TModel</span> 
+                <span class="token punctuation">:</span> <span class="token type-list"><span class="token keyword">class</span></span> <span class="token keyword">where</span> <span class="token class-name">TValue</span> 
+                <span class="token punctuation">:</span> <span class="token type-list"><span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span></span>
+        <span class="token punctuation">{</span>
+            <span class="token class-name"><span class="token keyword">var</span></span> items <span class="token operator">=</span> propertyExpression<span class="token punctuation">.</span><span class="token function">Compile</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">(</span>html<span class="token punctuation">.</span>ViewData<span class="token punctuation">.</span>Model<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token class-name"><span class="token keyword">var</span></span> htmlBuilder <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">StringBuilder</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token class-name"><span class="token keyword">var</span></span> htmlFieldName <span class="token operator">=</span> ExpressionHelper<span class="token punctuation">.</span><span class="token function">GetExpressionText</span><span class="token punctuation">(</span>propertyExpression<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token class-name"><span class="token keyword">var</span></span> htmlFieldNameWithPrefix <span class="token operator">=</span> html<span class="token punctuation">.</span>ViewData<span class="token punctuation">.</span>TemplateInfo<span class="token punctuation">.</span><span class="token function">GetFullHtmlFieldName</span><span class="token punctuation">(</span>htmlFieldName<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token class-name"><span class="token keyword">var</span></span> indexResolver <span class="token operator">=</span> <span class="token function">GetIndexResolver</span><span class="token punctuation">(</span>indexResolverExpression<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            items <span class="token operator">=</span> <span class="token function">AddDefaultNewItem</span><span class="token punctuation">(</span>isIncludeNewItem<span class="token punctuation">,</span> items<span class="token punctuation">)</span><span class="token punctuation">;</span>
+ 
+            <span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">var</span></span> item <span class="token keyword">in</span> items<span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                <span class="token class-name"><span class="token keyword">var</span></span> dummy <span class="token operator">=</span> <span class="token keyword">new</span>
+                <span class="token punctuation">{</span>
+                    Item <span class="token operator">=</span> item
+                <span class="token punctuation">}</span><span class="token punctuation">;</span>
+ 
+                <span class="token class-name"><span class="token keyword">var</span></span> guid <span class="token operator">=</span> <span class="token function">indexResolver</span><span class="token punctuation">(</span>item<span class="token punctuation">)</span><span class="token punctuation">;</span>
+ 
+                <span class="token class-name"><span class="token keyword">var</span></span> memberExp <span class="token operator">=</span> Expression<span class="token punctuation">.</span><span class="token function">MakeMemberAccess</span><span class="token punctuation">(</span>
+                    Expression<span class="token punctuation">.</span><span class="token function">Constant</span><span class="token punctuation">(</span>dummy<span class="token punctuation">)</span><span class="token punctuation">,</span>
+                    dummy<span class="token punctuation">.</span><span class="token function">GetType</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">GetProperty</span><span class="token punctuation">(</span><span class="token string">"Item"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+ 
+                <span class="token class-name"><span class="token keyword">var</span></span> singleItemExp <span class="token operator">=</span> Expression<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">Lambda</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>Func<span class="token punctuation">&lt;</span>TModel<span class="token punctuation">,</span> TValue<span class="token punctuation">></span><span class="token punctuation">></span></span></span><span class="token punctuation">(</span>memberExp<span class="token punctuation">,</span> propertyExpression<span class="token punctuation">.</span>Parameters<span class="token punctuation">)</span><span class="token punctuation">;</span>
+ 
+                guid <span class="token operator">=</span> <span class="token keyword">string</span><span class="token punctuation">.</span><span class="token function">IsNullOrEmpty</span><span class="token punctuation">(</span>guid<span class="token punctuation">)</span> <span class="token punctuation">?</span> Guid<span class="token punctuation">.</span><span class="token function">NewGuid</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">ToString</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">:</span> html<span class="token punctuation">.</span><span class="token function">AttributeEncode</span><span class="token punctuation">(</span>guid<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token function">BuildHtmlString</span><span class="token punctuation">(</span>html<span class="token punctuation">,</span> indexResolverExpression<span class="token punctuation">,</span> includeIndexField<span class="token punctuation">,</span> htmlBuilder<span class="token punctuation">,</span> htmlFieldName<span class="token punctuation">,</span> htmlFieldNameWithPrefix<span class="token punctuation">,</span> guid<span class="token punctuation">,</span> singleItemExp<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+ 
+            <span class="token keyword">return</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">MvcHtmlString</span><span class="token punctuation">(</span>htmlBuilder<span class="token punctuation">.</span><span class="token function">ToString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+ 
+        <span class="token keyword">private</span> <span class="token keyword">static</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token generic-method"><span class="token function">BuildHtmlString</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>TModel<span class="token punctuation">,</span> TValue<span class="token punctuation">></span></span></span><span class="token punctuation">(</span>
+            <span class="token class-name">HtmlHelper<span class="token punctuation">&lt;</span>TModel<span class="token punctuation">></span></span> html<span class="token punctuation">,</span>
+            <span class="token class-name">Expression<span class="token punctuation">&lt;</span>Func<span class="token punctuation">&lt;</span>TValue<span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">></span><span class="token punctuation">></span></span> indexResolverExpression<span class="token punctuation">,</span>
+            <span class="token class-name"><span class="token keyword">bool</span></span> includeIndexField<span class="token punctuation">,</span>
+            <span class="token class-name">StringBuilder</span> htmlBuilder<span class="token punctuation">,</span>
+            <span class="token class-name"><span class="token keyword">string</span></span> htmlFieldName<span class="token punctuation">,</span>
+            <span class="token class-name"><span class="token keyword">string</span></span> htmlFieldNameWithPrefix<span class="token punctuation">,</span>
+            <span class="token class-name"><span class="token keyword">string</span></span> guid<span class="token punctuation">,</span>
+            <span class="token class-name">Expression<span class="token punctuation">&lt;</span>Func<span class="token punctuation">&lt;</span>TModel<span class="token punctuation">,</span> TValue<span class="token punctuation">></span><span class="token punctuation">></span></span> singleItemExp<span class="token punctuation">)</span>
+            <span class="token keyword">where</span> <span class="token class-name">TModel</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token keyword">class</span></span>
+            <span class="token keyword">where</span> <span class="token class-name">TValue</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span></span>
+        <span class="token punctuation">{</span>
+            htmlBuilder<span class="token punctuation">.</span><span class="token function">Append</span><span class="token punctuation">(</span><span class="token string">@"&lt;div>"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+ 
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>includeIndexField<span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                htmlBuilder<span class="token punctuation">.</span><span class="token function">Append</span><span class="token punctuation">(</span><span class="token function">_EditorForManyIndexField</span><span class="token punctuation">(</span>htmlFieldNameWithPrefix<span class="token punctuation">,</span> guid<span class="token punctuation">,</span> indexResolverExpression<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+ 
+            htmlBuilder<span class="token punctuation">.</span><span class="token function">Append</span><span class="token punctuation">(</span>html<span class="token punctuation">.</span><span class="token function">EditorFor</span><span class="token punctuation">(</span>singleItemExp<span class="token punctuation">,</span> <span class="token keyword">null</span><span class="token punctuation">,</span> <span class="token interpolation-string"><span class="token string">$"</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">htmlFieldName</span><span class="token punctuation">}</span></span><span class="token string">[</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">guid</span><span class="token punctuation">}</span></span><span class="token string">]"</span></span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+ 
+            htmlBuilder<span class="token punctuation">.</span><span class="token function">Append</span><span class="token punctuation">(</span><span class="token string">@"&lt;/div>"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+ 
+        <span class="token keyword">private</span> <span class="token keyword">static</span> <span class="token return-type class-name">IEnumerable<span class="token punctuation">&lt;</span>TValue<span class="token punctuation">></span></span> <span class="token generic-method"><span class="token function">AddDefaultNewItem</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>TValue<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">bool</span></span> isIncludeNewItem<span class="token punctuation">,</span> <span class="token class-name">IEnumerable<span class="token punctuation">&lt;</span>TValue<span class="token punctuation">></span></span> items<span class="token punctuation">)</span> <span class="token keyword">where</span> <span class="token class-name">TValue</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span></span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>isIncludeNewItem<span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                items <span class="token operator">=</span> items<span class="token punctuation">.</span><span class="token function">Concat</span><span class="token punctuation">(</span><span class="token keyword">new</span><span class="token punctuation">[</span><span class="token punctuation">]</span>
+                <span class="token punctuation">{</span>
+                    <span class="token keyword">new</span> <span class="token constructor-invocation class-name">TValue</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+                <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+ 
+            <span class="token keyword">return</span> items<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+ 
+        <span class="token keyword">private</span> <span class="token keyword">static</span> <span class="token return-type class-name">Func<span class="token punctuation">&lt;</span>TValue<span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">></span></span> <span class="token generic-method"><span class="token function">GetIndexResolver</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>TValue<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token class-name">Expression<span class="token punctuation">&lt;</span>Func<span class="token punctuation">&lt;</span>TValue<span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">></span><span class="token punctuation">></span></span> indexResolverExpression<span class="token punctuation">)</span> <span class="token keyword">where</span> <span class="token class-name">TValue</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span></span>
+        <span class="token punctuation">{</span>
+            <span class="token class-name">Func<span class="token punctuation">&lt;</span>TValue<span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">></span></span> indexResolver<span class="token punctuation">;</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>indexResolverExpression <span class="token operator">==</span> <span class="token keyword">null</span><span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                indexResolver <span class="token operator">=</span> x <span class="token operator">=></span> <span class="token keyword">null</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+            <span class="token keyword">else</span>
+            <span class="token punctuation">{</span>
+                indexResolver <span class="token operator">=</span> indexResolverExpression<span class="token punctuation">.</span><span class="token function">Compile</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+ 
+            <span class="token keyword">return</span> indexResolver<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+ 
+        <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name">MvcHtmlString</span> <span class="token generic-method"><span class="token function">EditorForManyIndexField</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>TModel<span class="token punctuation">></span></span></span><span class="token punctuation">(</span>
+            <span class="token keyword">this</span> <span class="token class-name">HtmlHelper<span class="token punctuation">&lt;</span>TModel<span class="token punctuation">></span></span> html<span class="token punctuation">,</span>
+            <span class="token class-name">Expression<span class="token punctuation">&lt;</span>Func<span class="token punctuation">&lt;</span>TModel<span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">></span><span class="token punctuation">></span></span> indexResolverExpression <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token class-name"><span class="token keyword">var</span></span> htmlPrefix <span class="token operator">=</span> html<span class="token punctuation">.</span>ViewData<span class="token punctuation">.</span>TemplateInfo<span class="token punctuation">.</span>HtmlFieldPrefix<span class="token punctuation">;</span>
+            <span class="token class-name"><span class="token keyword">var</span></span> first <span class="token operator">=</span> htmlPrefix<span class="token punctuation">.</span><span class="token function">LastIndexOf</span><span class="token punctuation">(</span><span class="token char">'['</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token class-name"><span class="token keyword">var</span></span> last <span class="token operator">=</span> htmlPrefix<span class="token punctuation">.</span><span class="token function">IndexOf</span><span class="token punctuation">(</span><span class="token char">']'</span><span class="token punctuation">,</span> first <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+ 
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>first <span class="token operator">==</span> <span class="token operator">-</span><span class="token number">1</span> <span class="token operator">||</span> last <span class="token operator">==</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">InvalidOperationException</span><span class="token punctuation">(</span><span class="token string">"EditorForManyIndexField called when not in a EditorForMany context"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+ 
+            <span class="token class-name"><span class="token keyword">var</span></span> htmlFieldNameWithPrefix <span class="token operator">=</span> htmlPrefix<span class="token punctuation">.</span><span class="token function">Substring</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> first<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token class-name"><span class="token keyword">var</span></span> guid <span class="token operator">=</span> htmlPrefix<span class="token punctuation">.</span><span class="token function">Substring</span><span class="token punctuation">(</span>first <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">,</span> last <span class="token operator">-</span> first <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+ 
+            <span class="token keyword">return</span> <span class="token function">_EditorForManyIndexField</span><span class="token punctuation">(</span>htmlFieldNameWithPrefix<span class="token punctuation">,</span> guid<span class="token punctuation">,</span> indexResolverExpression<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+ 
+        <span class="token keyword">private</span> <span class="token keyword">static</span> <span class="token return-type class-name">MvcHtmlString</span> <span class="token generic-method"><span class="token function">_EditorForManyIndexField</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>TModel<span class="token punctuation">></span></span></span><span class="token punctuation">(</span>
+            <span class="token class-name"><span class="token keyword">string</span></span> htmlFieldNameWithPrefix<span class="token punctuation">,</span>
+            <span class="token class-name"><span class="token keyword">string</span></span> guid<span class="token punctuation">,</span>
+            <span class="token class-name">Expression<span class="token punctuation">&lt;</span>Func<span class="token punctuation">&lt;</span>TModel<span class="token punctuation">,</span> <span class="token keyword">string</span><span class="token punctuation">></span><span class="token punctuation">></span></span> indexResolverExpression<span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token class-name"><span class="token keyword">var</span></span> htmlBuilder <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">StringBuilder</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            htmlBuilder<span class="token punctuation">.</span><span class="token function">AppendFormat</span><span class="token punctuation">(</span>
+                <span class="token string">@"&lt;input type=""hidden"" name=""{0}.Index"" value=""{1}"" />"</span><span class="token punctuation">,</span>
+                htmlFieldNameWithPrefix<span class="token punctuation">,</span>
+                guid<span class="token punctuation">)</span><span class="token punctuation">;</span>
+ 
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>indexResolverExpression <span class="token operator">!=</span> <span class="token keyword">null</span><span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                htmlBuilder<span class="token punctuation">.</span><span class="token function">AppendFormat</span><span class="token punctuation">(</span>
+                    <span class="token string">@"&lt;input type=""hidden"" name=""{0}[{1}].{2}"" value=""{1}"" />"</span><span class="token punctuation">,</span>
+                    htmlFieldNameWithPrefix<span class="token punctuation">,</span>
+                    guid<span class="token punctuation">,</span>
+                    ExpressionHelper<span class="token punctuation">.</span><span class="token function">GetExpressionText</span><span class="token punctuation">(</span>indexResolverExpression<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+ 
+            <span class="token keyword">return</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">MvcHtmlString</span><span class="token punctuation">(</span>htmlBuilder<span class="token punctuation">.</span><span class="token function">ToString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<h3 id="2-2-JavaScript-Code" tabindex="-1">2.2. JavaScript Code</h3>
+<p><a id="markdown-javascript-code" name="javascript-code"></a></p>
+<p>The code below uses JQuery, but you can convert it to plain JavaScript just fine</p>
+<pre class="language-js"><code class="language-js"><span class="token keyword">function</span> <span class="token function">GenerateGuid</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">function</span> <span class="token function">s4</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">+</span> Math<span class="token punctuation">.</span><span class="token function">random</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token number">0x10000</span><span class="token punctuation">)</span>
+            <span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token number">16</span><span class="token punctuation">)</span>
+            <span class="token punctuation">.</span><span class="token function">substring</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+ 
+    <span class="token keyword">return</span> <span class="token function">s4</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token function">s4</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token string">"-"</span> <span class="token operator">+</span> <span class="token function">s4</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token string">"-"</span> <span class="token operator">+</span> <span class="token function">s4</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token string">"-"</span> <span class="token operator">+</span> <span class="token function">s4</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token string">"-"</span> <span class="token operator">+</span> <span class="token function">s4</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token function">s4</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token function">s4</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+ 
+<span class="token keyword">function</span> <span class="token function">AssignAddMoreButton</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">$</span><span class="token punctuation">(</span><span class="token string">".add-more-button"</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">click</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token parameter">event</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        event<span class="token punctuation">.</span><span class="token function">preventDefault</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">debugger</span><span class="token punctuation">;</span>
+        <span class="token keyword">var</span> id <span class="token operator">=</span> <span class="token string">"#"</span> <span class="token operator">+</span> <span class="token function">$</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">data</span><span class="token punctuation">(</span><span class="token string">"class"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">var</span> clone <span class="token operator">=</span> <span class="token function">$</span><span class="token punctuation">(</span>id<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">children</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">last</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">clone</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">var</span> guid <span class="token operator">=</span> clone<span class="token punctuation">.</span><span class="token function">children</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">first</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">val</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">var</span> regex <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">RegExp</span><span class="token punctuation">(</span>guid<span class="token punctuation">,</span> <span class="token string">"g"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">var</span> newHtml <span class="token operator">=</span> clone<span class="token punctuation">.</span><span class="token function">html</span><span class="token punctuation">(</span><span class="token keyword">function</span> <span class="token punctuation">(</span><span class="token parameter">i<span class="token punctuation">,</span> oldHtml</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> oldHtml<span class="token punctuation">.</span><span class="token function">replace</span><span class="token punctuation">(</span>regex<span class="token punctuation">,</span> <span class="token function">GenerateGuid</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">$</span><span class="token punctuation">(</span>id<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">append</span><span class="token punctuation">(</span>newHtml<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<h2 id="3-How-to-use-it" tabindex="-1">3. How to use it</h2>
+<p><a id="markdown-c%C3%A1ch-x%C3%A0i" name="c%C3%A1ch-x%C3%A0i"></a></p>
+<h3 id="3-1-Preparing-the-model" tabindex="-1">3.1. Preparing the model</h3>
+<p><a id="markdown-chu%E1%BA%A9n-b%E1%BB%8B-model" name="chu%E1%BA%A9n-b%E1%BB%8B-model"></a></p>
+<p>For the model you want to use with this EditorForMany control, you have to add one more property: Index</p>
+<p>For example, if I have a class literally named Model</p>
+<pre class="language-cs"><code class="language-cs"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">Model</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// Your normal, already existed properties</span>
+ 
+    <span class="token comment">// set to false if you don't want to generate a HTML input tag</span>
+    <span class="token comment">// for it when using with editorfor control</span>
+    <span class="token punctuation">[</span><span class="token function">ScaffoldColumn</span><span class="token punctuation">(</span><span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Index <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<h3 id="3-2-Razor-code" tabindex="-1">3.2. Razor code</h3>
+<p><a id="markdown-razor-code" name="razor-code"></a></p>
+<pre class="language-cs"><code class="language-cs">@<span class="token keyword">using</span><span class="token punctuation">(</span>Html<span class="token punctuation">.</span><span class="token function">BeginForm</span><span class="token punctuation">(</span><span class="token string">"ActionName"</span><span class="token punctuation">,</span><span class="token string">"ControllerName"</span><span class="token punctuation">,</span>FormMethod<span class="token punctuation">.</span>Post<span class="token punctuation">,</span> <span class="token keyword">new</span> <span class="token punctuation">{</span>@<span class="token keyword">class</span><span class="token operator">=</span><span class="token string">"CssClassName"</span><span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// the last parameter "true" is to generate a default item</span>
+    @Html<span class="token punctuation">.</span><span class="token function">EditorForMany</span><span class="token punctuation">(</span>x <span class="token operator">=></span> x<span class="token punctuation">.</span>Model<span class="token punctuation">,</span> x <span class="token operator">=></span> x<span class="token punctuation">.</span>Index<span class="token punctuation">,</span> <span class="token boolean">true</span><span class="token punctuation">)</span>
+<span class="token punctuation">}</span>
+ 
+ 
+    <span class="token comment">// include the javascript code file above</span>
+    <span class="token function">AssignAddMoreButton</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>If you want to put all the javascript code in a .js file, remember to call the AssignAddMoreButton function after “document ready”</p>
+<h2 id="4-The-result" tabindex="-1">4. The result</h2>
+<p><a id="markdown-k%E1%BA%BFt-qu%E1%BA%A3" name="k%E1%BA%BFt-qu%E1%BA%A3"></a></p>
+<p>The result looks like this (with some bootstrap styling added)</p>
+<figure class="landscape"><img src="/images/flickr/4169/34124808091_f4c2130fd2_o.png" alt="demo image" width="259" height="217" loading="lazy"><figcaption>demo image</figcaption></figure>
+<h2 id="5-How-it-works" tabindex="-1">5. How it works</h2>
+<p><a id="markdown-c%C3%A1ch-ho%E1%BA%A1t-%C4%91%E1%BB%99ng" name="c%C3%A1ch-ho%E1%BA%A1t-%C4%91%E1%BB%99ng"></a></p>
+<p>HtmlHelperExtensions is exactly where the magic happens. The Extensions keyword “registers” it as an extension of HtmlHelper</p>
+<h3 id="5-1-The-steps" tabindex="-1">5.1. The steps</h3>
+<p><a id="markdown-c%C3%A1c-b%C6%B0%E1%BB%9Bc" name="c%C3%A1c-b%C6%B0%E1%BB%9Bc"></a></p>
+<p>Basically it does the following steps</p>
+<ol>
+<li>Get the list of Items</li>
+<li>Get the Index property (if you declared an index)</li>
+<li>Generate a new default item (if you told it to)</li>
+<li>Build the HTML code</li>
+</ol>
+<pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>form-group<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token comment">&lt;!-- List of your html input tag generated by editorfor and extended templates --></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></code></pre>
+<h3 id="5-2-Why-do-we-need-the-Index" tabindex="-1">5.2. Why do we need the Index</h3>
+<p><a id="markdown-t%E1%BA%A1i-sao-l%E1%BA%A1i-c%E1%BA%A7n-index" name="t%E1%BA%A1i-sao-l%E1%BA%A1i-c%E1%BA%A7n-index"></a></p>
+<p>There are 2 ways to send a list of data to the controller</p>
+<ul>
+<li>
+<p>use a numbered array</p>
+<ul>
+<li>deleting 1 item messes up the whole list; the controller only accepts a contiguous array</li>
+<li>adding 1 new item requires knowing what the last index is</li>
+</ul>
+</li>
+</ul>
+<pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>YourList[0].Data<span class="token punctuation">"</span></span><span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>YourList[1].Data<span class="token punctuation">"</span></span><span class="token punctuation">/></span></span></code></pre>
+<ul>
+<li>use an array with string indexes
+<ul>
+<li>requires an extra hidden input tag to hold the index</li>
+<li>easy to add, delete and edit items</li>
+</ul>
+</li>
+</ul>
+<pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>hidden<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>YourList.Index<span class="token punctuation">"</span></span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>radomGuid1<span class="token punctuation">"</span></span><span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>YourList[randomGuid1].Data<span class="token punctuation">"</span></span><span class="token punctuation">/></span></span>
+ 
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>hidden<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>YourList.Index<span class="token punctuation">"</span></span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>anotherGuid2<span class="token punctuation">"</span></span><span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>YourList[anotherGuid2].Data<span class="token punctuation">"</span></span><span class="token punctuation">/></span></span></code></pre>
+<p>As you can see, the hidden input tag’s value can be anything, as long as the value inside the square brackets matches it.</p>
+<p>Going one step further, the javascript code above generates GUID-style indexes, so you never have to worry about duplicate indexes. That said, it isn’t a real GUID, because generating a real GUID is a bit complex and makes the app heavier — like using a rocket to kill a fly — so for simplicity that code only produces a “fake” GUID, but the way it’s written collisions are unlikely</p>
+<p>Do you have a way to improve the code above?</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/ASP-NET/">CSharp / ASP.NET</a> <a href="/tags/ajax/">#ajax</a> <a href="/tags/editorfor/">#editorfor</a> <a href="/tags/editorformany/">#editorformany</a> <a href="/tags/list/">#list</a> </p>
+  <nav aria-label="More posts"><a href="/2017/04/20/asp-net-mo-rong-editorfor/">Older<b lang="en">[ASP.NET] Mở rộng EditorFor</b></a><a href="/2017/08/02/wordpress-install-wordpress-to-docker-containers-from-windows/">Newer<b lang="en">Wordpress - Install Wordpress to Docker containers from Windows</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2017/04/25/aspnet-editor-for-voi-list-va-them-moi-item-dung-ajax/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[asp.net mvc] Error Message - chung mà riêng | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Are you using Entity Framework with ASP.NET MVC, along with client-validation?">
+<link rel="canonical" href="https://huntertran.ca/2018/01/14/asp-net-mvc-error-message-chung-ma-rieng/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[asp.net mvc] Error Message - chung mà riêng">
+<meta property="og:description" content="Are you using Entity Framework with ASP.NET MVC, along with client-validation?">
+<meta property="og:url" content="https://huntertran.ca/2018/01/14/asp-net-mvc-error-message-chung-ma-rieng/">
+<meta property="og:image" content="https://huntertran.ca/share/2018/01/14/asp-net-mvc-error-message-chung-ma-rieng/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[asp.net mvc] Error Message - chung mà riêng">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2018-01-14">
+<meta property="article:tag" content="error message">
+<meta property="article:tag" content="resource">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#1f7a8c;color:#fff">
+    <div class="post-title">
+      <h1>[asp.net mvc] Error Message - chung mà riêng</h1>
+      <p><time datetime="2018-01-14">January 14, 2018</time></p>
+    </div>
+    <img src="/share/2018/01/14/asp-net-mvc-error-message-chung-ma-rieng/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Generic-Customized-Error-Message">1. Generic Customized Error Message</a></li><li class="level-2"><a href="#2-Error-Message-Localization">2. Error Message Localization</a></li><li class="level-3"><a href="#2-1-If-you-have-Resharper">2.1. If you have Resharper</a></li><li class="level-3"><a href="#2-2-If-you-want-the-free-option">2.2. If you want the free option</a></li></ol>
+    </details>
+    <div class="prose">
+<p>Are you using Entity Framework with ASP.NET MVC, along with client-validation?</p>
+<p>For each ```DataAnnotation`` attribute you have a different error message, and you stuff them all into a Resource?</p>
+<p>There are a few ways to work around some of those drawbacks ;)</p>
+<!-- more -->
+<!-- TOC -->
+<!-- /TOC -->
+<h2 id="1-Generic-Customized-Error-Message" tabindex="-1">1. Generic Customized Error Message</h2>
+<p><a id="markdown-generic-customized-error-message" name="generic-customized-error-message"></a></p>
+<p>Generic means, well, generic. Use one message for many properties of the same kind, changing only the parts that need changing</p>
+<p>For example:</p>
+<pre><code>The name must be shorter than 15 characters 
+The address must be shorter than 150 characters
+</code></pre>
+<p>In the example above, <code>name</code>, <code>address</code>, <code>15</code> and <code>150</code> are the parameters we have to change in the message. So how do we do it?</p>
+<p>Digging into the source code of each kind of DataAnnotation, we find a few interesting things</p>
+<blockquote>
+<p>Source code for DataAnnotation <a href="https://github.com/Microsoft/referencesource/tree/master/System.ComponentModel.DataAnnotations/DataAnnotations">https://github.com/Microsoft/referencesource/tree/master/System.ComponentModel.DataAnnotations/DataAnnotations</a></p>
+</blockquote>
+<p>Every Attribute overrides the FormatErrorMessage method. Digging into each attribute’s implementation tells us the order of the error message’s parameters.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Source code</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>StringLength</td>
+<td>String.Format(CultureInfo.CurrentCulture,<br>              errorMessage,<br>              name,<br>              this.MaximumLength,<br>              this.MinimumLength);<br>return;</td>
+<td>{0} = name,<br>{1} = MaximumLength,<br>{2} = MinimumLength</td>
+</tr>
+<tr>
+<td>Compare</td>
+<td>String.Format(CultureInfo.CurrentCulture,<br>              ErrorMessageString,<br>              name,<br>              OtherPropertyDisplayName ?? OtherProperty);<br>return;</td>
+<td>{0} = name,<br>{1} = OtherPropertyDisplayName / OtherProperty</td>
+</tr>
+<tr>
+<td>MinLength</td>
+<td>string.Format(CultureInfo.CurrentCulture,<br>              ErrorMessageString,<br>              name,<br>              Length);<br>return;</td>
+<td>{0} = name,<br>{1} = Length</td>
+</tr>
+</tbody>
+</table>
+<p>So instead of writing out each error message directly, we just use string.Format with the exact order of the parameters</p>
+<p>For example, with StringLength</p>
+<pre class="language-cs"><code class="language-cs"><span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">StringLength</span><span class="token attribute-arguments"><span class="token punctuation">(</span><span class="token number">70</span><span class="token punctuation">,</span> ErrorMessage <span class="token operator">=</span> <span class="token string">"{0} phải chứa ít hơn {1} ký tự"</span><span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+<span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Name <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span></code></pre>
+<h2 id="2-Error-Message-Localization" tabindex="-1">2. Error Message Localization</h2>
+<p><a id="markdown-error-message-localization" name="error-message-localization"></a></p>
+<p>Actually the trick below not only helps you localize the Error Message strings, but any string you want</p>
+<blockquote>
+<p>You have to create a Resource file in the project (.resx) to use it</p>
+<p>More information here: <a href="https://docs.microsoft.com/en-us/aspnet/core/fundamentals/localization">https://docs.microsoft.com/en-us/aspnet/core/fundamentals/localization</a></p>
+</blockquote>
+<h3 id="2-1-If-you-have-Resharper" tabindex="-1">2.1. If you have Resharper</h3>
+<p><a id="markdown-n%E1%BA%BFu-b%E1%BA%A1n-c%C3%B3-resharper" name="n%E1%BA%BFu-b%E1%BA%A1n-c%C3%B3-resharper"></a></p>
+<p>Resharper is a product from JetBrains that helps devs quite a bit</p>
+<p>Put the cursor on any string -&gt; Resharper -&gt; Refactor -&gt; Move…</p>
+<figure class="landscape"><img src="/images/flickr/4750/39647359142_98791bd35d_o.png" alt="resharper move to resource" width="655" height="407" loading="lazy"><figcaption>resharper move to resource</figcaption></figure>
+<p>Resharper charges for a license</p>
+<h3 id="2-2-If-you-want-the-free-option" tabindex="-1">2.2. If you want the free option</h3>
+<p><a id="markdown-n%E1%BA%BFu-b%E1%BA%A1n-mu%E1%BB%91n-d%C3%B9ng-h%C3%A0ng-mi%E1%BB%85n-ph%C3%AD" name="n%E1%BA%BFu-b%E1%BA%A1n-mu%E1%BB%91n-d%C3%B9ng-h%C3%A0ng-mi%E1%BB%85n-ph%C3%AD"></a></p>
+<p>Visual Studio has a very nice extension, <a href="https://github.com/tom-englert/ResXResourceManager">RestXManager</a>. It does much the same as Resharper, and even a bit better</p>
+<ul>
+<li>Open source</li>
+<li>Active Development</li>
+<li>Supports translating text</li>
+</ul>
+<p>You can find and download it directly in Visual Studio: <code>Tools &amp;gt; Extensions and Updates &amp;gt; Online &amp;gt; search &quot;ResXManager&quot;</code></p>
+<figure class="landscape"><img src="/images/flickr/4616/38972346614_45410a6157_o.png" alt="ResXManager" width="941" height="653" loading="lazy"><figcaption>ResXManager</figcaption></figure>
+<p>or</p>
+<p>at this link: <a href="https://marketplace.visualstudio.com/items?itemName=TomEnglert.ResXManager">https://marketplace.visualstudio.com/items?itemName=TomEnglert.ResXManager</a></p>
+<p>Then, same as with Resharper, put the cursor on any string &gt; right click &gt; Move to Resource</p>
+<figure class="landscape"><img src="/images/flickr/4704/38783776745_f94606e40c_o.png" alt="Move to Resource" width="622" height="335" loading="lazy"><figcaption>Move to Resource</figcaption></figure>
+<p>There are a few more tricks with the other kinds of DataAnnotation too</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/ASP-NET/">CSharp / ASP.NET</a> <a href="/tags/error-message/">#error message</a> <a href="/tags/resource/">#resource</a> </p>
+  <nav aria-label="More posts"><a href="/2018/01/12/asp-net-core-2-0-custom-tag-helper/">Older<b lang="en">[ASP.NET Core 2.0] Custom Tag Helper</b></a><a href="/2018/01/14/asp-net-query-tren-cac-computed-property-khong-ho-tro-linq/">Newer<b lang="en">[asp.net] - Query trên các computed property không hỗ trợ LINQ</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2018/01/14/asp-net-mvc-error-message-chung-ma-rieng/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

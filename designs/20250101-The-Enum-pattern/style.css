@@ -1,0 +1,25 @@
+/* The Enum pattern: the hero is the enum from the post. Pick a value to read its data. */
+.enum { display: flex; border: 0; margin: 0; padding: 0; min-width: 0; height: min(58vh, 560px); position: relative; }
+.enum legend { position: absolute; left: -9999px; }
+.value { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; padding: 22px clamp(14px, 2vw, 32px); cursor: pointer; overflow: hidden; transition: flex-grow .35s ease; }
+.value:first-of-type { padding-left: var(--gutter); }
+.value:has(:checked) { flex-grow: 2.6; }
+.value input { position: absolute; opacity: 0; }
+.value:has(:focus-visible) { outline: 4px solid #fff; outline-offset: -10px; }
+.red { background: #f00; color: #000; }
+.green { background: #0f0; color: #000; }
+.blue { background: #00f; color: #fff; }
+.value b { font-size: clamp(1.75rem, 3.9vw, 4.25rem); white-space: nowrap; font-weight: 800; font-stretch: 125%; letter-spacing: -.04em; line-height: 1; }
+.value > code { margin-top: 12px; font-size: 1rem; }
+.log { margin-top: auto; visibility: hidden; width: max-content; max-width: min(30rem, 42vw); }
+.value:has(:checked) .log { visibility: visible; }
+.log code { font-size: .9375rem; }
+.log span { display: block; margin-top: 10px; font-size: clamp(1.25rem, 2.3vw, 2rem); font-weight: 600; line-height: 1.15; }
+@media (max-width: 700px) {
+  .enum { flex-direction: column; height: auto; }
+  .value { flex: none; padding: 18px var(--gutter); }
+  .log { display: none; max-width: 100%; width: auto; margin-top: 28px; }
+  .value:has(:checked) .log { display: block; }
+  .log code { font-size: .8125rem; }
+}
+@media (prefers-reduced-motion: reduce) { .value { transition: none; } }

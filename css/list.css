@@ -1,0 +1,30 @@
+/* Archive, tags and categories. */
+.list-head { padding: clamp(24px, 4vw, 56px) var(--gutter) 24px; }
+.list-head h1 { font-size: clamp(2.1rem, 5vw, 3.75rem); font-weight: 600; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.list-head > p { display: flex; gap: 20px; margin: 14px 0 0; }
+search { display: block; margin-top: 28px; max-width: 44rem; }
+search label { display: block; font-weight: 600; margin-bottom: 8px; }
+search input { width: 100%; height: 56px; padding: 0 18px; font: 400 1.125rem var(--shell); color: var(--ink); background: var(--bg); border: 2px solid var(--ink); border-radius: 6px; }
+#found { min-height: 1.65em; margin: 10px 0 0; }
+.year { display: grid; grid-template-columns: 9rem minmax(0, 1fr); padding: 20px var(--gutter); }
+.year[hidden] { display: none; }
+.year h2 { font-size: 2rem; font-weight: 600; letter-spacing: -.03em; position: sticky; top: 16px; align-self: start; }
+.year > ol:only-child { grid-column: 1 / -1; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--rule); padding: 8px 0; }
+.rows li[hidden] { display: none; }
+.rows a { display: flex; align-items: center; gap: 18px; min-height: 48px; min-width: 0; text-decoration: none; font-weight: 600; line-height: 1.35; }
+.rows a:hover span { text-decoration: underline; }
+.rows img { flex: none; width: 92px; height: 48px; object-fit: cover; }
+.rows time { flex: none; color: var(--dim); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.terms { list-style: none; margin: 0; padding: 8px var(--gutter) 72px; display: flex; flex-wrap: wrap; gap: 4px 26px; color: var(--dim); }
+.terms a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; }
+.terms.big { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); font-size: 1.125rem; }
+@media (max-width: 700px) {
+  .year { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .year h2 { position: static; }
+  .rows li { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 0; }
+  .rows a { gap: 14px; }
+  .rows img { width: 72px; height: 44px; }
+  .rows time { padding-left: 86px; }
+}

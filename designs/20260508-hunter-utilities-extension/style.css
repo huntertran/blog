@@ -1,0 +1,71 @@
+/* Hunter Utilities: one image post between two giant arrow keys, on Reddit orange. */
+:root { --orange: #ff5a1f; --brand: #000; --brand-ink: #fff; --mark: var(--orange); --head-bg: var(--orange); --head-ink: #000; }
+.project-head { padding-block: clamp(12px, 2vw, 28px) clamp(20px, 2.4vw, 32px); }
+
+.flip { --keycap: clamp(120px, 17vw, 260px); display: grid; grid-template-columns: var(--keycap) minmax(0, calc(54vh * 900 / 560)) var(--keycap); justify-content: space-between; align-items: center; gap: clamp(20px, 3vw, 56px); padding: 0 var(--gutter) clamp(28px, 4vw, 56px); background: var(--orange); color: #000; }
+.flip figure { background: #fff; border: 3px solid #000; }
+.flip svg { display: block; width: 100%; }
+.flip-title, .flip figcaption { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 10px 18px; min-height: 48px; font-size: 1.0625rem; line-height: 1.4; color: #000; }
+.flip figcaption[hidden] { display: none; }
+.flip-title { border-bottom: 3px solid #000; font-size: 1.25rem; }
+.flip figcaption { border-top: 3px solid #000; }
+.flip .count { font-variant-numeric: tabular-nums; }
+.flip kbd { display: inline-block; min-width: 1.8em; padding: 0 .35em; border: 2px solid #000; border-bottom-width: 4px; border-radius: 5px; font: inherit; line-height: 1.3; text-align: center; }
+.for-touch { display: none; }
+@media (hover: none) { .for-touch { display: inline; } .for-mouse { display: none; } }
+.says { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+
+/* A key sits on its own black side, and goes down when it is pressed. */
+.key { --deep: clamp(10px, 1.3vw, 18px); aspect-ratio: 1; width: 100%; padding: 0; border: 4px solid #000; border-radius: 16%; background: #fff; color: #000; box-shadow: 0 var(--deep) 0 #000; font: 700 calc(var(--keycap) * .5)/1 var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transform: translateY(calc(var(--deep) / -2)); transition: transform .07s, box-shadow .07s; }
+.key:active, .key.down { transform: translateY(calc(var(--deep) / 2)); box-shadow: 0 0 0 #000; background: #ffd9c9; }
+.key[aria-disabled=true] { color: #a3a3a3; cursor: default; }
+.key:disabled { color: #000; cursor: default; }
+.flip :focus-visible { outline: 4px solid #000; outline-offset: 6px; }
+
+.only { display: none; }
+.flip[data-frame="1"] { --paint: #7fe0bd; } .flip[data-frame="1"] .f1,
+.flip[data-frame="2"] .f2, .flip[data-frame="3"] .f3, .flip[data-frame="4"] .f4, .flip[data-frame="5"] .f5 { display: inline; }
+.flip[data-frame="2"] { --paint: #ffe14a; }
+.flip[data-frame="3"] { --paint: #ff9ecb; }
+.flip[data-frame="4"] { --paint: #7cc6ff; }
+.flip[data-frame="5"] { --paint: #c9b5ff; }
+.bg { fill: var(--paint); }
+
+.sections { border-bottom: 1px solid var(--rule); }
+
+/* A messy forum post, and the same post with the extension on. The window stands in for the screen. */
+voz-post { display: block; max-width: 52rem !important; margin: 32px 0 40px; border: 3px solid #000; background: #fff; color: #111; color-scheme: light; font-size: 1rem; line-height: 1.5; }
+.project .prose voz-post p { margin: 0; }
+.voz-switch { display: flex; align-items: center; gap: 14px; padding: 10px 18px; min-height: 60px; background: var(--orange); border-bottom: 3px solid #000; font-size: 1.1875rem; font-weight: 700; cursor: pointer; }
+.voz-switch input { appearance: none; flex: none; width: 60px; height: 34px; margin: 0; padding: 4px; border: 3px solid #000; border-radius: 17px; background: #fff; cursor: pointer; }
+.voz-switch input::before { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: #000; transition: transform .15s; }
+.voz-switch input:checked { background: #000; }
+.voz-switch input:checked::before { background: #fff; transform: translateX(26px); }
+.voz-switch :focus-visible { outline-color: #000; }
+.voz-window { height: 480px; overflow-y: auto; background: #e9edf2; container-type: size; }
+.voz-window:focus-visible { outline: 4px solid #000; outline-offset: 3px; }
+.voz-nav { position: sticky; top: 0; z-index: 1; display: flex; gap: 22px; padding: 11px 18px; background: #12263f; color: #fff; font-size: .9375rem; }
+.voz-page { display: grid; grid-template-columns: minmax(0, 1fr) 30%; gap: 14px; padding: 14px; }
+.voz-page > * { background: #fff; padding: 16px; }
+.voz-side i { display: block; height: 10px; margin-top: 12px; background: #d3dae2; }
+.voz-side i:nth-of-type(even) { width: 65%; }
+.voz-quote { position: relative; max-height: 128px; overflow: hidden; margin: 12px 0 16px; padding: 12px 16px; background: #f3f5f8; border-left: 4px solid #7f93ab; }
+.voz-quote::after { content: "Click to expand..."; position: absolute; inset: auto 0 0; padding: 34px 16px 8px; background: linear-gradient(#f3f5f800, #f3f5f8 55%); color: #1f5a9e; font-size: .9375rem; }
+.voz-post-text svg { width: 100%; max-width: none; vertical-align: bottom; }
+
+.voz-on .voz-nav { background: hsl(214 56% 16% / .7); backdrop-filter: blur(10px); }
+.voz-on .voz-page { grid-template-columns: minmax(0, 1fr); }
+.voz-on .voz-side { display: none; }
+.voz-on .voz-quote { max-height: none; }
+.voz-on .voz-quote::after { content: none; }
+.voz-on .voz-quote [style] { color: inherit !important; font-family: inherit !important; }
+.voz-on .voz-post-text svg { display: block; width: auto; height: 70cqh; margin: 12px auto; }
+
+@media (max-width: 760px) {
+  .flip { --keycap: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; padding-bottom: 32px; }
+  .flip figure { grid-column: 1 / -1; order: -1; }
+  .key { aspect-ratio: auto; height: 96px; border-radius: 16px; font-size: 3.5rem; }
+  .voz-page { gap: 8px; padding: 8px; }
+  .voz-page > * { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .key, .voz-switch input::before { transition: none; } }

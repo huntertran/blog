@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Count down timer with VBA in PowerPoint | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Learn how you can create a simple count-down timer for a PowerPoint presentation with Visual Basic for Application (VBA).">
+<link rel="canonical" href="https://huntertran.ca/2022/04/17/Count-down-timer-with-VBA-in-PowerPoint/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="Count down timer with VBA in PowerPoint">
+<meta property="og:description" content="Learn how you can create a simple count-down timer for a PowerPoint presentation with Visual Basic for Application (VBA).">
+<meta property="og:url" content="https://huntertran.ca/2022/04/17/Count-down-timer-with-VBA-in-PowerPoint/">
+<meta property="og:image" content="https://huntertran.ca/share/2022/04/17/Count-down-timer-with-VBA-in-PowerPoint/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Count down timer with VBA in PowerPoint">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2022-04-17">
+<meta property="article:tag" content="office">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#1c6b41;color:#fff">
+    <div class="post-title">
+      <h1>Count down timer with VBA in PowerPoint</h1>
+      <p><time datetime="2022-04-17">April 17, 2022</time></p>
+    </div>
+    <img src="/share/2022/04/17/Count-down-timer-with-VBA-in-PowerPoint/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <div class="prose">
+<p>Learn how you can create a simple count-down timer for a PowerPoint presentation with Visual Basic for Application (VBA).</p>
+<!--more-->
+<p>| Disclaimer: VBA ended its life cycle a very loooooong time ago. The alternative is <a href="https://docs.microsoft.com/en-us/office/dev/add-ins/develop/understanding-the-javascript-api-for-office"><code>Office.js</code></a></p>
+<p>First, enable the <code>Developer</code> tab by right-clicking anywhere on the ribbons &gt; Customize the Ribbon…</p>
+<figure class=""><img src="https://i.imgur.com/aHg35kK.png" alt="customize the ribbon" loading="lazy"><figcaption>customize the ribbon</figcaption></figure>
+<p>Then tick the checkbox <code>Developer</code> &gt; OK</p>
+<figure class=""><img src="https://i.imgur.com/dfBmCb7.png" alt="developer checkbox" loading="lazy"><figcaption>developer checkbox</figcaption></figure>
+<p>Now we need to add new Macros. Click the <code>Developer</code> tab on the ribbon, then click <code>Macros.</code></p>
+<figure class=""><img src="https://i.imgur.com/fJXNbzC.png" alt="macro" loading="lazy"><figcaption>macro</figcaption></figure>
+<p>Enter an easy to remember name &gt; Create</p>
+<figure class=""><img src="https://i.imgur.com/gsKwll5.png" alt="macro name" loading="lazy"><figcaption>macro name</figcaption></figure>
+<p>In the above picture, there are two existing macros</p>
+<p>A new window appears, allowing you to start writing the macro’s code.</p>
+<p>Enter the following code, then click save</p>
+<pre class="language-vb"><code class="language-vb"><span class="token keyword">Sub</span> TwoMinCountDown<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token keyword">Dim</span> time <span class="token keyword">As</span> <span class="token keyword">Date</span>
+    time <span class="token operator">=</span> Now<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    
+    <span class="token keyword">Dim</span> count <span class="token keyword">As</span> <span class="token keyword">Integer</span>
+    count <span class="token operator">=</span> <span class="token number">120</span> <span class="token comment">'120 seconds ~ 2 minutes</span>
+    
+    time <span class="token operator">=</span> DateAdd<span class="token punctuation">(</span><span class="token string">"s"</span><span class="token punctuation">,</span> count<span class="token punctuation">,</span> time<span class="token punctuation">)</span>
+    
+    <span class="token keyword">Do</span> <span class="token keyword">Until</span> time <span class="token operator">&lt;</span> Now<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        DoEvents
+        ActivePresentation<span class="token punctuation">.</span>SlideShowWindow<span class="token punctuation">.</span>View<span class="token punctuation">.</span>Slide<span class="token punctuation">.</span>Shapes<span class="token punctuation">(</span><span class="token string">"TwoMinCountDown"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>TextFrame<span class="token punctuation">.</span>TextRange <span class="token operator">=</span> Format<span class="token punctuation">(</span><span class="token punctuation">(</span>time <span class="token operator">-</span> Now<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">"hh:mm:ss"</span><span class="token punctuation">)</span>
+    <span class="token keyword">Loop</span>
+<span class="token keyword">End</span> <span class="token keyword">Sub</span>
+
+<span class="token keyword">Sub</span> TenMinCountDown<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token keyword">Dim</span> time <span class="token keyword">As</span> <span class="token keyword">Date</span>
+    time <span class="token operator">=</span> Now<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    
+    <span class="token keyword">Dim</span> count <span class="token keyword">As</span> <span class="token keyword">Integer</span>
+    count <span class="token operator">=</span> <span class="token number">600</span> <span class="token comment">'600 seconds ~ 10 minutes</span>
+    
+    time <span class="token operator">=</span> DateAdd<span class="token punctuation">(</span><span class="token string">"s"</span><span class="token punctuation">,</span> count<span class="token punctuation">,</span> time<span class="token punctuation">)</span>
+    
+    <span class="token keyword">Do</span> <span class="token keyword">Until</span> time <span class="token operator">&lt;</span> Now<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        DoEvents
+        ActivePresentation<span class="token punctuation">.</span>SlideShowWindow<span class="token punctuation">.</span>View<span class="token punctuation">.</span>Slide<span class="token punctuation">.</span>Shapes<span class="token punctuation">(</span><span class="token string">"TenMinCountDown"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>TextFrame<span class="token punctuation">.</span>TextRange <span class="token operator">=</span> Format<span class="token punctuation">(</span><span class="token punctuation">(</span>time <span class="token operator">-</span> Now<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">"hh:mm:ss"</span><span class="token punctuation">)</span>
+    <span class="token keyword">Loop</span>
+<span class="token keyword">End</span> <span class="token keyword">Sub</span></code></pre>
+<p>Now a few things to notice here. In this line:</p>
+<pre class="language-vb"><code class="language-vb">ActivePresentation<span class="token punctuation">.</span>SlideShowWindow<span class="token punctuation">.</span>View<span class="token punctuation">.</span>Slide<span class="token punctuation">.</span>Shapes<span class="token punctuation">(</span><span class="token string">"TenMinCountDown"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>TextFrame<span class="token punctuation">.</span>TextRange <span class="token operator">=</span> Format<span class="token punctuation">(</span><span class="token punctuation">(</span>time <span class="token operator">-</span> Now<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">"hh:mm:ss"</span><span class="token punctuation">)</span></code></pre>
+<p>The text <code>TenMinCountDown</code> is the name of the shape that this macro affects.</p>
+<p>Now to apply this macro, head back to your slide.</p>
+<p>On the <code>Home</code> tab, near the end of the ribbon, click <code>Select</code> &gt; <code>Selection Pane</code></p>
+<figure class=""><img src="https://i.imgur.com/7XzG7to.png" alt="selection pane" loading="lazy"><figcaption>selection pane</figcaption></figure>
+<p>Now draw a simple textbox, or a shape you want, then double click its name in <code>Selection Pane.</code> Change its name to the name of the shape in the macro’s code.</p>
+<figure class=""><img src="https://i.imgur.com/kVWd4Rk.png" alt="draw shape" loading="lazy"><figcaption>draw shape</figcaption></figure>
+<p>When you click on the shape, the timer will count down, and clicking it again will reset it.</p>
+<p>That’s it.</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/Office/">Office</a> <a href="/tags/office/">#office</a> </p>
+  <nav aria-label="More posts"><a href="/2022/01/22/An-introduction-to-web-service-scaling/">Older<b lang="en">An introduction to web service scaling</b></a><a href="/2022/04/23/Optimize-list-of-bool-values-in-C/">Newer<b lang="en">Optimize list of bool values in C#</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2022/04/17/Count-down-timer-with-VBA-in-PowerPoint/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" class="tutorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimize list of bool values in C# | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Boolean data type represents the true/false value. If you create a class with multiple booleans, here are some tips and tricks to optimize them.">
+<link rel="canonical" href="https://huntertran.ca/2022/04/23/Optimize-list-of-bool-values-in-C/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="Optimize list of bool values in C#">
+<meta property="og:description" content="Boolean data type represents the true/false value. If you create a class with multiple booleans, here are some tips and tricks to optimize them.">
+<meta property="og:url" content="https://huntertran.ca/2022/04/23/Optimize-list-of-bool-values-in-C/">
+<meta property="og:image" content="https://huntertran.ca/share/2022/04/23/Optimize-list-of-bool-values-in-C/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Optimize list of bool values in C#">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2022-04-23">
+<meta property="article:tag" content="csharp">
+<meta property="article:tag" content="bool">
+<meta property="article:tag" content="boolean">
+<meta property="article:tag" content="bitwise">
+<meta property="article:tag" content="optimize">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/archivo/wdth.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/tutorial.css">
+<link rel="stylesheet" href="/designs/20220423-Optimize-list-of-bool-values-in-C/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+<article>
+  <header class="tutorial-head">
+    <h1>Optimize list of bool values in C#</h1>
+    <p><time datetime="2022-04-23">April 23, 2022</time></p>
+  </header>
+  
+<section class="room" aria-label="A hotel room's amenities, stored in one number">
+  <fieldset class="bits">
+    <legend>What does this room have?</legend>
+    <label class="bit masks" hidden>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 120 90" width="120" height="90" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><path d="M14 4h92v38H14zM34 30h52"/><g class="lit"><path d="M38 42v26c0 10 44 10 44 0V42M38 50c-16 0-16 18 0 18M82 50c16 0 16 18 0 18M46 54h28M46 64h28"/></g></svg>
+
+      <input type="checkbox" role="switch" autocomplete="off" value="8" data-key="HasFaceMasks" aria-label="Masks, worth 8" disabled>
+      <span class="digit" aria-hidden="true">0</span>
+      <span class="name" aria-hidden="true">Masks <code>= 8</code></span>
+    </label>
+    <label class="bit oven">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 120 90" width="120" height="90" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><path d="M14 4h92v82H14zM14 24h92M28 38h64v36H28z"/><g fill="currentColor" stroke="none"><circle cx="30" cy="14" r="4"/><circle cx="46" cy="14" r="4"/><circle cx="90" cy="14" r="4"/></g><path class="lit" d="M44 68c-6-8 6-12 0-22M60 68c-6-8 6-12 0-22M76 68c-6-8 6-12 0-22"/></svg>
+
+      <input type="checkbox" role="switch" autocomplete="off" value="4" data-key="HasOven" aria-label="Oven, worth 4" disabled>
+      <span class="digit" aria-hidden="true">0</span>
+      <span class="name" aria-hidden="true">Oven <code>= 4</code></span>
+    </label>
+    <label class="bit microwave">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><path d="M4 14h112v64H4zM16 26h62v40H16zM16 78v8M104 78v8M90 28h14M90 42h14M90 56h14"/><g class="lit" fill="currentColor" stroke="none"><path d="M34 40h26v14H34zM24 57h46v5H24z"/></g></svg>
+
+      <input type="checkbox" role="switch" autocomplete="off" value="2" data-key="HasMicrowave" aria-label="Microwave, worth 2" checked disabled>
+      <span class="digit" aria-hidden="true">1</span>
+      <span class="name" aria-hidden="true">Microwave <code>= 2</code></span>
+    </label>
+    <label class="bit tv">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><path d="M4 6h112v66H4zM60 72v14M34 86h52"/><g class="lit" fill="currentColor" stroke="none"><circle cx="88" cy="27" r="8"/><path d="M12 64l28-34 20 22 12-12 26 24z"/></g></svg>
+
+      <input type="checkbox" role="switch" autocomplete="off" value="1" data-key="HasTV" aria-label="TV, worth 1" checked disabled>
+      <span class="digit" aria-hidden="true">1</span>
+      <span class="name" aria-hidden="true">TV <code>= 1</code></span>
+    </label>
+  </fieldset>
+  <div class="stored">
+    <output class="total">3</output>
+    <code class="sum">Facility.HasTV | Facility.HasMicrowave</code>
+    <button type="button" hidden>Add a face mask dispenser</button>
+  </div>
+</section>
+
+  <div class="prose">
+<p>Boolean data type represents the <code>true</code>/<code>false</code> value. If you create a class with multiple booleans, here are some tips and tricks to optimize them. This will include using bitwise operations and how to flatten them for display on UI.</p>
+<!-- more -->
+<!-- TOC -->
+<!-- /TOC -->
+<h2 id="1-The-basic-Using-bit-to-store-multiple-booleans" tabindex="-1">1. The basic - Using bit to store multiple booleans</h2>
+<p><a id="markdown-the-basic---using-bit-to-store-multiple-booleans" name="the-basic---using-bit-to-store-multiple-booleans"></a></p>
+<h3 id="1-1-Hotel-example" tabindex="-1">1.1. Hotel example</h3>
+<p><a id="markdown-hotel-example" name="hotel-example"></a></p>
+<p>Let’s jump into an example.</p>
+<p>It’s summer here in Montréal, and you want to book a hotel there for travel. The hotel’s rooms have multiple amenities. Some rooms have a TV; others have an oven, etc.</p>
+<p>Naturally, when representing these rooms in the database, we would need some boolean values (or <code>bit</code> data type in SQL). The class should look like this:</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">Room</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> RoomNumber <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">bool</span></span> HasTV <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">bool</span></span> HasMicrowave <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">bool</span></span> HasOven <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>All good if your hotel’s room only has that three amenities. What if the room has 10, 30, or even 100 amenities? Store each of them in a new <code>bool</code> property? How about the database?</p>
+<blockquote>
+<p>Suddenly, the manager wants to add a new amenity: A face mask dispenser. How would you deal with it? Would you add a new column in the database, a new property in the class, etc?</p>
+</blockquote>
+<h3 id="1-2-Bitwise-operation-comes-to-the-rescue" tabindex="-1">1.2. Bitwise operation comes to the rescue</h3>
+<p><a id="markdown-bitwise-operation-comes-to-the-rescue" name="bitwise-operation-comes-to-the-rescue"></a></p>
+<p>We all know that:</p>
+<pre class="language-c"><code class="language-c">AND operator
+<span class="token number">0</span> <span class="token operator">&amp;</span> <span class="token number">0</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token number">0</span>
+<span class="token number">0</span> <span class="token operator">&amp;</span> <span class="token number">1</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token number">0</span>
+
+OR operator
+<span class="token number">0</span> <span class="token operator">|</span> <span class="token number">0</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token number">0</span>
+<span class="token number">0</span> <span class="token operator">|</span> <span class="token number">1</span> <span class="token operator">=</span><span class="token operator">></span> <span class="token number">1</span></code></pre>
+<p>We can exploit these bitwise to store our boolean values.</p>
+<p>First, we set up an enum class. Notice the value of enum is the power of <strong><code>2</code></strong></p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">enum</span> <span class="token class-name">Facility</span>
+<span class="token punctuation">{</span>
+    None         <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span>
+    HasTV        <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span>
+    HasMicrowave <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">,</span>
+    HasOven      <span class="token operator">=</span> <span class="token number">4</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span></code></pre>
+<p>By doing this, when storing enum, these values will have the binary as follow:</p>
+<pre class="language-csharp"><code class="language-csharp">None         <span class="token operator">=</span> <span class="token number">000</span>
+HasTV        <span class="token operator">=</span> <span class="token number">001</span>
+HasMicrowave <span class="token operator">=</span> <span class="token number">010</span>
+HasOven      <span class="token operator">=</span> <span class="token number">100</span></code></pre>
+<p>The <strong><code>1</code></strong> character is in a different location on each value. When applying the <code>AND</code> or <code>OR</code> bitwise operator on these values, the combined value will have the <code>0</code> or <code>1</code> placed in the exact location.</p>
+<p>For example:</p>
+<pre class="language-csharp"><code class="language-csharp">    HasTV           <span class="token number">001</span>
+<span class="token operator">|</span>   HasMicrowave    <span class="token number">010</span>  <span class="token operator">&lt;</span><span class="token operator">--</span> OR <span class="token keyword">operator</span>
+<span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">-</span>
+                    <span class="token number">011</span>  <span class="token operator">&lt;</span><span class="token operator">--</span> equal to <span class="token number">3</span> <span class="token keyword">in</span> <span class="token keyword">decimal</span></code></pre>
+<p>We can store all the booleans in a single <code>int</code> value using this.</p>
+<p>The <code>AND</code> operator with the targeted value will replace with <code>1</code> character with <code>0</code>:</p>
+<pre class="language-csharp"><code class="language-csharp">    <span class="token keyword">value</span>           <span class="token number">011</span>  <span class="token operator">&lt;</span><span class="token operator">--</span> <span class="token number">3</span> <span class="token keyword">in</span> <span class="token keyword">decimal</span><span class="token punctuation">,</span> <span class="token keyword">from</span> above
+<span class="token operator">&amp;</span>   HasTV           <span class="token number">001</span>  <span class="token operator">&lt;</span><span class="token operator">--</span> AND <span class="token keyword">operator</span>
+<span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">-</span>
+    Has TV<span class="token punctuation">?</span>         <span class="token number">001</span>  <span class="token operator">&lt;</span><span class="token operator">--</span> equal to <span class="token keyword">enum</span> <span class="token class-name"><span class="token keyword">value</span></span> <span class="token number">1</span><span class="token punctuation">:</span> HasTV
+
+
+
+
+    <span class="token keyword">value</span>           <span class="token number">011</span>  <span class="token operator">&lt;</span><span class="token operator">--</span> <span class="token number">3</span> <span class="token keyword">in</span> <span class="token keyword">decimal</span>
+<span class="token operator">&amp;</span>   HasMicrowave    <span class="token number">010</span>  <span class="token operator">&lt;</span><span class="token operator">--</span> AND <span class="token keyword">operator</span>
+<span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">-</span>
+    Has microwave<span class="token punctuation">?</span>  <span class="token number">010</span>  <span class="token operator">&lt;</span><span class="token operator">--</span> equal to <span class="token keyword">enum</span> <span class="token class-name"><span class="token keyword">value</span></span> <span class="token number">2</span><span class="token punctuation">:</span> HasMicrowave</code></pre>
+<p>How about <code>HasOven</code>?</p>
+<pre class="language-csharp"><code class="language-csharp">    <span class="token keyword">value</span>           <span class="token number">011</span>  <span class="token operator">&lt;</span><span class="token operator">--</span> <span class="token number">3</span> <span class="token keyword">in</span> <span class="token keyword">decimal</span>
+<span class="token operator">&amp;</span>   HasOven         <span class="token number">100</span>  <span class="token operator">&lt;</span><span class="token operator">--</span> AND <span class="token keyword">operator</span>
+<span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">--</span><span class="token operator">-</span>
+    Has oven<span class="token punctuation">?</span>       <span class="token number">000</span>  <span class="token operator">&lt;</span><span class="token operator">--</span> equal to <span class="token keyword">enum</span> <span class="token class-name"><span class="token keyword">value</span></span> <span class="token number">0</span><span class="token punctuation">:</span> None</code></pre>
+<h3 id="1-3-Storing-booleans" tabindex="-1">1.3. Storing booleans</h3>
+<p><a id="markdown-storing-booleans" name="storing-booleans"></a></p>
+<p>As you can guess, storing booleans is doing an <code>OR</code> operator on the values.</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token class-name"><span class="token keyword">var</span></span> facilities <span class="token operator">=</span> Facility<span class="token punctuation">.</span>HasTV <span class="token operator">|</span> Facility<span class="token punctuation">.</span>HasMicrowave<span class="token punctuation">;</span>
+
+<span class="token comment">// facilities = 3</span></code></pre>
+<h3 id="1-4-Retrieving-booleans" tabindex="-1">1.4. Retrieving booleans</h3>
+<p><a id="markdown-retrieving-booleans" name="retrieving-booleans"></a></p>
+<p>To retrieve the bool values, we can do <code>AND</code> operator with the targeted enum and test if the result &gt; 0</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token class-name"><span class="token keyword">var</span></span> isHasTV <span class="token operator">=</span> <span class="token punctuation">(</span>facilities <span class="token operator">&amp;</span> Facility<span class="token punctuation">.</span>HasTV<span class="token punctuation">)</span> <span class="token operator">></span> <span class="token number">0</span> <span class="token punctuation">?</span> <span class="token boolean">true</span> <span class="token punctuation">:</span> <span class="token boolean">false</span><span class="token punctuation">;</span></code></pre>
+<h2 id="2-FlagsAttribute-in-C-They-already-did-it-for-you" tabindex="-1">2. FlagsAttribute in C# - They already did it for you</h2>
+<p><a id="markdown-flagsattribute-in-c%23---they-already-did-it-for-you" name="flagsattribute-in-c%23---they-already-did-it-for-you"></a></p>
+<p>To make life easier for developers, Microsoft has a <a href="https://docs.microsoft.com/en-us/dotnet/api/system.flagsattribute"><code>FlagsAttribute</code></a> that you can decorate your enum.</p>
+<blockquote>
+<p>This will <em>indicates that an enumeration can be treated as a bit field; that is, a set of flags.</em></p>
+</blockquote>
+<pre class="language-csharp"><code class="language-csharp"><span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">Flags</span></span><span class="token punctuation">]</span>
+<span class="token keyword">public</span> <span class="token keyword">enum</span> <span class="token class-name">Facility</span>
+<span class="token punctuation">{</span>
+    None         <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span>
+    HasTV        <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span>
+    HasMicrowave <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">,</span>
+    HasOven      <span class="token operator">=</span> <span class="token number">4</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span></code></pre>
+<h3 id="2-1-Storing-data" tabindex="-1">2.1. Storing data</h3>
+<p><a id="markdown-storing-data" name="storing-data"></a></p>
+<p>Using the same <code>OR</code> bitwise operator to store the data</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token class-name"><span class="token keyword">var</span></span> roomFacility <span class="token operator">=</span> Facility<span class="token punctuation">.</span>HasTV <span class="token operator">|</span> Facility<span class="token punctuation">.</span>HasMicrowave<span class="token punctuation">;</span></code></pre>
+<h3 id="2-2-Retrieving-data" tabindex="-1">2.2. Retrieving data</h3>
+<p><a id="markdown-retrieving-data" name="retrieving-data"></a></p>
+<p>Use <a href="https://docs.microsoft.com/en-us/dotnet/api/system.enum.hasflag"><code>HasFlag</code></a> method to retrieve data</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token class-name"><span class="token keyword">var</span></span> hasTV <span class="token operator">=</span> roomFacility<span class="token punctuation">.</span><span class="token function">HasFlag</span><span class="token punctuation">(</span>Facility<span class="token punctuation">.</span>HasTV<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// hasTV = true</span></code></pre>
+<h2 id="3-Mind-the-limit-of-int" tabindex="-1">3. Mind the limit of <code>int</code></h2>
+<p><a id="markdown-mind-the-limit-of-int" name="mind-the-limit-of-int"></a></p>
+<p>There are 4 data type you can use to store <code>int</code> value in <a href="https://docs.microsoft.com/en-us/sql/t-sql/data-types/int-bigint-smallint-and-tinyint-transact-sql">SQL Server</a>:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Data type</strong></th>
+<th><strong>Range</strong></th>
+<th><strong>Storage</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bigint</code></td>
+<td>-2^63 (-9,223,372,036,854,775,808) to 2^63-1 (9,223,372,036,854,775,807)</td>
+<td>8 Bytes</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>-2^31 (-2,147,483,648) to 2^31-1 (2,147,483,647)</td>
+<td>4 Bytes</td>
+</tr>
+<tr>
+<td><code>smallint</code></td>
+<td>-2^15 (-32,768) to 2^15-1 (32,767)</td>
+<td>2 Bytes</td>
+</tr>
+<tr>
+<td><code>tinyint</code></td>
+<td>0 to 255</td>
+<td>1 Byte</td>
+</tr>
+</tbody>
+</table>
+<p>8 bits = 1 byte. So for 1 byte of storage, you can store up to 8 boolean values (theoretically).</p>
+<p>The default <code>int</code> primitive type in C# is 32 bits or 4 bytes</p>
+<blockquote>
+<p>What if you want to store more than 32 boolean values?</p>
+</blockquote>
+<p>In this case, I would strongly recommend you to re-design your class and data structure to split it into smaller ones</p>
+<h2 id="4-Flatten-the-value" tabindex="-1">4. Flatten the value</h2>
+<p><a id="markdown-flatten-the-value" name="flatten-the-value"></a></p>
+<p>What if you want to flatten the boolean values compressed into a flat class with actual <code>bool</code> properties?</p>
+<p>Of course you can do it with <code>HasFlag()</code> method, and a bunch of <code>if</code> statements. However, writing <code>if</code> 10 times in a row is not very maintainable.</p>
+<p>Luckily we have <code>reflection</code>, a way to read the class meta data.</p>
+<p>First, we need to create a new attribute class (<a href="https://github.com/huntertran/flag-flattener/blob/master/FlattenedFlagAttribute.cs">full source code with comment here</a>):</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">AttributeUsage</span><span class="token attribute-arguments"><span class="token punctuation">(</span>AttributeTargets<span class="token punctuation">.</span>Property<span class="token punctuation">,</span> AllowMultiple <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">FlattenedFlagAttribute</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">Attribute</span></span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token class-name">Enum</span> enumProperty<span class="token punctuation">;</span>
+
+    <span class="token keyword">public</span> <span class="token function">FlattenedFlagAttribute</span><span class="token punctuation">(</span><span class="token class-name">Facility</span> facility<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>enumProperty <span class="token operator">=</span> facility<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// This method allow us "flatten" the compacted data into the property which is decorated with the same Facility data type</span>
+    <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Flatten</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">object</span></span> o<span class="token punctuation">,</span> <span class="token class-name">Enum</span> enumData<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token class-name"><span class="token keyword">var</span></span> props <span class="token operator">=</span> o<span class="token punctuation">.</span><span class="token function">GetType</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">GetProperties</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">var</span></span> prop <span class="token keyword">in</span> props<span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token class-name"><span class="token keyword">var</span></span> attr <span class="token operator">=</span> prop<span class="token punctuation">.</span><span class="token function">GetCustomAttributes</span><span class="token punctuation">(</span><span class="token keyword">typeof</span><span class="token punctuation">(</span><span class="token type-expression class-name">FlattenedFlagAttribute</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+            <span class="token keyword">if</span> <span class="token punctuation">(</span>attr<span class="token punctuation">.</span><span class="token function">GetLength</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span> <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                prop<span class="token punctuation">.</span><span class="token function">SetValue</span><span class="token punctuation">(</span>o<span class="token punctuation">,</span> enumData<span class="token punctuation">.</span><span class="token function">HasFlag</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">(</span>FlattenedFlagAttribute<span class="token punctuation">)</span>attr<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">.</span>enumProperty<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Now, we can simply decorate the flatten properties with this attribute:</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">FlattenedRoom</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> RoomNumber <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+
+    <span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">FlattenedFlag</span><span class="token attribute-arguments"><span class="token punctuation">(</span>Facility<span class="token punctuation">.</span>HasTV<span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">bool</span></span> HasTV <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+
+    <span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">FlattenedFlag</span><span class="token attribute-arguments"><span class="token punctuation">(</span>Facility<span class="token punctuation">.</span>HasMicrowave<span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">bool</span></span> HasMicrowave <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+
+    <span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">FlattenedFlag</span><span class="token attribute-arguments"><span class="token punctuation">(</span>Facility<span class="token punctuation">.</span>HasOven<span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">bool</span></span> HasOven <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+
+    <span class="token keyword">public</span> <span class="token function">FlattenedRoom</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> roomNumber<span class="token punctuation">,</span> <span class="token class-name">Facility</span> facility<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        RoomNumber <span class="token operator">=</span> roomNumber<span class="token punctuation">;</span>
+        FlattenedFlagAttribute<span class="token punctuation">.</span><span class="token function">Flatten</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">,</span> facility<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>When you construct a new <code>FlattenedRoom</code>, simple feed it with the compacted <code>Facility</code> value, and everything will be correctly set.</p>
+<p>Head over here for the full source code: <a href="https://github.com/huntertran/flag-flattener">https://github.com/huntertran/flag-flattener</a></p>
+
+  </div>
+</article>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/tags/csharp/">#csharp</a> <a href="/tags/bool/">#bool</a> <a href="/tags/boolean/">#boolean</a> <a href="/tags/bitwise/">#bitwise</a> <a href="/tags/optimize/">#optimize</a> </p>
+  <nav aria-label="More posts"><a href="/2022/04/17/Count-down-timer-with-VBA-in-PowerPoint/">Older<b lang="en">Count down timer with VBA in PowerPoint</b></a><a href="/2023/06/24/XAML-for-beginner-Part-1/">Newer<b lang="en">XAML for beginner - Part 1</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2022/04/23/Optimize-list-of-bool-values-in-C/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+<script type="module" src="/designs/20220423-Optimize-list-of-bool-values-in-C/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+/* Essay: one picture, then a quiet page for reading. */
+.essay {
+  --text: "Literata", Georgia, serif;
+  --water: #123b42;
+  --bg: light-dark(#fff, #0c1d21);
+  --ink: light-dark(#14201f, #dfe9e4);
+  --dim: light-dark(#4f6361, #9db5af);
+  --rule: light-dark(#cfdad6, #24434a);
+  --mark: light-dark(#5f9a98, #6fb0aa);
+  --head-bg: #8fb9b4;
+  --head-ink: #0a2930;
+}
+.essay-head { position: relative; display: flex; align-items: end; min-height: min(78vh, 760px); background: #0a2930; color: #fff; overflow: hidden; }
+.art { position: absolute; inset: 0; }
+.art svg { display: block; width: 100%; height: 100%; max-width: none; }
+.essay-title { position: relative; padding: 0 var(--gutter) clamp(28px, 5vw, 64px); max-width: 62rem; }
+.essay h1 { font-size: clamp(2.4rem, 6vw, 4.75rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.05; }
+.essay-title p { margin: 18px 0 0; font-size: 1.0625rem; }
+
+.essay-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36rem) minmax(0, 1fr); column-gap: 48px; padding: clamp(36px, 6vw, 80px) var(--gutter) 24px; }
+.essay .prose { grid-column: 2; font-size: 1.1875rem; line-height: 1.75; }
+.essay .prose > p:first-child { font-size: 1.4375rem; line-height: 1.55; }
+.essay .prose p { margin: 0 0 1.3em; }
+.essay .prose h2 { font-size: 2.25rem; font-weight: 600; letter-spacing: -.015em; margin: 2.4em 0 .7em; }
+.essay .prose h3 { font-size: 1.5rem; font-weight: 600; margin: 2.2em 0 .6em; }
+.essay .prose h4 { font-size: 1.1875rem; font-weight: 600; margin: 2em 0 .5em; }
+.essay .prose li { margin-block: .5em; }
+.essay .prose blockquote { margin: 2em 0; padding-left: 28px; font-style: italic; color: var(--dim); border-left: 1px solid var(--mark); }
+
+/* The post's drawings are its illustrations, so they get room and the colour of the lake. */
+.drawing { margin: 2.2em calc(50% - min(26rem, 50vw - var(--gutter))); background: var(--water); color: #e3f1e6; }
+.drawing pre { width: fit-content; max-width: 100%; margin: 0 auto; padding: 34px 28px; font: 400 clamp(.75rem, 1.5vw, .9375rem)/1.35 "JetBrains Mono", ui-monospace, monospace; font-variant-ligatures: none; }
+
+.contents { grid-column: 1; grid-row: 1; justify-self: end; width: min(15rem, 100%); font: 400 .9375rem/1.4 var(--shell); }
+.contents ol { position: sticky; top: 32px; list-style: none; margin: 0; padding: 0; }
+.contents a { display: block; padding: 6px 0; color: var(--dim); text-decoration: none; }
+.contents a:hover { text-decoration: underline; }
+.contents .level-3 { padding-left: 16px; }
+.contents [aria-current] { color: var(--ink); font-weight: 600; }
+@media (max-width: 1150px) {
+  .essay-body { grid-template-columns: minmax(0, 1fr) minmax(0, 36rem) minmax(0, 1fr); column-gap: 0; }
+  .contents { display: none; }
+}
+@media (max-width: 700px) {
+  .essay-body { grid-template-columns: minmax(0, 1fr); }
+  .essay .prose { grid-column: 1; font-size: 1.125rem; }
+  .essay .prose > p:first-child { font-size: 1.25rem; }
+  .essay-head { min-height: 72vh; }
+  /* Keep the splash in view when the picture is cropped. */
+  .art svg { position: absolute; left: 50%; width: auto; aspect-ratio: 1200 / 630; transform: translateX(-62%); }
+  .drawing { margin-inline: calc(-1 * var(--gutter)); }
+  .drawing pre { padding: 26px 20px; font-size: .6875rem; }
+}
+.essay .prose pre[class*=language-] { background: var(--water); color: #fff; padding: 24px; font-size: .9375rem; line-height: 1.6; }

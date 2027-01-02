@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Windows Phone] Where to put load data method? | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="When you build apps for Windows Phone, you inevitably have to load data and show it on the UI.">
+<link rel="canonical" href="https://huntertran.ca/2013/11/02/windows-phone-where-to-put-load-data-method/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Windows Phone] Where to put load data method?">
+<meta property="og:description" content="When you build apps for Windows Phone, you inevitably have to load data and show it on the UI.">
+<meta property="og:url" content="https://huntertran.ca/2013/11/02/windows-phone-where-to-put-load-data-method/">
+<meta property="og:image" content="https://huntertran.ca/share/2013/11/02/windows-phone-where-to-put-load-data-method/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Windows Phone] Where to put load data method?">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2013-11-02">
+<meta property="article:tag" content="data">
+<meta property="article:tag" content="loaded">
+<meta property="article:tag" content="onnavigatedto">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>[Windows Phone] Where to put load data method?</h1>
+      <p><time datetime="2013-11-02">November 2, 2013</time></p>
+    </div>
+    <img src="/share/2013/11/02/windows-phone-where-to-put-load-data-method/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Approach-1-this-Loaded-event-handler">1. Approach 1: this.Loaded event handler</a></li><li class="level-3"><a href="#1-1-How-it-works">1.1. How it works</a></li><li class="level-3"><a href="#1-2-How-to-use-it">1.2. How to use it</a></li><li class="level-3"><a href="#1-3-Pros">1.3. Pros</a></li><li class="level-3"><a href="#1-4-Cons">1.4. Cons</a></li><li class="level-3"><a href="#1-5-Conclusion">1.5. Conclusion</a></li><li class="level-2"><a href="#2-Approach-2-OnNavigatedTo">2. Approach 2: OnNavigatedTo</a></li><li class="level-3"><a href="#2-1-How-it-works">2.1. How it works</a></li><li class="level-3"><a href="#2-2-How-to-use-it">2.2. How to use it</a></li><li class="level-3"><a href="#2-3-Pros">2.3. Pros</a></li><li class="level-3"><a href="#2-4-Cons">2.4. Cons</a></li><li class="level-3"><a href="#2-5-Conclusion">2.5. Conclusion</a></li><li class="level-2"><a href="#3-In-short">3. In short</a></li></ol>
+    </details>
+    <div class="prose">
+<p>When you build apps for Windows Phone, you inevitably have to load data and show it on the UI.</p>
+<figure class=""><img src="https://farm8.staticflickr.com/7339/10619092335_673c78c2fc_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>So what is the best way to load data?</p>
+<!-- more -->
+<p>When you create a new page in Windows Phone, you get a few methods generated for you</p>
+<figure class=""><img src="https://farm8.staticflickr.com/7314/10619173056_305079cfe7_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>This is the constructor. The constructor’s main job is to…construct, that is, to build up the page we want. A basic mistake is that people usually load their data right inside this method.</p>
+<figure class=""><img src="https://farm8.staticflickr.com/7430/10619462526_9716012411_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Suppose you have a lot of data and LoadData takes a while to run. Then your page only appears once the whole constructor has finished running. Which means that going from the old page and tapping into this one, there is a window where the app “freezes” — that is exactly the time needed to run the page constructor.</p>
+<p>Windows Phone doesn’t work like HTML: only once everything is ready in RAM does it draw the page on the screen, while HTML draws whatever it already has :3</p>
+<p>A lot of people use this approach, because in some videos and most of the official documentation on MSDN, MS teaches you to do it this way ==’</p>
+<h2 id="1-Approach-1-this-Loaded-event-handler" tabindex="-1">1. Approach 1: this.Loaded event handler</h2>
+<h3 id="1-1-How-it-works" tabindex="-1">1.1. How it works</h3>
+<p>The Loaded event fires right after the page’s UI has been drawn on the screen (after construction is finished) and whenever the UI changes (elements are added or removed)</p>
+<h3 id="1-2-How-to-use-it" tabindex="-1">1.2. How to use it</h3>
+<figure class=""><img src="https://farm4.staticflickr.com/3794/10619772596_db30767db0_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Use it like in the picture above</p>
+<h3 id="1-3-Pros" tabindex="-1">1.3. Pros</h3>
+<p>Windows Phone uses a DataBinding mechanism, so the UI updates automatically when the data changes. Just imagine each item appearing in the list one by one, and you being able to interact with them.</p>
+<p>This approach does exactly that. Constructing the page is extremely fast, your app won’t freeze, and interaction with the user is guaranteed</p>
+<h3 id="1-4-Cons" tabindex="-1">1.4. Cons</h3>
+<p>Whenever the UI changes (elements are added or removed), this method gets called again.</p>
+<p>So we cannot guarantee that during the whole interaction on the page, this method is only called once.</p>
+<p>Calling the load method many times leads to unwanted outcomes, not to mention the waste of resources and battery. And if loading your data takes a very long time while your data isn’t bound before loading finishes, you get a situation where the page has been drawn but the content is still completely empty. Even though it still responds well, users will think the app is broken and rate it low :3</p>
+<h3 id="1-5-Conclusion" tabindex="-1">1.5. Conclusion</h3>
+<p>If you are sure your page has no elements being added or removed, you can use this method. One small note: bind the data before you start loading it. Binding to a Collection with no items is perfectly fine. (not a null collection, mind you)</p>
+<blockquote>
+<p>If you use this method and run into strange data bugs, consider the case where the event gets called several times</p>
+</blockquote>
+<h2 id="2-Approach-2-OnNavigatedTo" tabindex="-1">2. Approach 2: OnNavigatedTo</h2>
+<h3 id="2-1-How-it-works" tabindex="-1">2.1. How it works</h3>
+<p>OnNavigatedTo is called when a page becomes the active page in the frame. Which means it is called before the loaded event happens. The order is: Constructor =&gt; OnNavigatedTo =&gt; Loaded</p>
+<h3 id="2-2-How-to-use-it" tabindex="-1">2.2. How to use it</h3>
+<figure class=""><img src="https://farm4.staticflickr.com/3668/10620480973_e2599e3065_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h3 id="2-3-Pros" tabindex="-1">2.3. Pros</h3>
+<p>OnNavigatedTo has a few parameters related to the page transition. You can use these parameters to decide how the components will be shown on the page</p>
+<h3 id="2-4-Cons" tabindex="-1">2.4. Cons</h3>
+<p>The old page freezes before the transition</p>
+<h3 id="2-5-Conclusion" tabindex="-1">2.5. Conclusion</h3>
+<p>Only use this method when the freeze time is negligible. If you load 2 rows of data it’s okay, but for 20000 rows you should use Loaded</p>
+<h2 id="3-In-short" tabindex="-1">3. In short</h2>
+<p>Depending on the amount of data as well as the timing, use whichever of the two approaches fits</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-Phone/">CSharp / Windows Phone</a> <a href="/tags/data/">#data</a> <a href="/tags/loaded/">#loaded</a> <a href="/tags/onnavigatedto/">#onnavigatedto</a> </p>
+  <nav aria-label="More posts"><a href="/2013/10/12/windows-phone-textblock-and-textbox-tips-and-tricks-part-2/">Older<b lang="en">[Windows Phone] - TextBlock Tips and Tricks – Part 2 – TextBox too</b></a><a href="/2013/11/03/xach-laptop-len-va-san-lumia/">Newer<b lang="en">Xách Laptop lên và....săn lumia</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2013/11/02/windows-phone-where-to-put-load-data-method/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

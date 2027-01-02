@@ -1,0 +1,74 @@
+/* The shell every post shares. A design only sets these variables and styles its own content. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #121212);
+  --ink: light-dark(#161616, #ededed);
+  --dim: light-dark(#5c5c5c, #a8a8a8);
+  --rule: light-dark(#dcdcdc, #333);
+  --link: currentColor;
+  --mark: currentColor;
+  --head-bg: var(--bg);
+  --head-ink: var(--ink);
+  --shell: "Be Vietnam Pro", system-ui, sans-serif;
+  --text: var(--shell);
+  --gutter: max(5vw, 20px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 var(--text); overflow-wrap: break-word; }
+img, svg { max-width: 100%; height: auto; }
+img { display: block; }
+h1, h2, h3, h4 { line-height: 1.12; text-wrap: balance; margin: 0; }
+a { color: var(--link); text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid var(--focus, currentColor); outline-offset: 3px; }
+pre { overflow-x: auto; margin: 0; tab-size: 4; }
+code { font-family: "JetBrains Mono", ui-monospace, monospace; }
+:not(pre) > code { font-size: .9em; }
+figure { margin: 0; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 10; background: #fff; color: #000; padding: 10px 14px; }
+
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 12px var(--gutter); background: var(--head-bg); color: var(--head-ink); font: 400 .9375rem/1.4 var(--shell); }
+.site-header a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.site-header a:hover, .site-header [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+.brand { gap: 10px; font-weight: 600; }
+.site-header nav { display: flex; gap: 22px; }
+
+/* Code, the same in every design. Colours are light because code always sits on black. */
+.code { position: relative; }
+.code button { position: absolute; right: 0; top: 0; min-width: 84px; min-height: 44px; border: 0; background: #fff; color: #000; font: 600 .875rem var(--shell); cursor: pointer; border: 1px solid #000; }
+.code button:hover { background: #ddd; }
+.code button:focus-visible { outline-color: #00a2ff; }
+.token.keyword, .token.builtin { color: #ff7373; }
+.token.string { color: #62ff62; }
+.token.number, .token.class-name, .token.constant { color: #9db4ff; }
+.token.function { color: #fff; font-weight: 700; }
+.token.comment { color: #a6a6a6; }
+.token.punctuation, .token.operator { color: #d0d0d0; }
+
+.katex { font-size: 1.12em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 6px; }
+
+table { display: block; overflow-x: auto; border-collapse: collapse; }
+th, td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+iframe, video { max-width: 100%; }
+video { height: auto; }
+iframe.video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; margin-block: 24px; }
+
+.post-end { max-width: 760px; margin: 0 auto; padding: 32px var(--gutter) 0; font: 400 .9375rem/1.6 var(--shell); }
+.post-end p { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; }
+.post-end nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 20px 40px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.post-end nav a { display: block; color: var(--dim); text-decoration: none; }
+.post-end nav b { display: block; font-weight: 600; font-size: 1.125rem; line-height: 1.35; color: var(--ink); }
+.post-end nav a:hover b { text-decoration: underline; }
+
+.comments { max-width: 760px; margin: 0 auto; padding: 56px var(--gutter) 24px; font-family: var(--shell); }
+.comments h2 { font-size: 1.25rem; }
+.utterances { max-width: none; }
+#load-disqus { min-height: 44px; margin-top: 16px; padding: 0 18px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: 600 .9375rem var(--shell); cursor: pointer; }
+#load-disqus:hover { background: var(--ink); color: var(--bg); }
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 28px var(--gutter) 40px; border-top: 1px solid var(--rule); color: var(--dim); font: 400 .875rem/1.6 var(--shell); }
+.site-footer p { margin: 0; }
+.site-footer p + p { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+@media (max-width: 600px) { .brand img { width: 30px; height: 30px; } }

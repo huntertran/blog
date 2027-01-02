@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ASP.NET Identity] - 1 - Introduction | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="One of the most mysterious things when building websites with ASP.NET is the ASP.NET Identity system, also developed by Microsoft.">
+<link rel="canonical" href="https://huntertran.ca/2017/08/29/aspnet-identity-1-introduction/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[ASP.NET Identity] - 1 - Introduction">
+<meta property="og:description" content="One of the most mysterious things when building websites with ASP.NET is the ASP.NET Identity system, also developed by Microsoft.">
+<meta property="og:url" content="https://huntertran.ca/2017/08/29/aspnet-identity-1-introduction/">
+<meta property="og:image" content="https://huntertran.ca/share/2017/08/29/aspnet-identity-1-introduction/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[ASP.NET Identity] - 1 - Introduction">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2017-08-29">
+<meta property="article:tag" content="identity">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#e4522b;color:#1b0702">
+    <div class="post-title">
+      <h1>[ASP.NET Identity] - 1 - Introduction</h1>
+      <p><time datetime="2017-08-29">August 29, 2017</time></p>
+    </div>
+    <img src="/share/2017/08/29/aspnet-identity-1-introduction/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-How-it-evolved">1. How it evolved</a></li><li class="level-3"><a href="#1-1-Asp-net-Membership">1.1. Asp.net Membership</a></li><li class="level-3"><a href="#1-2-Asp-net-Simple-Membership">1.2. Asp.net Simple Membership</a></li><li class="level-3"><a href="#1-3-ASP-NET-Universal-Providers">1.3. ASP.NET Universal Providers</a></li><li class="level-3"><a href="#1-4-Asp-net-Identity">1.4. Asp.net Identity</a></li><li class="level-2"><a href="#2-Getting-started-with-ASP-NET-Identity">2. Getting started with ASP.NET Identity</a></li><li class="level-2"><a href="#3-Break-down">3. Break-down</a></li><li class="level-3"><a href="#3-1-Database">3.1. Database</a></li><li class="level-3"><a href="#3-2-Architecture-and-concepts">3.2. Architecture and concepts</a></li></ol>
+    </details>
+    <div class="prose">
+<p>One of the most mysterious things when building websites with ASP.NET is the ASP.NET Identity system, also developed by Microsoft. With quite a lot of hardcoding, plus many complex requirements around users and roles, Identity has bloated to an unbelievable size and is a tough bone to chew for anyone new to ASP.NET</p>
+<!-- more -->
+<!-- TOC -->
+<!-- /TOC -->
+<h2 id="1-How-it-evolved" tabindex="-1">1. How it evolved</h2>
+<p><a id="markdown-qu%C3%A1-tr%C3%ACnh-ph%C3%A1t-tri%E1%BB%83n" name="qu%C3%A1-tr%C3%ACnh-ph%C3%A1t-tri%E1%BB%83n"></a></p>
+<h3 id="1-1-Asp-net-Membership" tabindex="-1">1.1. Asp.net Membership</h3>
+<p><a id="markdown-asp.net-membership" name="asp.net-membership"></a></p>
+<p>Back around the year 2000, there was a clear need for websites with sign-in, member registration and all that. MS saw it, jumped in, and ASP.NET Membership was born</p>
+<p>This version was extremely limited + the DB was designed for SQL Server and couldn’t be changed + although the providers were designed to be swappable, mountains of hardcoding + developers’ assumption that SQL Server was mandatory made swapping them extremely painful + it couldn’t use OWIN</p>
+<h3 id="1-2-Asp-net-Simple-Membership" tabindex="-1">1.2. Asp.net Simple Membership</h3>
+<p><a id="markdown-asp.net-simple-membership" name="asp.net-simple-membership"></a></p>
+<p>By 2010, when WebMatrix was popular, MS immediately shipped a trimmed-down / upgraded version of Membership, but in short it still had too many problems</p>
+<h3 id="1-3-ASP-NET-Universal-Providers" tabindex="-1">1.3. ASP.NET Universal Providers</h3>
+<p><a id="markdown-asp.net-universal-providers" name="asp.net-universal-providers"></a></p>
+<p>When Azure arrived, MS still wouldn’t give up the Membership platform and released the Universal Providers version (a fancy name)</p>
+<p>Since it shared the same architectural foundation, all the earlier mistakes stayed exactly as they were</p>
+<h3 id="1-4-Asp-net-Identity" tabindex="-1">1.4. Asp.net Identity</h3>
+<p><a id="markdown-asp.net-identity" name="asp.net-identity"></a></p>
+<p>After far too much feedback, the asp.net team shipped this version, fixing the limitations above.</p>
+<ul>
+<li>Can be shared across many Frameworks (MVC, Forms, Web Pages, Web API, SingalR)</li>
+<li>Easy to add fields to the user profile</li>
+<li>Can plug in Storage other than SQL Server (a bit less suffering)</li>
+<li>Unit testable</li>
+<li>Uses claims (explained later)</li>
+<li>Good OWIN support</li>
+<li>Supports Azure Active Directory</li>
+<li>Installable via Nuget</li>
+</ul>
+<p>Let’s dive in</p>
+<h2 id="2-Getting-started-with-ASP-NET-Identity" tabindex="-1">2. Getting started with ASP.NET Identity</h2>
+<p><a id="markdown-b%E1%BA%AFt-%C4%91%E1%BA%A7u-v%E1%BB%9Bi-asp.net-identity" name="b%E1%BA%AFt-%C4%91%E1%BA%A7u-v%E1%BB%9Bi-asp.net-identity"></a></p>
+<blockquote>
+<p>See the code here: <a href="https://github.com/cuoilennaocacban/ASP.NETIdentty2">ASP.NET Identity 2 clone on GitHub</a></p>
+</blockquote>
+<p>To understand it better, create a Sample Project with ASP.NET and pick Individual for Identity. File &gt; New &gt; Project…</p>
+<figure class="landscape"><img src="/images/flickr/4408/36631193821_b2fea13a5c_o.png" alt="New Project" width="955" height="660" loading="lazy"><figcaption>New Project</figcaption></figure>
+<p>Right after it’s created you can hit run immediately</p>
+<figure class="landscape"><img src="/images/flickr/4402/35961354023_95481c7d6a_o.png" alt="Run Project" width="517" height="237" loading="lazy"><figcaption>Run Project</figcaption></figure>
+<h2 id="3-Break-down" tabindex="-1">3. Break-down</h2>
+<p><a id="markdown-break-down" name="break-down"></a></p>
+<p>Now let’s look at Identity piece by piece</p>
+<h3 id="3-1-Database" tabindex="-1">3.1. Database</h3>
+<p><a id="markdown-database" name="database"></a></p>
+<h4 id="3-1-1-Connecting-to-the-database" tabindex="-1">3.1.1. Connecting to the database</h4>
+<p><a id="markdown-k%E1%BA%BFt-n%E1%BB%91i-t%E1%BB%9Bi-database" name="k%E1%BA%BFt-n%E1%BB%91i-t%E1%BB%9Bi-database"></a></p>
+<p>By default Identity uses a connection string named “DefaultConnection”. Open <code>Models/IdentityModels</code></p>
+<pre class="language-cs"><code class="language-cs"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">ApplicationDbContext</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">IdentityDbContext<span class="token punctuation">&lt;</span>ApplicationUser<span class="token punctuation">></span></span></span>
+<span class="token punctuation">{</span> 
+    <span class="token keyword">public</span> <span class="token function">ApplicationDbContext</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">:</span> <span class="token keyword">base</span><span class="token punctuation">(</span><span class="token string">"DefaultConnection"</span><span class="token punctuation">,</span> <span class="token named-parameter punctuation">throwIfV1Schema</span><span class="token punctuation">:</span> <span class="token boolean">false</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name">ApplicationDbContext</span> <span class="token function">Create</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">ApplicationDbContext</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Open Web.config, look for <code>DefaultConnection</code> and you’ll see its connection string pointing at the Database</p>
+<pre class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>connectionStrings</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>add</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>DefaultConnection<span class="token punctuation">"</span></span>
+       <span class="token attr-name">connectionString</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Data Source=(LocalDb)\\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\\aspnet-LearnIdentity2-20170824112720.mdf;Initial Catalog=aspnet-LearnIdentity2-20170824112720;Integrated Security=True<span class="token punctuation">"</span></span>
+       <span class="token attr-name">providerName</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>System.Data.SqlClient<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>connectionStrings</span><span class="token punctuation">></span></span></code></pre>
+<p>So Identity, depending on the framework you use, uses LocalDb or SQL Server. Connect to this db with SQL Server Management Studio and you’ll see it sitting right there</p>
+<figure class="landscape"><img src="/images/flickr/4337/36631439311_5da8d15c1a_o.png" alt="The Database in LocalDb" width="439" height="418" loading="lazy"><figcaption>The Database in LocalDb</figcaption></figure>
+<p>So do you wonder how Identity managed to create a database just from running the project?</p>
+<h4 id="3-1-2-Code-first" tabindex="-1">3.1.2. Code first</h4>
+<p><a id="markdown-code-first" name="code-first"></a></p>
+<p>To answer that question: since EF4, MS introduced a completely new approach called Code first, alongside the traditional Database First approach we’ve always had. With this approach the Dev only focuses on their code, and the db is created by EF to match the dev’s code</p>
+<p>A basic flow is: the Dev writes the models and classes -&gt; hits F5 -&gt; EF creates / maps the database -&gt; the app starts up with the created / mapped database</p>
+<h4 id="3-1-3-The-structure" tabindex="-1">3.1.3. The structure</h4>
+<p><a id="markdown-c%E1%BA%A5u-tr%C3%BAc" name="c%E1%BA%A5u-tr%C3%BAc"></a></p>
+<p>Identity creates 5 tables in the DB, and each table is related to the others</p>
+<figure class="landscape"><img src="/images/flickr/4381/35961946823_1e233cd9ef_o.png" alt="Db Structure" width="797" height="414" loading="lazy"><figcaption>Db Structure</figcaption></figure>
+<p>All the Id columns use nvarchar(128) and store GUID codes</p>
+<h3 id="3-2-Architecture-and-concepts" tabindex="-1">3.2. Architecture and concepts</h3>
+<p><a id="markdown-ki%E1%BA%BFn-tr%C3%BAc-v%C3%A0-c%C3%A1c-kh%C3%A1i-ni%E1%BB%87m" name="ki%E1%BA%BFn-tr%C3%BAc-v%C3%A0-c%C3%A1c-kh%C3%A1i-ni%E1%BB%87m"></a></p>
+<h4 id="3-2-1-AspNetUsers" tabindex="-1">3.2.1. AspNetUsers</h4>
+<p><a id="markdown-aspnetusers" name="aspnetusers"></a></p>
+<p><strong>PasswordHash</strong></p>
+<p>Identity doesn’t store the password directly as plain text (so that if your Db gets hacked, the hacker still doesn’t know the password) <code>ASP.NETIdentty2/src/Microsoft.AspNet.Identity.Core/Crypto.cs</code></p>
+<p>Identity hashes your password using a 128 bit salt string. Generally you don’t need to worry about the encryption algorithm :D</p>
+<p>In Identity Core this algorithm changed, so converting from Identity 2 to 3 needs a bit of reconfiguration</p>
+<p><strong>SecurityStamp</strong></p>
+<p>Basically, the SecurityStamp is used to validate a request. Say you change your password on this machine while another machine still holds the cookie: as soon as the password changes, the SecurityStamp changes and the cookies on all the other machines become invalid</p>
+<h4 id="3-2-2-AspNetUserLogins" tabindex="-1">3.2.2. AspNetUserLogins</h4>
+<p><a id="markdown-aspnetuserlogins" name="aspnetuserlogins"></a></p>
+<p>This table is responsible for logging in with third-party service accounts like Google, Facebook, Twitter, and so on</p>
+<p><strong>LoginProvider</strong></p>
+<p>The name of the Service used to log in (for example “Facebook”, “Google”)</p>
+<p><strong>ProviderKey</strong></p>
+<p>A unique key the service gives you; this key is tied to your account at that service</p>
+<p>All 3 of these fields together form the primary key. Which means 1 user can sign in through several different services</p>
+<p>This table lets Identity use OWIN</p>
+<h4 id="3-2-3-AspNetUserClaims" tabindex="-1">3.2.3. AspNetUserClaims</h4>
+<p><a id="markdown-aspnetuserclaims" name="aspnetuserclaims"></a></p>
+<p>A <code>claim</code> is an act where some subject states something about itself or about other subjects.</p>
+<blockquote>
+<p>Example: User A claims that A has the right to view images</p>
+</blockquote>
+<p><strong><code>Claim-base Security</code></strong> Identity supports 2 kinds of Security: Role-base Security and Claim-base Security. Role-base security is covered later in this blog post</p>
+<p><strong>A real-world example</strong></p>
+<p>Claim-base Security is all around us. A real-world example is flying. To fly you have to bring your ID/Passport + your plane ticket:</p>
+<ol>
+<li><code>Authentication</code>: the checkpoint staff compare your face with your ID/Passport</li>
+<li><code>Authorization</code>: the staff check your ticket to see whether it’s genuine, which row and which seat, and finally issue you a boarding pass. So this boarding pass holds quite a lot of information: flight number, seat, passenger name, and often a black magnetic strip on the back holding the encrypted code of that boarding pass to prove it is a real boarding pass and not a fake. This boarding pass is exactly a set of <code>claim</code>s, issued by an <code>issuer</code>. When you get to the airport and present these <code>claim</code>s, the staff simply check these claims against the database and let you board the plane. Note also that this boarding pass can be issued by several sources: directly at the check-in counter, or by a ticket agent. Those sources are called <code>issuer</code>s. In software, this set of claims is called a <code>security token</code>. Each security token is signed by the <code>issuer</code> that created it. An app with <code>claim-base security</code> requires the user to authenticate their account, and grants the necessary permissions depending on the claims they hold.</li>
+</ol>
+<p><strong>Role-base Security</strong></p>
+<p>Besides claims, Identity also gives you Role-base Security</p>
+<p>Roles are easy to understand. A user can be added to many roles, and each role gives that user certain permissions</p>
+<p>In the next post we’ll dig into the ASP.NET Identity code</p>
+<blockquote>
+<p>See the code here: <a href="https://github.com/cuoilennaocacban/ASP.NETIdentty2">ASP.NET Identity 2 clone on GitHub</a></p>
+</blockquote>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/ASP-NET/">CSharp / ASP.NET</a> <a href="/tags/identity/">#identity</a> </p>
+  <nav aria-label="More posts"><a href="/2017/08/02/wordpress-install-wordpress-to-docker-containers-from-windows/">Older<b lang="en">Wordpress - Install Wordpress to Docker containers from Windows</b></a><a href="/2017/12/10/asp-net-core-2-0-dung-vscode-va-target-net-framework/">Newer<b lang="en">[ASP.NET Core 2.0] - dùng VSCode và target .NET Framework</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2017/08/29/aspnet-identity-1-introduction/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

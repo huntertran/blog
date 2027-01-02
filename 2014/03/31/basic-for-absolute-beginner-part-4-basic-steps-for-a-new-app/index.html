@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Basic for Absolute Beginner] – [Part 4] – Basic Steps for a new app | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="[Basic for Absolute Beginner] – [Part 1] – Layout with XAML">
+<link rel="canonical" href="https://huntertran.ca/2014/03/31/basic-for-absolute-beginner-part-4-basic-steps-for-a-new-app/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Basic for Absolute Beginner] – [Part 4] – Basic Steps for a new app">
+<meta property="og:description" content="[Basic for Absolute Beginner] – [Part 1] – Layout with XAML">
+<meta property="og:url" content="https://huntertran.ca/2014/03/31/basic-for-absolute-beginner-part-4-basic-steps-for-a-new-app/">
+<meta property="og:image" content="https://huntertran.ca/share/2014/03/31/basic-for-absolute-beginner-part-4-basic-steps-for-a-new-app/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Basic for Absolute Beginner] – [Part 4] – Basic Steps for a new app">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2014-03-31">
+<meta property="article:tag" content="windows phone">
+<meta property="article:tag" content="windows store">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>[Basic for Absolute Beginner] – [Part 4] – Basic Steps for a new app</h1>
+      <p><time datetime="2014-03-31">March 31, 2014</time></p>
+    </div>
+    <img src="/share/2014/03/31/basic-for-absolute-beginner-part-4-basic-steps-for-a-new-app/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#In-the-same-series">In the same series:</a></li><li class="level-2"><a href="#Table-of-contents">Table of contents</a></li><li class="level-2"><a href="#1-Coming-up-with-the-idea">1 Coming up with the idea</a></li><li class="level-3"><a href="#1-1-Sharpening-your-idea">1.1 Sharpening your idea</a></li><li class="level-3"><a href="#1-2-Stick-to-the-plan">1.2 Stick to the plan</a></li><li class="level-2"><a href="#2-Creating-the-project">2 Creating the project</a></li><li class="level-3"><a href="#2-1-Installing-the-Nuget-packages-you-need">2.1 Installing the Nuget packages you need</a></li><li class="level-3"><a href="#2-2-Creating-the-main-folders">2.2 Creating the main folders</a></li><li class="level-3"><a href="#2-3-You-need-a-file-for-the-ViewModel-or-StaticData">2.3 You need a file for the ViewModel, or StaticData</a></li><li class="level-2"><a href="#3-The-basic-Pages-you-must-have">3 The basic Pages you must have</a></li><li class="level-3"><a href="#3-1-About">3.1 About</a></li><li class="level-3"><a href="#3-2-Setting">3.2 Setting</a></li><li class="level-2"><a href="#4-Preparing-the-data">4 Preparing the data</a></li><li class="level-3"><a href="#4-1-Creating-the-Model">4.1 Creating the Model</a></li><li class="level-3"><a href="#4-2-Where-in-the-code-behind-do-you-Load-Data">4.2 Where in the code behind do you Load Data?</a></li></ol>
+    </details>
+    <div class="prose">
+<figure class="landscape"><img src="/images/2014/03/13527961224_118ccd2b50_o.png" alt="" width="725" height="545" loading="lazy"><figcaption></figcaption></figure>
+<p><a href="http://cuoilennaocacban2.wordpress.com/2013/11/22/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/">[Basic for Absolute Beginner] – [Part 1] – Layout with XAML</a></p>
+<p><a href="http://cuoilennaocacban2.wordpress.com/2014/01/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/">[Basic for Absolute Beginner] – [Part 2] – Layout with XAML</a></p>
+<p><a href="http://cuoilennaocacban2.wordpress.com/2014/02/26/basic-for-absolute-beginner-part-3-apps-structure-and-how-customized-it/">[Basic for Absolute Beginner] – [Part 3] – App’s Structure and how to customize it</a></p>
+<p>So you now know how to lay out a UI with XAML and how an app is structured. Now let’s move on to the basic steps for creating a new app</p>
+<p>Hold on — in those 2 parts you already created quite a few “New Projects”, right? Now you’ll get to know it properly</p>
+<!-- more -->
+<h2 id="In-the-same-series" tabindex="-1">In the same series:</h2>
+<p><a href="https://huntertran.ca/2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/">[Basic for Absolute Beginner] – [Part 1] – Layout with XAML 1</a></p>
+<p><a href="/2014/01/20/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/">[Basic for Absolute Beginner] – [Part 2] – Layout with XAML 2</a></p>
+<p><a href="https://huntertran.ca/2014/02/26/basic-for-absolute-beginner-part-3-apps-structure-and-how-customized-it/">[Basic for Absolute Beginner] – [Part 3] – App’s Structure and how to customize it</a></p>
+<p><a href="https://huntertran.ca/2014/03/31/basic-for-absolute-beginner-part-4-basic-steps-for-a-new-app/">[Basic for Absolute Beginner] – [Part 4] – Basic Steps for a new app</a></p>
+<p><a href="https://huntertran.ca/2014/04/04/basic-for-absolute-beginner-part-5-analytics-for-your-apps/">[Basic for Absolute Beginner] – [Part 5] – Analytics for your apps</a></p>
+<p><a href="https://huntertran.ca/2014/05/02/basic-for-absolute-beginner-part-6-source-control/">[Basic for Absolute Beginner] - [Part 6] - Source Control</a></p>
+<h2 id="Table-of-contents" tabindex="-1">Table of contents</h2>
+<h2 id="1-Coming-up-with-the-idea" tabindex="-1"><strong>1 Coming up with the idea</strong></h2>
+<p>The idea shapes your app. Never start writing a new app when you have no idea what your app is going to do</p>
+<p>Out of ideas? Go to the google play store or the Apple App Store and learn from the nice apps there — but don’t copy them. Take their idea, improve it, make it better, using the method below</p>
+<h3 id="1-1-Sharpening-your-idea" tabindex="-1"><strong>1.1 Sharpening your idea</strong></h3>
+<p>Once you have an idea, the next thing you do is judge that idea.</p>
+<p>It sounds pretty funny, but I recommend writing this sentence down on paper:</p>
+<blockquote>
+<p><em><strong>“[App name] is the best app of its kind in [main feature], [standout point]”</strong></em></p>
+</blockquote>
+<p>For example: <em><strong>“Karaoke Online Free is the best app of its kind in singing karaoke on windows phone, it helps people singing at most 2 taps”</strong></em></p>
+<p>App name: <strong>Karaoke Online Free</strong> (search the store and you’ll find this app has over 4000 reviews, averaging 4.3 stars)</p>
+<p>Main feature: <strong>singing karaoke on a windows phone</strong></p>
+<p>Standout point: <strong>extremely simple to use, only 2 taps and you’re singing</strong></p>
+<h3 id="1-2-Stick-to-the-plan" tabindex="-1"><strong>1.2 Stick to the plan</strong></h3>
+<p>You have a powerful “review” sentence you just wrote — stick to it. Suppose that once you’re done it takes 3 taps, or 4 taps, before you can sing: then your app is still not finished.</p>
+<p>The worst thing is when the “main feature” your app provides isn’t perfect. If the plan was singing karaoke on the phone and in the end all you built was looking up songs or lyrics, then the idea failed completely, because the app you wrote isn’t for that purpose.</p>
+<h2 id="2-Creating-the-project" tabindex="-1"><strong>2 Creating the project</strong></h2>
+<p>Creating a new Project — way too easy by now, right?</p>
+<h3 id="2-1-Installing-the-Nuget-packages-you-need" tabindex="-1"><strong>2.1 Installing the Nuget packages you need</strong></h3>
+<p>Your app will need some external libraries, and those libraries can be installed through Nuget: <a href="http://cuoilennaocacban2.wordpress.com/2013/11/11/visual-studio-nuget-the-magician/">[Visual Studio] NUGET the Magician</a></p>
+<p>A few nice Nuget packages:</p>
+<ul>
+<li>HTMLAgilityPack: for working with HTML strings</li>
+<li>JSON.NET: for working with json data</li>
+<li>Windows Phone Toolkit: a toolkit of extra controls and utilities for your app</li>
+</ul>
+<h3 id="2-2-Creating-the-main-folders" tabindex="-1"><strong>2.2 Creating the main folders</strong></h3>
+<p>Put every page you create in a folder named PageGroups. This makes managing the code easier, editing easier, and you always know where a piece of code lives. If the app gets more complex, create a folder inside PageGroups for each content area, for example “LoginGroup” or “SettingGroup”</p>
+<p>Put all the shared code in a folder named Utilities. Shared code can be a unit conversion method or a method that fetches data from an API — they can be called from any page in the app (those methods are “Static”, of course)</p>
+<p>Create a folder for the Data or Database. You don’t want the Database sitting right outside the Project</p>
+<p>Create a Folder for the Data Models, and a folder for CustomControl</p>
+<blockquote>
+<p>Bottom line: create a folder for everything you can group together. Remember, a folder can hold more folders. Keep them tightly organized</p>
+</blockquote>
+<h3 id="2-3-You-need-a-file-for-the-ViewModel-or-StaticData" tabindex="-1"><strong>2.3 You need a file for the ViewModel, or StaticData</strong></h3>
+<p>If you already know MVC or MVVM, you know that in the examples they usually create the ViewModel classes right inside App.xaml.cs</p>
+<p>So why not create a dedicated file just to hold those classes?</p>
+<p>Create a new file named “ViewModelInstances” to hold the ViewModels, and declare the ViewModels the same way as before</p>
+<p>You will also need a file called StaticData, to store intermediate data that lives for the whole runtime of the app</p>
+<h2 id="3-The-basic-Pages-you-must-have" tabindex="-1"><strong>3 The basic Pages you must have</strong></h2>
+<h3 id="3-1-About" tabindex="-1"><strong>3.1 About</strong></h3>
+<p>About talks about you and your app. An About page takes about 5 minutes to build, but it gives you an impressive app</p>
+<p>An about page can even do the following:</p>
+<ul>
+<li>Remind users to Rate and Review your app</li>
+<li>Let users send feedback, or UserVoice</li>
+<li>Show the change log</li>
+<li>Advertise your other apps</li>
+</ul>
+<h3 id="3-2-Setting" tabindex="-1"><strong>3.2 Setting</strong></h3>
+<p>Setting is the page where users can tweak some settings in your app. This page gives users the feeling that they “control” the app the way they want</p>
+<p>If your app has nothing to configure, this page isn’t needed. But think it through — apps written in a rush are usually low quality and have no options</p>
+<h2 id="4-Preparing-the-data" tabindex="-1"><strong>4 Preparing the data</strong></h2>
+<h3 id="4-1-Creating-the-Model" tabindex="-1"><strong>4.1 Creating the Model</strong></h3>
+<p>The Model is your data structure. Usually you have to create it by hand.</p>
+<p>However, if you receive data as Json, there is a more fun way to automate this: <a href="https://jsonutils.com/">JsonUtils</a></p>
+<figure class="landscape"><img src="/images/flickr/4590/25062147588_bdc3372aa0_o.png" alt="" width="1242" height="907" loading="lazy"><figcaption></figcaption></figure>
+<blockquote>
+<ol>
+<li>Pick C# as the language</li>
+<li>Use Pascal Case for the property names</li>
+<li>Use JsonProperty as the Property</li>
+<li>Paste your json data here</li>
+<li>Hit Submit</li>
+</ol>
+</blockquote>
+<p>Also, if you use the Binding mechanism, you’ll want to inherit from the INotifyPropertyChanged Interface</p>
+<p>And the Resharper toolset will help you out</p>
+<p>Read more about Resharper here: <a href="http://cuoilennaocacban2.wordpress.com/2014/01/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/">[Windows Phone – Silverlight] Layout with XAML – Basic for Absolute Beginner – Part 2</a>, section 2.1</p>
+<h3 id="4-2-Where-in-the-code-behind-do-you-Load-Data" tabindex="-1"><strong>4.2 Where in the code behind do you Load Data?</strong></h3>
+<p>Loading data is something you must do. But where do you load it? Put it in the wrong place and your app responds slowly to the user, and you get bad reviews</p>
+<p>And there is a whole blog post about it: <a href="http://cuoilennaocacban2.wordpress.com/2013/11/02/windows-phone-where-to-put-load-data-method/">[Windows Phone] Where to put load data method?</a></p>
+<p>That’s it — use the knowledge from the Layout with XAML posts and start designing and building your first real Windows Phone app</p>
+<p>Have fun ;)</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-Phone/">CSharp / Windows Phone</a> <a href="/tags/windows-phone/">#windows phone</a> <a href="/tags/windows-store/">#windows store</a> </p>
+  <nav aria-label="More posts"><a href="/2014/02/26/basic-for-absolute-beginner-part-3-apps-structure-and-how-customized-it/">Older<b lang="en">[Basic for Absolute Beginner] – [Part 3] – App’s Structure and how customized it</b></a><a href="/2014/04/04/basic-for-absolute-beginner-part-5-analytics-for-your-apps/">Newer<b lang="en">[Basic for Absolute Beginner] – [Part 5] – Analytics for your apps</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2014/03/31/basic-for-absolute-beginner-part-4-basic-steps-for-a-new-app/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

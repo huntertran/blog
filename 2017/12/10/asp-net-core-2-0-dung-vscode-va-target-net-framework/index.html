@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ASP.NET Core 2.0] - dùng VSCode và target .NET Framework | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="If Visual Studio Community feels too heavy but you still want to build websites with asp.net targeting the .net framework, why not use VSCode?">
+<link rel="canonical" href="https://huntertran.ca/2017/12/10/asp-net-core-2-0-dung-vscode-va-target-net-framework/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[ASP.NET Core 2.0] - dùng VSCode và target .NET Framework">
+<meta property="og:description" content="If Visual Studio Community feels too heavy but you still want to build websites with asp.net targeting the .net framework, why not use VSCode?">
+<meta property="og:url" content="https://huntertran.ca/2017/12/10/asp-net-core-2-0-dung-vscode-va-target-net-framework/">
+<meta property="og:image" content="https://huntertran.ca/share/2017/12/10/asp-net-core-2-0-dung-vscode-va-target-net-framework/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[ASP.NET Core 2.0] - dùng VSCode và target .NET Framework">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2017-12-10">
+<meta property="article:tag" content=".net core">
+<meta property="article:tag" content=".net framework">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#f08fb0;color:#2a0614">
+    <div class="post-title">
+      <h1>[ASP.NET Core 2.0] - dùng VSCode và target .NET Framework</h1>
+      <p><time datetime="2017-12-10">December 10, 2017</time></p>
+    </div>
+    <img src="/share/2017/12/10/asp-net-core-2-0-dung-vscode-va-target-net-framework/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Preparation">1. Preparation</a></li><li class="level-2"><a href="#2-The-setup-steps">2. The setup steps</a></li><li class="level-3"><a href="#2-1-Create-project">2.1. Create project</a></li><li class="level-3"><a href="#2-2-editing-the-project-to-target-NET-Framework-4-7-1-or-4-6-1">2.2. editing the project to target .NET Framework 4.7.1 (or 4.6.1)</a></li><li class="level-3"><a href="#2-3-Compile-Run-and-Debug">2.3. Compile, Run and Debug</a></li><li class="level-3"><a href="#2-4-Run-and-Debug">2.4. Run and Debug</a></li></ol>
+    </details>
+    <div class="prose">
+<p>If Visual Studio Community feels too heavy but you still want to build websites with asp.net targeting the .net framework, why not use VSCode?</p>
+<p>Ironically, OmniSharp doesn’t support .net core 2 in vscode yet, but this post shows you how to get past that limitation</p>
+<p>Note that this only works on windows</p>
+<!-- more -->
+<h2 id="1-Preparation" tabindex="-1">1. Preparation</h2>
+<ul>
+<li>VSCode :v : <a href="https://code.visualstudio.com/">https://code.visualstudio.com/</a></li>
+<li>The C# for Visual Studio Code (powered by OmniSharp) extension
+<ul>
+<li>A few other Extensions like <strong>Debugger for Chrome</strong>, <strong>Beautify</strong>, <strong>html css support</strong>, <strong>indent-rainbow</strong>, <strong>indenticator</strong>, <strong>material icon theme</strong>, <strong>sass lint</strong>, <strong>sort lines</strong></li>
+</ul>
+</li>
+<li>The .NET Framework 4.7.1 developer pack: <a href="https://www.microsoft.com/net/download/thank-you/net471-developer-pack">https://www.microsoft.com/net/download/thank-you/net471-developer-pack</a></li>
+<li>Build Tools for Visual Studio 2017 (MSBuild is licensed under the MIT license): <a href="https://www.visualstudio.com/thank-you-downloading-visual-studio/?sku=BuildTools&amp;rel=15">https://www.visualstudio.com/thank-you-downloading-visual-studio/?sku=BuildTools&amp;rel=15</a></li>
+</ul>
+<blockquote></blockquote>
+<figure class="landscape"><img src="/images/flickr/4531/24089620797_59f8abe75b_o.png" alt="" width="864" height="482" loading="lazy"><figcaption></figcaption></figure>
+<p>IF YOU USE .NET FRAMEWORK 4.6.1, also install the following nuget package in the project to get rid of the intellisense-related errors</p>
+<pre class="language-s"><code class="language-s">dotnet add package NETStandard.Library.NETFramework --version 2.0.0-preview2-25405-01</code></pre>
+<h2 id="2-The-setup-steps" tabindex="-1">2. The setup steps</h2>
+<h3 id="2-1-Create-project" tabindex="-1">2.1. Create project</h3>
+<p>Open VSCode -&gt; Open Folder -&gt; point at the folder that will hold all your code. Views &gt; Integrated Terminal, then type</p>
+<pre class="language-s"><code class="language-s">dotnet new mvc</code></pre>
+<p>The SDK creates all the folders and files you need. Other options when creating a project: <a href="https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-new?tabs=netcore2x">‘dotnet new’ command at docs.microsoft.com</a></p>
+<h3 id="2-2-editing-the-project-to-target-NET-Framework-4-7-1-or-4-6-1" tabindex="-1">2.2. editing the project to target .NET Framework 4.7.1 (or 4.6.1)</h3>
+<p>In the root folder of the newly created project, open the <code>YourProjectName.csproj</code> file and edit it like this</p>
+<pre class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Project</span> <span class="token attr-name">Sdk</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Microsoft.NET.Sdk.Web<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+ 
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>PropertyGroup</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>TargetFramework</span><span class="token punctuation">></span></span>net471<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>TargetFramework</span><span class="token punctuation">></span></span>
+    <span class="token comment">&lt;!--RuntimeIdentifier is based on your local machine. A list of all available values here--></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>RuntimeIdentifier</span><span class="token punctuation">></span></span>win10-x64<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>RuntimeIdentifier</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>PropertyGroup</span><span class="token punctuation">></span></span>
+ 
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ItemGroup</span><span class="token punctuation">></span></span>
+    <span class="token comment">&lt;!--These are nuget package targeting .net framework, dependency is .NET Standard 2.0, which is supported by .net framework 4.7.1--></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>PackageReference</span> <span class="token attr-name">Include</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Microsoft.AspNetCore<span class="token punctuation">"</span></span> <span class="token attr-name">Version</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2.0.1<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>PackageReference</span> <span class="token attr-name">Include</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Microsoft.AspNetCore.Mvc<span class="token punctuation">"</span></span> <span class="token attr-name">Version</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2.0.1<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>PackageReference</span> <span class="token attr-name">Include</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Microsoft.AspNetCore.Mvc.Razor.ViewCompilation<span class="token punctuation">"</span></span> <span class="token attr-name">Version</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2.0.1<span class="token punctuation">"</span></span> <span class="token attr-name">PrivateAssets</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>All<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>PackageReference</span> <span class="token attr-name">Include</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Microsoft.AspNetCore.StaticFiles<span class="token punctuation">"</span></span> <span class="token attr-name">Version</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2.0.1<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>PackageReference</span> <span class="token attr-name">Include</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Microsoft.VisualStudio.Web.BrowserLink<span class="token punctuation">"</span></span> <span class="token attr-name">Version</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2.0.1<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ItemGroup</span><span class="token punctuation">></span></span>
+ 
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ItemGroup</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>DotNetCliToolReference</span> <span class="token attr-name">Include</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Microsoft.VisualStudio.Web.CodeGeneration.Tools<span class="token punctuation">"</span></span> <span class="token attr-name">Version</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>2.0.1<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ItemGroup</span><span class="token punctuation">></span></span>
+ 
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>Project</span><span class="token punctuation">></span></span></code></pre>
+<h3 id="2-3-Compile-Run-and-Debug" tabindex="-1">2.3. Compile, Run and Debug</h3>
+<ol>
+<li>Debug &gt; Settings</li>
+</ol>
+<figure class="landscape"><img src="/images/flickr/4563/38068269685_37649c8f9e_o.png" alt="" width="480" height="371" loading="lazy"><figcaption></figcaption></figure>
+<ol>
+<li>
+<p>Pick <code>.NET Core</code> in the list</p>
+</li>
+<li>
+<p>Edit the <code>launch.json</code> file in the <code>.vscode</code> folder like this</p>
+</li>
+</ol>
+<figure class="portrait"><img src="/images/flickr/4683/27177480069_ee651b8559_o.png" alt="" width="704" height="749" loading="lazy"><figcaption></figcaption></figure>
+<ol start="3">
+<li>Create a new file in that same folder named <code>tasks.json</code> with the following code</li>
+</ol>
+<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+    <span class="token property">"version"</span><span class="token operator">:</span> <span class="token string">"2.0.0"</span><span class="token punctuation">,</span>
+    <span class="token property">"tasks"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+        <span class="token punctuation">{</span>
+            <span class="token property">"taskName"</span><span class="token operator">:</span> <span class="token string">"build"</span><span class="token punctuation">,</span>
+            <span class="token property">"command"</span><span class="token operator">:</span> <span class="token string">"dotnet"</span><span class="token punctuation">,</span>
+            <span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"process"</span><span class="token punctuation">,</span>
+            <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+                <span class="token string">"build"</span><span class="token punctuation">,</span>
+                <span class="token string">"${workspaceFolder}/StudyAspCore.csproj"</span>
+            <span class="token punctuation">]</span><span class="token punctuation">,</span>
+            <span class="token property">"problemMatcher"</span><span class="token operator">:</span> <span class="token string">"$msCompile"</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">]</span>
+<span class="token punctuation">}</span></code></pre>
+<h3 id="2-4-Run-and-Debug" tabindex="-1">2.4. Run and Debug</h3>
+<p>To run the application</p>
+<figure class="landscape"><img src="/images/flickr/4583/38918103882_b12ebfb671_o.png" alt="" width="441" height="333" loading="lazy"><figcaption></figcaption></figure>
+<p>You can also run the project with the Run button in the status bar</p>
+<figure class="landscape"><img src="/images/flickr/4594/38068348135_e554c5e5ca_o.png" alt="" width="469" height="137" loading="lazy"><figcaption></figcaption></figure>
+<p>To debug, just put a break point exactly where you need to debug</p>
+<figure class="landscape"><img src="/images/flickr/4599/38238463834_bf8bc671b6_o.png" alt="" width="864" height="670" loading="lazy"><figcaption></figcaption></figure>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/ASP-NET/">CSharp / ASP.NET</a> <a href="/categories/VSCode/">VSCode</a> <a href="/tags/net-core/">#.net core</a> <a href="/tags/net-framework/">#.net framework</a> </p>
+  <nav aria-label="More posts"><a href="/2017/08/29/aspnet-identity-1-introduction/">Older<b lang="en">[ASP.NET Identity] - 1 - Introduction</b></a><a href="/2018/01/12/asp-net-core-2-0-custom-tag-helper/">Newer<b lang="en">[ASP.NET Core 2.0] Custom Tag Helper</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2017/12/10/asp-net-core-2-0-dung-vscode-va-target-net-framework/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Windows Phone] Windows Phone Power Tools – the best way to work with Isolated Storage | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Isolated Storage is a storage area on Windows Phone which, exactly as its name says, is Isolated.">
+<link rel="canonical" href="https://huntertran.ca/2013/09/13/windows-phone-windows-phone-power-tools-the-best-way-to-work-with-isolated-storage/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Windows Phone] Windows Phone Power Tools – the best way to work with Isolated Storage">
+<meta property="og:description" content="Isolated Storage is a storage area on Windows Phone which, exactly as its name says, is Isolated.">
+<meta property="og:url" content="https://huntertran.ca/2013/09/13/windows-phone-windows-phone-power-tools-the-best-way-to-work-with-isolated-storage/">
+<meta property="og:image" content="https://huntertran.ca/share/2013/09/13/windows-phone-windows-phone-power-tools-the-best-way-to-work-with-isolated-storage/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Windows Phone] Windows Phone Power Tools – the best way to work with Isolated Storage">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2013-09-13">
+<meta property="article:tag" content="isolated storage">
+<meta property="article:tag" content="power tools">
+<meta property="article:tag" content="windows phone">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>[Windows Phone] Windows Phone Power Tools – the best way to work with Isolated Storage</h1>
+      <p><time datetime="2013-09-13">September 13, 2013</time></p>
+    </div>
+    <img src="/share/2013/09/13/windows-phone-windows-phone-power-tools-the-best-way-to-work-with-isolated-storage/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Installation">1. Installation</a></li><li class="level-2"><a href="#2-Usage">2. Usage</a></li><li class="level-3"><a href="#2-1-Install-Update">2.1. Install | Update</a></li><li class="level-3"><a href="#2-2-Dev-Apps">2.2. Dev Apps</a></li><li class="level-3"><a href="#2-3-Guild">2.3. Guild</a></li><li class="level-3"><a href="#2-4-Name">2.4. Name</a></li><li class="level-3"><a href="#2-5-Isolated-Storage">2.5. Isolated Storage</a></li><li class="level-3"><a href="#2-6-The-Get-button">2.6. The Get button</a></li><li class="level-3"><a href="#2-7-The-Put-File-button">2.7. The Put File button</a></li><li class="level-3"><a href="#2-8-The-Put-Directory-button">2.8. The Put Directory button</a></li><li class="level-3"><a href="#2-9-The-Delete-button">2.9. The Delete button</a></li><li class="level-3"><a href="#2-10-Profile-Beta">2.10. Profile (Beta)</a></li><li class="level-3"><a href="#2-11-The-workaround">2.11. The workaround</a></li><li class="level-2"><a href="#3-Conclusion">3. Conclusion</a></li></ol>
+    </details>
+    <div class="prose">
+<p>Isolated Storage is a storage area on Windows Phone which, exactly as its name says, is Isolated. Isolated means other apps cannot access it, and you cannot access other apps either (unless you have root, which is only for the Lumia 710 cooked rom)</p>
+<p>So while developing an app, how do you access this storage in a visual, lively and easy way?</p>
+<!-- more -->
+<p>There is a way, and in my opinion it is the best one: extremely visual, lively and easy to work with. You don’t have to type a single command to run it, unlike the Isolated Storage Explorer Tool</p>
+<h2 id="1-Installation" tabindex="-1">1. Installation</h2>
+<p>Download and install it from: <a href="http://wptools.codeplex.com/">Windows Phone Power Tools on CodePlex</a></p>
+<h2 id="2-Usage" tabindex="-1">2. Usage</h2>
+<p>Open any Windows Phone project, Run with Emulator (or Device)</p>
+<p><a href="http://www.flickr.com/photos/28322228@N04/9739566696/"><img src="http://cuoilennaocacban2.files.wordpress.com/2013/09/14-09-2013-10-47-34-am.png" alt="14-09-2013 10-47-34 AM" title="14-09-2013 10-47-34 AM"></a></p>
+<p>You have to wait until the app actually starts running on the Emulator or device, then go back to Power Tools and hit Connect — remember to pick the same device you are building the project against</p>
+<p><a href="http://www.flickr.com/photos/28322228@N04/9737431929/"><img src="http://cuoilennaocacban2.files.wordpress.com/2013/09/14-09-2013-11-04-20-am.png" alt="14-09-2013 11-04-20 AM" title="14-09-2013 11-04-20 AM"></a></p>
+<p>And that’s it</p>
+<h3 id="2-1-Install-Update" tabindex="-1">2.1. Install | Update</h3>
+<p>This part lets you install a new app or update an app that already exists on the device. All you need is a running Emulator (or a connected device) and the app’s XAP file. For Windows Phone 7 you also need Zune. You can only install apps that have not been signed by the store (an already signed app cannot be installed). And you can only update apps that are being developed</p>
+<h3 id="2-2-Dev-Apps" tabindex="-1">2.2. Dev Apps</h3>
+<p><a href="http://www.flickr.com/photos/28322228@N04/9739591682/"><img src="http://cuoilennaocacban2.files.wordpress.com/2013/09/14-09-2013-11-07-46-am.png" alt="14-09-2013 11-07-46 AM" title="14-09-2013 11-07-46 AM"></a></p>
+<p>This section lets you tweak a number of things about the app currently being developed on the device.</p>
+<h3 id="2-3-Guild" tabindex="-1">2.3. Guild</h3>
+<p>The Guild is your app’s identifier. Every app has its own Guild number. And this number gets overwritten once the app is uploaded and verified on the store</p>
+<h3 id="2-4-Name" tabindex="-1">2.4. Name</h3>
+<p>The name of your app. You can edit it to make things easier to read when you use Power Tools to develop several apps at the same time</p>
+<p><a href="http://www.flickr.com/photos/28322228@N04/9739602720/"><img src="http://cuoilennaocacban2.files.wordpress.com/2013/09/14-09-2013-11-10-52-am.png" alt="14-09-2013 11-10-52 AM" title="14-09-2013 11-10-52 AM"></a></p>
+<p><a href="http://www.flickr.com/photos/28322228@N04/9737458719/"><img src="http://cuoilennaocacban2.files.wordpress.com/2013/09/14-09-2013-11-11-42-am.png" alt="14-09-2013 11-11-42 AM" title="14-09-2013 11-11-42 AM"></a></p>
+<p>Press Enter after renaming, and your app now has a new name.</p>
+<p>You have to connect to the device once more for this change to show up in Isolated Storage. Click the <code>Connect to a device</code> button at the very top of Power Tools and connect again</p>
+<h3 id="2-5-Isolated-Storage" tabindex="-1">2.5. Isolated Storage</h3>
+<p><a href="http://www.flickr.com/photos/28322228@N04/9739619928/"><img src="http://cuoilennaocacban2.files.wordpress.com/2013/09/14-09-2013-11-14-05-am.png" alt="14-09-2013 11-14-05 AM" title="14-09-2013 11-14-05 AM"></a></p>
+<p>The main component of Power Tools</p>
+<blockquote>
+<p>If you still see your app as a Guild number string after renaming it in the Dev Apps section, click <code>connect to a device</code> on the title bar and reconnect to the emulator or device — you will see the app name change as expected</p>
+</blockquote>
+<p>This is exactly the Isolated Storage of the app you are running on the machine. This Isolated Storage reflects precisely everything you have in the real storage, laid out as a folder structure. Click any file or folder and its information shows up</p>
+<p><a href="http://www.flickr.com/photos/28322228@N04/9739643620/"><img src="http://cuoilennaocacban2.files.wordpress.com/2013/09/14-09-2013-11-15-59-am.png" alt="14-09-2013 11-15-59 AM" title="14-09-2013 11-15-59 AM"></a></p>
+<h3 id="2-6-The-Get-button" tabindex="-1">2.6. The Get button</h3>
+<p>The get button lets you take the file you have selected and save it on your computer. You can also double click a file to open it directly, but that is only a copy of the file you selected in Isolated Storage — any edit you make to that file will not be saved back into Isolated Storage</p>
+<h3 id="2-7-The-Put-File-button" tabindex="-1">2.7. The Put File button</h3>
+<p>This button lets you “put” a file into Isolated Storage. More precisely, it copies a file from your computer into Isolated Storage. The Overwrite Existing option overwrites a file with the same name</p>
+<h3 id="2-8-The-Put-Directory-button" tabindex="-1">2.8. The Put Directory button</h3>
+<p>Same as the put file button, but for a whole folder</p>
+<h3 id="2-9-The-Delete-button" tabindex="-1">2.9. The Delete button</h3>
+<p>Deletes a file from Isolated Storage. You cannot restore it. Think twice before deleting. Keep a copy of those files on your computer</p>
+<h3 id="2-10-Profile-Beta" tabindex="-1">2.10. Profile (Beta)</h3>
+<p>According to the developer, this tool helps you profile your app. In my testing, it doesn’t work all that well.</p>
+<ul>
+<li>Asks for administrator rights –&gt; granted administrator rights</li>
+<li>Asks to restart Power Tools –&gt; done</li>
+</ul>
+<p>During my testing, Power Tools crashed and could not be restarted. After reinstalling, there was no device in the list to connect to.</p>
+<h3 id="2-11-The-workaround" tabindex="-1">2.11. The workaround</h3>
+<p>Uninstall &gt; Reinstall &gt; Shut down the Emulator / Disconnect the device &gt; Start the Emulator again / Reconnect</p>
+<h2 id="3-Conclusion" tabindex="-1">3. Conclusion</h2>
+<p>Power Tools is, in my opinion, the best tool for working with Isolated Storage, but its Profile tool has some annoying bugs. Apart from that bug, everything is great</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-Phone/">CSharp / Windows Phone</a> <a href="/tags/isolated-storage/">#isolated storage</a> <a href="/tags/power-tools/">#power tools</a> <a href="/tags/windows-phone/">#windows phone</a> </p>
+  <nav aria-label="More posts"><a href="/2013/09/11/windows-phone-silverlight-uniform-to-fill-centered/">Older<b lang="en">[Windows Phone – Silverlight] Uniform to fill, centered</b></a><a href="/2013/09/18/windows-phone-input-scope/">Newer<b lang="en">[Windows Phone] Input Scope</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2013/09/13/windows-phone-windows-phone-power-tools-the-best-way-to-work-with-isolated-storage/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

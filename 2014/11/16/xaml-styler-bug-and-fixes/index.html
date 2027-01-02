@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAML Styler – Bug and fixes | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="For those who don’t know yet, XAML Styler is a small Visual Studio extension that reformats your xaml UI files to look nice.">
+<link rel="canonical" href="https://huntertran.ca/2014/11/16/xaml-styler-bug-and-fixes/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="XAML Styler – Bug and fixes">
+<meta property="og:description" content="For those who don’t know yet, XAML Styler is a small Visual Studio extension that reformats your xaml UI files to look nice.">
+<meta property="og:url" content="https://huntertran.ca/2014/11/16/xaml-styler-bug-and-fixes/">
+<meta property="og:image" content="https://huntertran.ca/share/2014/11/16/xaml-styler-bug-and-fixes/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="XAML Styler – Bug and fixes">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2014-11-16">
+<meta property="article:tag" content="extension">
+<meta property="article:tag" content="Visual Studio">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>XAML Styler – Bug and fixes</h1>
+      <p><time datetime="2014-11-16">November 16, 2014</time></p>
+    </div>
+    <img src="/share/2014/11/16/xaml-styler-bug-and-fixes/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#The-Good">The Good</a></li><li class="level-2"><a href="#The-Bad">The Bad</a></li><li class="level-3"><a href="#It’s-have-a-bug-annoying-bug">It’s have a bug, annoying bug</a></li><li class="level-2"><a href="#The-Ugly">The Ugly</a></li><li class="level-2"><a href="#How-to-use">How to use</a></li><li class="level-3"><a href="#Adjusting-the-properties">Adjusting the properties</a></li></ol>
+    </details>
+    <div class="prose">
+<p>For those who don’t know yet, XAML Styler is a small Visual Studio extension that reformats your xaml UI files to look nice.</p>
+<p>XAML Styler was built on top of the Beautiful Xaml extension, and was later published to the Visual Studio Gallery.</p>
+<!-- more -->
+<h2 id="The-Good" tabindex="-1">The Good</h2>
+<p>The stable XAML Styler for Visual 2010 and 2012 can be downloaded here</p>
+<p><a href="http://xamlstyler.codeplex.com/">http://xamlstyler.codeplex.com/</a></p>
+<h2 id="The-Bad" tabindex="-1">The Bad</h2>
+<p>The version above is only for 2012 and below. If you use Visual Studio 2013 and still want XAML Styler, here is your answer</p>
+<p>The Project’s main repository: <a href="https://github.com/nicovermeir/xamlstyler">https://github.com/nicovermeir/xamlstyler</a></p>
+<p>Download the built extension here: <a href="https://visualstudiogallery.msdn.microsoft.com/3de2a3c6-def5-42c4-924d-cc13a29ff5b7">https://visualstudiogallery.msdn.microsoft.com/3de2a3c6-def5-42c4-924d-cc13a29ff5b7</a></p>
+<h3 id="It’s-have-a-bug-annoying-bug" tabindex="-1">It’s have a bug, annoying bug</h3>
+<p>The XAML Styler for 2013 has a very annoying bug: it adds a lot of blank lines to your XAML code. The workaround?</p>
+<h2 id="The-Ugly" tabindex="-1">The Ugly</h2>
+<p>Structurally, 2012 and 2013 aren’t that far apart. Someone downloaded the whole 2012 XAML Styler and rebuilt it to fit Visual Studio 2013</p>
+<p><a href="http://www.spikie.be/blog/post/2013/11/13/.aspx">http://www.spikie.be/blog/post/2013/11/13/.aspx</a></p>
+<p>That page is a bit confusing though. To make downloading easier, I re-uploaded it to box.com</p>
+<p><a href="https://app.box.com/s/5qi6fj9sqb88412tsgf5">https://app.box.com/s/5qi6fj9sqb88412tsgf5</a></p>
+<p>Note that this version has no version control, meaning it won’t update itself when a new version comes out.</p>
+<h2 id="How-to-use" tabindex="-1">How to use</h2>
+<p>After downloading, restart Visual Studio so the Extension takes effect</p>
+<p>Open any XAML file, right click and pick Beautiful XAML</p>
+<figure class=""><img src="https://farm8.staticflickr.com/7569/15805843611_61f1d5ce4f_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Before formatting</p>
+<figure class=""><img src="https://farm6.staticflickr.com/5612/15188291573_8707455bf8_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>After formatting</p>
+<figure class=""><img src="https://farm6.staticflickr.com/5616/15805857981_77e68fecc3_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h3 id="Adjusting-the-properties" tabindex="-1">Adjusting the properties</h3>
+<p>Go to Tools &gt; Option</p>
+<figure class=""><img src="https://farm6.staticflickr.com/5615/15807753295_85a73c7f39_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Pick XAML Styler at the very bottom and tweak it however you like</p>
+<figure class=""><img src="https://farm6.staticflickr.com/5604/15187797314_d356dce01e_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-Phone/">CSharp / Windows Phone</a> <a href="/tags/extension/">#extension</a> <a href="/tags/Visual-Studio/">#Visual Studio</a> </p>
+  <nav aria-label="More posts"><a href="/2014/11/14/fix-your-glitch-bluetooth-mouse/">Older<b lang="en">Fix your glitch Bluetooth mouse (or any bluetooth devices)</b></a><a href="/2014/12/03/virtual-machine-in-azure-part-1-create-virtual-machine-and-connect-to-it/">Newer<b lang="en">Virtual Machine in Azure Part 1: Create virtual machine and connect to it</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2014/11/16/xaml-styler-bug-and-fixes/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ASP.NET for Beginner] - Part 3 - Front end framework nào? | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="In this part 3 we’ll look at the front end frameworks that are popular right now">
+<link rel="canonical" href="https://huntertran.ca/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[ASP.NET for Beginner] - Part 3 - Front end framework nào?">
+<meta property="og:description" content="In this part 3 we’ll look at the front end frameworks that are popular right now">
+<meta property="og:url" content="https://huntertran.ca/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/">
+<meta property="og:image" content="https://huntertran.ca/share/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[ASP.NET for Beginner] - Part 3 - Front end framework nào?">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2018-03-18">
+<meta property="article:tag" content="css">
+<meta property="article:tag" content="framework">
+<meta property="article:tag" content="frontend">
+<meta property="article:tag" content="jquery">
+<meta property="article:tag" content="scss">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#e4522b;color:#1b0702">
+    <div class="post-title">
+      <h1>[ASP.NET for Beginner] - Part 3 - Front end framework nào?</h1>
+      <p><time datetime="2018-03-18">March 18, 2018</time></p>
+    </div>
+    <img src="/share/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-CSS">1. CSS</a></li><li class="level-3"><a href="#1-1-CSS-Framework">1.1. CSS Framework</a></li><li class="level-3"><a href="#1-2-CSS-Language-Preprocessor">1.2. CSS Language Preprocessor</a></li><li class="level-2"><a href="#2-Javascript">2. Javascript</a></li><li class="level-3"><a href="#2-1-jQuery">2.1. jQuery</a></li><li class="level-3"><a href="#2-2-The-trend">2.2. The trend</a></li><li class="level-2"><a href="#3-HTML">3. HTML</a></li><li class="level-2"><a href="#Which-one-is-best">Which one is best?</a></li></ol>
+    </details>
+    <div class="prose">
+<p>In this part 3 we’ll look at the front end frameworks that are popular right now</p>
+<!-- more -->
+<blockquote>
+<p>See the posts in this series</p>
+<ul>
+<li><a href="https://huntertran.ca/2018/03/04/asp-net-for-beginner-part-1-mvc/">Part 1: The MVC pattern</a></li>
+<li><a href="https://huntertran.ca/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/">Part 2: Connecting the Database and Model Binding</a></li>
+<li><a href="https://huntertran.ca/2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/">Part 3: Which front end framework</a></li>
+<li><a href="https://huntertran.ca/2018/03/25/aspnet-for-beginner-part-4-crud-va-data-validation/">Part 4: CRUD and Data Validation</a></li>
+</ul>
+</blockquote>
+<!-- TOC -->
+<!-- /TOC -->
+<p>A web app splits into 2 main parts: the Front-end and the Back-end. On the back end there are a billion languages and technologies that can build it. ASP.NET is one of them. And all these technologies / languages serve one ultimate purpose: producing the front end</p>
+<p>Meanwhile, there is only one Front end, built from 3 languages: <code>HTML</code>, <code>CSS</code> and <code>Javascript</code></p>
+<blockquote>
+<p>If you don’t know the basics of HTML, Javascript and CSS yet, go learn them right now</p>
+<ul>
+<li><a href="https://www.w3schools.com/html/default.asp">Learn HTML</a></li>
+<li><a href="https://www.w3schools.com/css/">Learn CSS</a></li>
+<li><a href="https://www.w3schools.com/js/">Learn Javascript</a></li>
+</ul>
+</blockquote>
+<p>These 3 languages, in my subjective opinion, are like instant noodles. The organization is fairly messy, and the standards get applied differently across different browsers</p>
+<blockquote>
+<p><strong>The HTML standard</strong></p>
+<p>HTML has a standard that tells browser developers exactly what to do when rendering HTML’s tags in the browser</p>
+</blockquote>
+<p>To make life less painful, developers around the world have together built extra frameworks and languages supporting these three</p>
+<h2 id="1-CSS" tabindex="-1">1. CSS</h2>
+<p><a id="markdown-css" name="css"></a></p>
+<h3 id="1-1-CSS-Framework" tabindex="-1">1.1. CSS Framework</h3>
+<p><a id="markdown-css-framework" name="css-framework"></a></p>
+<p>How do you split a page into flexible columns? How do you make the page show the right components when the browser size changes? How do you make a page readable on a mobile phone?</p>
+<p>Dozens of questions like that pop into your head while building some website. To solve that, we have ready-made CSS Frameworks that do this work for you — you just apply them.</p>
+<h4 id="1-1-1-Bootstrap" tabindex="-1">1.1.1. <a href="http://getbootstrap.com/">Bootstrap</a></h4>
+<p><a id="markdown-bootstrap" name="bootstrap"></a></p>
+<p>Bootstrap is probably the most used css framework today, with its enormous plugin set + its monstrous treasury of themes</p>
+<p>Bootstrap uses a concept called a responsive breakdown, that is, when the browser width hits a certain number of pixels, some HTML components get hidden or shown.</p>
+<p><strong>Drawbacks</strong></p>
+<ul>
+<li>Too popular: this helps during development, but it makes your website…look a lot like a million other websites</li>
+<li>The grid system uses concrete classes: for each different size you have to add different classes to each column’s html tag</li>
+<li>Heavy: Bootstrap needs 1 css file, 1 javascript file, and the whole jQuery library + poper.js. What if your website doesn’t use jQuery? Then it’s game over with bootstrap</li>
+</ul>
+<h4 id="1-1-2-MaterializeCSS" tabindex="-1">1.1.2. <a href="http://materializecss.com/">MaterializeCSS</a></h4>
+<p><a id="markdown-materializecss" name="materializecss"></a></p>
+<p>If you use google’s products, you’ll notice they have a rather nice style, especially when you press a button and a circle ripples out. This is called Material Design</p>
+<p>Materializecss follows that design and open sourced it for everyone to use. Fast, light, pretty, well supported, with a big community — those are this framework’s strengths</p>
+<p><strong>Drawbacks</strong></p>
+<ul>
+<li>Too Google: when you use this framework, your website gives users a slightly…google feeling. From the buttons to the grid boxes</li>
+<li>Not released: believe it or not, even though countless websites are using it, with nearly 32k stars on Github, this framework still hasn’t released version 1.0. Its developers are rushing to fix bugs and polish it for its first release version ;)</li>
+</ul>
+<h4 id="1-1-3-The-Grid-Systems" tabindex="-1">1.1.3. The Grid Systems</h4>
+<p><a id="markdown-c%C3%A1c-grid-system" name="c%C3%A1c-grid-system"></a></p>
+<p>The most important thing about a framework is the grid system, that is, how the website is split into different columns. Seizing on that, quite a few frameworks were born containing exactly one feature: splitting columns.</p>
+<p><strong>Drawbacks</strong></p>
+<p>Overall, using this kind of framework means you’re already fairly professional. In that case you’ll have to write the other, non-grid css parts yourself, or find libraries supporting the components you want</p>
+<h3 id="1-2-CSS-Language-Preprocessor" tabindex="-1">1.2. CSS Language Preprocessor</h3>
+<p><a id="markdown-css-language-preprocessor" name="css-language-preprocessor"></a></p>
+<p>The css language, with its scattered way of organizing things, is a fairly hard challenge for a developer just starting out. Luckily there are languages that replace it</p>
+<p>“Replace” isn’t quite right either. These languages just help you write css code that is easier to understand, more methodical, better organized. In the end they still generate a .css file for you to use.</p>
+<h4 id="1-2-1-SCSS" tabindex="-1">1.2.1. <a href="https://sass-lang.com/">SCSS</a></h4>
+<p><a id="markdown-scss" name="scss"></a></p>
+<p>SCSS inherits and improves the CSS selector with the <code>{}</code>, <code>:</code> and <code>&amp;gt;</code> constructs. When you start learning it you’ll find its way of selecting an element extremely natural</p>
+<h4 id="1-2-2-LESS" tabindex="-1">1.2.2. <a href="http://lesscss.org/">LESS</a></h4>
+<p><a id="markdown-less" name="less"></a></p>
+<p>Less is like another version of Scss, with fairly similar syntax and the same concepts.</p>
+<blockquote>
+<p>You should pick only one, either SCSS or LESS</p>
+</blockquote>
+<h2 id="2-Javascript" tabindex="-1">2. Javascript</h2>
+<p><a id="markdown-javascript" name="javascript"></a></p>
+<p>The HTML language, being originally just text with markup and links, only lets you read text and click a link to jump to another page.</p>
+<p>Everything changed when javascript was attached. Now you can change a piece of text without reloading, make this icon spin, make that button move, show popups, and so on and so forth.</p>
+<blockquote>
+<p><code>Javascript</code> has nothing whatsoever to do with <code>Java</code></p>
+</blockquote>
+<h3 id="2-1-jQuery" tabindex="-1">2.1. jQuery</h3>
+<p><a id="markdown-jquery" name="jquery"></a></p>
+<p>jQuery is like a “must-have” library. It makes using dozens of other css frameworks simple and effective.</p>
+<p>For example: to change the value of the input tag with id “test” to different text</p>
+<pre class="language-js"><code class="language-js"><span class="token comment">// Before jquery</span>
+document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"test"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>value <span class="token operator">=</span> <span class="token string">"Test Value"</span><span class="token punctuation">;</span>
+
+<span class="token comment">// After jquery</span>
+<span class="token function">$</span><span class="token punctuation">(</span><span class="token string">"#test"</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">val</span><span class="token punctuation">(</span><span class="token string">"Test Value"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>Because it uses CSS Selector concepts, you can pick html elements with jQuery exactly the way you write css for them.</p>
+<h3 id="2-2-The-trend" tabindex="-1">2.2. The trend</h3>
+<p><a id="markdown-xu-h%C6%B0%E1%BB%9Bng" name="xu-h%C6%B0%E1%BB%9Bng"></a></p>
+<p>Since jQuery is fairly heavy and processing jQuery takes a share of the browser’s resources, there is currently a trend of dropping jQuery entirely.</p>
+<p>But the day jQuery disappears is still far off. Computers and phones keep getting more powerful. jQuery is already preloaded on just about any browser you can find</p>
+<h2 id="3-HTML" tabindex="-1">3. HTML</h2>
+<p><a id="markdown-html" name="html"></a></p>
+<p>HTML5, as mentioned above, is HTML’s newest version, and every popular browser supports it.</p>
+<p>If you write code in Visual Studio, HTML is already well supported. And if you write code in Visual Studio Code, here are a few extensions I use to make writing HTML easier to breathe through</p>
+<ul>
+<li>Auto Close Tag: automatically closes HTML tags. No more typing them by hand</li>
+<li>HTML Snippets: suggests the properties of an HTML tag</li>
+</ul>
+<h2 id="Which-one-is-best" tabindex="-1">Which one is best?</h2>
+<p><a id="markdown-c%C3%A1i-n%C3%A0o-l%C3%A0-t%E1%BB%91t-nh%E1%BA%A5t%3F" name="c%C3%A1i-n%C3%A0o-l%C3%A0-t%E1%BB%91t-nh%E1%BA%A5t%3F"></a></p>
+<p>There is no concrete answer to this question, so I’ll give my opinion and what I’m using, for reference</p>
+<pre class="language-s"><code class="language-s">CSS: SCSS
+CSS Framework: Materializecss
+Javascript: jQuery
+HTML: HTML5</code></pre>
+<p>And you — which one do you pick?</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/ASP-NET/">CSharp / ASP.NET</a> <a href="/tags/css/">#css</a> <a href="/tags/framework/">#framework</a> <a href="/tags/frontend/">#frontend</a> <a href="/tags/jquery/">#jquery</a> <a href="/tags/scss/">#scss</a> </p>
+  <nav aria-label="More posts"><a href="/2018/03/11/asp-net-for-beginner-part-2-connect-database-and-model-binding/">Older<b lang="en">[ASP.NET for Beginner] - Part 2 - Connect Database and Model Binding</b></a><a href="/2018/03/25/aspnet-for-beginner-part-4-crud-va-data-validation/">Newer<b lang="en">[ASP.NET for Beginner] - Part 4 - CRUD và Data Validation</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2018/03/18/asp-net-for-beginner-part-3-front-end-framework-nao/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

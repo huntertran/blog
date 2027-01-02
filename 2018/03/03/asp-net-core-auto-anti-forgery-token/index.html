@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ASP.NET Core] Auto Anti-forgery Token | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="There is a way to automatically apply ValidateAntiForgeryToken to every Post Action in your controller">
+<link rel="canonical" href="https://huntertran.ca/2018/03/03/asp-net-core-auto-anti-forgery-token/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[ASP.NET Core] Auto Anti-forgery Token">
+<meta property="og:description" content="There is a way to automatically apply ValidateAntiForgeryToken to every Post Action in your controller">
+<meta property="og:url" content="https://huntertran.ca/2018/03/03/asp-net-core-auto-anti-forgery-token/">
+<meta property="og:image" content="https://huntertran.ca/share/2018/03/03/asp-net-core-auto-anti-forgery-token/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[ASP.NET Core] Auto Anti-forgery Token">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2018-03-03">
+<meta property="article:tag" content="attack">
+<meta property="article:tag" content="cross-site">
+<meta property="article:tag" content="forgery">
+<meta property="article:tag" content="forgery token">
+<meta property="article:tag" content="request">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#1f7a8c;color:#fff">
+    <div class="post-title">
+      <h1>[ASP.NET Core] Auto Anti-forgery Token</h1>
+      <p><time datetime="2018-03-03">March 3, 2018</time></p>
+    </div>
+    <img src="/share/2018/03/03/asp-net-core-auto-anti-forgery-token/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#Default-protection-with-ASP-NET-Core-2">Default protection with ASP.NET Core 2</a></li><li class="level-2"><a href="#Auto-protection-with-ASP-NET-Core-2">Auto protection with ASP.NET Core 2</a></li><li class="level-3"><a href="#If-you-want-it-automatic-per-Controller">If you want it automatic per Controller</a></li><li class="level-3"><a href="#If-you-want-it-applied-to-the-whole-app">If you want it applied to the whole app</a></li></ol>
+    </details>
+    <div class="prose">
+<p>There is a way to automatically apply <code>ValidateAntiForgeryToken</code> to every Post Action in your controller</p>
+<!-- more -->
+<!-- TOC -->
+<!-- /TOC -->
+<p>You have probably heard of <a href="https://en.wikipedia.org/wiki/Cross-site_request_forgery">Cross-site Request Forgery (CSRF) attacks</a>. Simply put, the Server executes a forged request coming from a hacker but carrying some user’s genuine authentication. This is very easy to pull off. Say you visit some forum that contains javascript forging a request to your bank asking for a transfer. If you are still signed in to your ebanking account and the bank applies no protection whatsoever, then with a snap of the fingers your money has moved into the hacker’s pocket.</p>
+<p>ASP.NET already implements a way for you to fight this attack method, and they call it the <em><code>Anti-forgery Token</code></em></p>
+<h2 id="Default-protection-with-ASP-NET-Core-2" tabindex="-1">Default protection with ASP.NET Core 2</h2>
+<p><a id="markdown-default-protection-with-asp.net-core-2" name="default-protection-with-asp.net-core-2"></a></p>
+<p>With ASP.NET Core 2, every time you use a <code>form</code> tag, asp.net automatically inserts the anti-forgery token for you</p>
+<blockquote>
+<p>On the condition that: the <code>form</code> tag has the attribute <code>method=&quot;post&quot;</code></p>
+<p>AND</p>
+<ul>
+<li>the <code>action</code> attribute has no data: <code>action=&quot;&quot;</code>
+OR</li>
+<li>the <code>action</code> attribute is absent</li>
+</ul>
+</blockquote>
+<p>Next, you have to add the <code>[ValidateAntiForgeryToken]</code> attribute to the action that receives the posted data</p>
+<pre class="language-cs"><code class="language-cs"><span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">HttpPost</span></span><span class="token punctuation">]</span>
+<span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">ValidateAntiForgeryToken</span></span><span class="token punctuation">]</span>
+<span class="token keyword">public</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span>IActionResult<span class="token punctuation">></span></span> <span class="token function">RemoveLogin</span><span class="token punctuation">(</span><span class="token class-name">RemoveLoginViewModel</span> account<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// Do something here</span>
+<span class="token punctuation">}</span></code></pre>
+<h2 id="Auto-protection-with-ASP-NET-Core-2" tabindex="-1">Auto protection with ASP.NET Core 2</h2>
+<p><a id="markdown-auto-protection-with-asp.net-core-2" name="auto-protection-with-asp.net-core-2"></a></p>
+<p>With the approach above, you have to add <code>[ValidationAntiForgeryToken]</code> by hand to every Action that takes a Post request</p>
+<p>Asp.net Core introduces a new class that automates this</p>
+<h3 id="If-you-want-it-automatic-per-Controller" tabindex="-1">If you want it automatic per Controller</h3>
+<p><a id="markdown-n%E1%BA%BFu-b%E1%BA%A1n-mu%E1%BB%91n-t%E1%BB%B1-%C4%91%E1%BB%99ng-cho-t%E1%BB%ABng-controller" name="n%E1%BA%BFu-b%E1%BA%A1n-mu%E1%BB%91n-t%E1%BB%B1-%C4%91%E1%BB%99ng-cho-t%E1%BB%ABng-controller"></a></p>
+<pre class="language-cs"><code class="language-cs"><span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">Authorize</span></span><span class="token punctuation">]</span>
+<span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">AutoValidateAntiforgeryToken</span></span><span class="token punctuation">]</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">ManageController</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">Controller</span></span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// Your code here</span>
+<span class="token punctuation">}</span></code></pre>
+<h3 id="If-you-want-it-applied-to-the-whole-app" tabindex="-1">If you want it applied to the whole app</h3>
+<p><a id="markdown-n%E1%BA%BFu-b%E1%BA%A1n-mu%E1%BB%91n-%C3%A1p-d%E1%BB%A5ng-cho-to%C3%A0n-b%E1%BB%99-app" name="n%E1%BA%BFu-b%E1%BA%A1n-mu%E1%BB%91n-%C3%A1p-d%E1%BB%A5ng-cho-to%C3%A0n-b%E1%BB%99-app"></a></p>
+<pre class="language-cs"><code class="language-cs"><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">Startup</span>  
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">ConfigureServices</span><span class="token punctuation">(</span><span class="token class-name">IServiceCollection</span> services<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        services<span class="token punctuation">.</span><span class="token function">AddMvc</span><span class="token punctuation">(</span>options <span class="token operator">=></span>
+        <span class="token punctuation">{</span>
+            options<span class="token punctuation">.</span>Filters<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token constructor-invocation class-name">AutoValidateAntiforgeryTokenAttribute</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>That’s it</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/ASP-NET/">CSharp / ASP.NET</a> <a href="/tags/attack/">#attack</a> <a href="/tags/cross-site/">#cross-site</a> <a href="/tags/forgery/">#forgery</a> <a href="/tags/forgery-token/">#forgery token</a> <a href="/tags/request/">#request</a> </p>
+  <nav aria-label="More posts"><a href="/2018/02/17/moving-to-open-source-softwares/">Older<b lang="en">Moving to open source softwares</b></a><a href="/2018/03/03/asp-net-core-razor-page-lets-think-straight/">Newer<b lang="en">[ASP.NET Core] - Razor Page - Let&#39;s think straight</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2018/03/03/asp-net-core-auto-anti-forgery-token/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

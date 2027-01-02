@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" class="project">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read Markdown - A Markdown preview for the AI era | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="These days I read more Markdown than code. AI coding agents produce plans, specs and reports, and those files run to hundreds of lines.">
+<link rel="canonical" href="https://huntertran.ca/2026/11/11/read-markdown-vscode-extension/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="Read Markdown - A Markdown preview for the AI era">
+<meta property="og:description" content="These days I read more Markdown than code. AI coding agents produce plans, specs and reports, and those files run to hundreds of lines.">
+<meta property="og:url" content="https://huntertran.ca/2026/11/11/read-markdown-vscode-extension/">
+<meta property="og:image" content="https://huntertran.ca/share/2026/11/11/read-markdown-vscode-extension/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Read Markdown - A Markdown preview for the AI era">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-11-11">
+<meta property="article:tag" content="VS Code">
+<meta property="article:tag" content="Markdown">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="TypeScript">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/atkinson-hyperlegible-next/400.css">
+<link rel="stylesheet" href="/fonts/atkinson-hyperlegible-next/700.css">
+<link rel="stylesheet" href="/fonts/atkinson-hyperlegible-next/800.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/project.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+<article style="--brand:#f4c542;--brand-ink:#111;--mark:#f4c542">
+  <header class="project-head">
+    <div class="project-title">
+      <h1>Read Markdown</h1>
+      <p class="tagline">A Markdown preview for the AI era</p>
+    </div>
+    <div class="project-meta">
+      <a class="app-link" href="https://marketplace.visualstudio.com/items?itemName=huntertran.read-markdown">Get the extension</a>
+      <p><time datetime="2026-11-11">November 11, 2026</time><br>VS Code, Markdown, AI, TypeScript</p>
+    </div>
+  </header>
+  <img class="project-hero" src="/share/2026/11/11/read-markdown-vscode-extension/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  <nav class="sections" aria-label="Sections">
+    <ol><li><a href="#Getting-started">Getting started</a></li><li><a href="#What-it-does">What it does</a></li><li><a href="#Edit-in-the-preview-opt-in">Edit in the preview (opt-in)</a></li><li><a href="#See-what-changed-since-you-last-looked">See what changed since you last looked</a></li><li><a href="#Follow-an-agent’s-plan-as-it-runs">Follow an agent’s plan as it runs</a></li><li><a href="#Known-limitations">Known limitations</a></li><li><a href="#Built-with-Claude">Built with Claude</a></li><li><a href="#Try-it">Try it</a></li></ol>
+  </nav>
+  <div class="prose">
+<p>These days I read more Markdown than code. AI coding agents produce plans, specs and reports, and those files run to hundreds of lines. VS Code’s built-in preview works fine for a README, but it gets hard to use on a 600-line plan. So I built <a href="https://marketplace.visualstudio.com/items?itemName=huntertran.read-markdown">Read Markdown</a>, a VS Code extension that renders Markdown for reading long documents.</p>
+<p>Available on the VS Code <a href="https://marketplace.visualstudio.com/items?itemName=huntertran.read-markdown">Marketplace</a>.</p>
+<!--more-->
+<figure class=""><img src="https://raw.githubusercontent.com/huntertran/read-markdown/main/docs/images/outline.gif" alt="Jumping through a long document with the outline, filtering headings and folding sections" loading="lazy"><figcaption>Jumping through a long document with the outline, filtering headings and folding sections</figcaption></figure>
+<h2 id="Getting-started" tabindex="-1">Getting started</h2>
+<p>Install it from the <a href="https://marketplace.visualstudio.com/items?itemName=huntertran.read-markdown">Marketplace</a>, open any <code>.md</code> file, then do one of these:</p>
+<ul>
+<li>Click the book icon in the editor title bar (<strong>Read Markdown: Open Preview</strong>), or the button next to it to open the preview to the side.</li>
+<li>Right-click a Markdown file in the Explorer and pick <strong>Read Markdown: Open Preview</strong>.</li>
+<li>Use <strong>Reopen Editor With… → Read Markdown Preview</strong>.</li>
+</ul>
+<p>If you want it to replace the built-in preview completely, turn on <code>readMarkdown.preview.replaceDefault</code>. <code>Ctrl+Shift+V</code> and <code>Ctrl+K V</code> (<code>Cmd</code> on Mac) then open Read Markdown instead. Set <code>readMarkdown.preview.autoOpen</code> to <code>beside</code> or <code>active</code> to open the preview automatically whenever you open a Markdown file.</p>
+<p>It requires VS Code 1.90 or newer.</p>
+<h2 id="What-it-does" tabindex="-1">What it does</h2>
+<h3 id="Find-your-way-around-long-documents" tabindex="-1">Find your way around long documents</h3>
+<ul>
+<li><strong>Quick navigation</strong>: a sidebar outline of every heading. It has a filter box, highlights the section you are reading, and can collapse or expand everything. Drag its edge to resize it.</li>
+<li><strong>Collapsible sections</strong>: every heading has a chevron that folds its content away. Fold state is kept while the document updates. You can also start long documents collapsed below a chosen heading level with <code>readMarkdown.sections.startCollapsedBelowLevel</code>.</li>
+</ul>
+<h3 id="Keep-source-and-preview-in-sync" tabindex="-1">Keep source and preview in sync</h3>
+<figure class=""><img src="https://raw.githubusercontent.com/huntertran/read-markdown/main/docs/images/sync.gif" alt="Selecting a word in the source highlights it in the preview; scrolling and Find stay in sync" loading="lazy"><figcaption>Selecting a word in the source highlights it in the preview; scrolling and Find stay in sync</figcaption></figure>
+<ul>
+<li><strong>Search highlight sync</strong>: select a word in the source, or step through Find matches, and every occurrence is highlighted in the preview.</li>
+<li><strong>Scroll sync</strong>: the source and the preview scroll together, in both directions.</li>
+<li><strong>Live refresh</strong>: the preview updates as you type, and also when the file changes on disk. That second part matters when an agent is rewriting the file behind your back.</li>
+</ul>
+<h3 id="Make-it-comfortable-to-read" tabindex="-1">Make it comfortable to read</h3>
+<figure class=""><img src="https://raw.githubusercontent.com/huntertran/read-markdown/main/docs/images/settings.gif" alt="The quick settings panel: theme, font size, line height and heading style" loading="lazy"><figcaption>The quick settings panel: theme, font size, line height and heading style</figcaption></figure>
+<ul>
+<li><strong>Theme presets</strong>: <code>vscode</code> (follows your VS Code color theme), <code>light</code>, <code>dark</code>, <code>sepia</code> and <code>high-contrast</code>. Sepia is my favorite for long reads.</li>
+<li><strong>Typography</strong>: font, size, line height, content width, background and text colors, per-level heading sizes and colors, and a heading highlight style (underline, background or left border).</li>
+<li><strong>Custom CSS</strong>: inline, or from files that are watched and reloaded when they change.</li>
+<li><strong>Quick settings panel</strong>: the ⚙ button in the preview changes the common options without opening the settings UI.</li>
+</ul>
+<h3 id="Everything-else-you-expect" tabindex="-1">Everything else you expect</h3>
+<p>Syntax-highlighted code blocks with a copy button, Mermaid diagrams, GitHub alerts (<code>&gt; [!NOTE]</code> and friends), task lists, footnotes and front matter.</p>
+<h2 id="Edit-in-the-preview-opt-in" tabindex="-1">Edit in the preview (opt-in)</h2>
+<figure class=""><img src="https://raw.githubusercontent.com/huntertran/read-markdown/main/docs/images/edit.gif" alt="Editing a paragraph in place, ticking a task and dragging a list item; the source updates alongside" loading="lazy"><figcaption>Editing a paragraph in place, ticking a task and dragging a list item; the source updates alongside</figcaption></figure>
+<p>Sometimes I want to fix one sentence without switching back to the source. With <code>readMarkdown.edit.enabled</code> turned on:</p>
+<ul>
+<li>Hover a block and click ✎ to edit its Markdown source in place. <code>Ctrl+Enter</code> saves it and <code>Esc</code> cancels.</li>
+<li>Click a task checkbox to tick it in the source.</li>
+<li>Reorder list items by dragging the ⠿ grip, or with <code>Alt+↑</code> / <code>Alt+↓</code>.</li>
+</ul>
+<p>Edits go through VS Code’s normal undo stack. If the file changes while a block is open, saving that block is refused, so you won’t overwrite something the agent just wrote.</p>
+<h2 id="See-what-changed-since-you-last-looked" tabindex="-1">See what changed since you last looked</h2>
+<figure class=""><img src="https://raw.githubusercontent.com/huntertran/read-markdown/main/docs/images/changes.gif" alt="Edits in the source show up in the preview as track changes against git" loading="lazy"><figcaption>Edits in the source show up in the preview as track changes against git</figcaption></figure>
+<p>This is the feature I use most when reviewing agent output. For a git-tracked file, the preview shows the differences from the <strong>staged</strong> version, like track changes in Word:</p>
+<ul>
+<li>Removed words are struck through in red, and new words are shown in green.</li>
+<li>Moved blocks are double-struck where they were and double-underlined where they are now, joined by a yellow arrow.</li>
+<li>Change bars and scrollbar marks show where the changes are.</li>
+</ul>
+<p>My workflow: stage the plan, ask the agent to revise it, then read only what changed. Staging again clears the marks. The ± button switches between inline changes and bars only.</p>
+<h2 id="Follow-an-agent’s-plan-as-it-runs" tabindex="-1">Follow an agent’s plan as it runs</h2>
+<p>Agents like to write a plan as a checklist and tick items off as they go. Read Markdown understands one extra marker:</p>
+<pre class="language-markdown"><code class="language-markdown"><span class="token list punctuation">-</span> [x] Set up the project
+<span class="token list punctuation">-</span> [/] Write the parser      &lt;- in progress
+<span class="token list punctuation">-</span> [ ] Add tests</code></pre>
+<p>A <code>- [/]</code> step (<code>[~]</code> and <code>[-]</code> work too) gets a dashed checkbox and an animated “working” label. The preview scrolls to it when it starts, and the step flashes when it gets checked. Outline headings also show a progress bar and done/total counts, so you can see how far along each section is.</p>
+<p>To use it, tell your agent about the convention in <code>CLAUDE.md</code>, <code>AGENTS.md</code> or whatever instruction file it reads. For example: <em>“When working through a plan file, mark the current step with <code>- [/]</code> and tick it with <code>- [x]</code> when done.”</em></p>
+<h2 id="Known-limitations" tabindex="-1">Known limitations</h2>
+<ul>
+<li>The extension can’t hide VS Code’s own preview button, so you will see both.</li>
+<li>Extensions can’t read the Find widget’s text, so search sync follows the editor selection instead.</li>
+<li>Clicking a file in Source Control still opens VS Code’s own diff view.</li>
+<li>Removed text in change tracking is for reference only. Search, the outline and block editing skip it.</li>
+<li>Lists inside blockquotes can’t be reordered, and read-only documents (such as files from git history) can’t be edited.</li>
+</ul>
+<h2 id="Built-with-Claude" tabindex="-1">Built with Claude</h2>
+<p>Like my other recent projects, this one was built with <a href="https://claude.ai">Claude</a>. The extension is written in TypeScript, uses <code>markdown-it</code> for rendering, <code>highlight.js</code> for code and Mermaid for diagrams, and is bundled with esbuild. Over a handful of releases it went from a plain preview with an outline to in-place editing, git change tracking and agent plan progress.</p>
+<h2 id="Try-it" tabindex="-1">Try it</h2>
+<ul>
+<li><strong>VS Code Marketplace:</strong> <a href="https://marketplace.visualstudio.com/items?itemName=huntertran.read-markdown">huntertran.read-markdown</a></li>
+<li><strong>Source code:</strong> <a href="https://github.com/huntertran/read-markdown">github.com/huntertran/read-markdown</a> (GPL-3.0)</li>
+</ul>
+
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/Computer-Tips/">Computer Tips</a> <a href="/tags/VS-Code/">#VS Code</a> <a href="/tags/Markdown/">#Markdown</a> <a href="/tags/AI/">#AI</a> <a href="/tags/TypeScript/">#TypeScript</a> </p>
+  <nav aria-label="More posts"><a href="/2026/08/05/What-are-Software-Devs-doing-in-the-AI-era/">Older<b lang="en">What are Software Devs doing in the AI era?</b></a><a href="/2026/12/19/transit-time/">Newer<b lang="en">Transit Time - Live TTC, MiWay, GO and UP Express on one map</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2026/11/11/read-markdown-vscode-extension/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

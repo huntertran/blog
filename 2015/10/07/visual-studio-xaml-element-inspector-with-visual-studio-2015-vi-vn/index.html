@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Visual Studio] XAML Element Inspector with Visual Studio 2015 [vi-vn] | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="In the newest version of Visual Studio (aka Visual Studio 2015), Microsoft introduced 2 extremely powerful features called “Live Visual Tree” and “Live Property Explorer”.">
+<link rel="canonical" href="https://huntertran.ca/2015/10/07/visual-studio-xaml-element-inspector-with-visual-studio-2015-vi-vn/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Visual Studio] XAML Element Inspector with Visual Studio 2015 [vi-vn]">
+<meta property="og:description" content="In the newest version of Visual Studio (aka Visual Studio 2015), Microsoft introduced 2 extremely powerful features called “Live Visual Tree” and “Live Property Explorer”.">
+<meta property="og:url" content="https://huntertran.ca/2015/10/07/visual-studio-xaml-element-inspector-with-visual-studio-2015-vi-vn/">
+<meta property="og:image" content="https://huntertran.ca/share/2015/10/07/visual-studio-xaml-element-inspector-with-visual-studio-2015-vi-vn/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Visual Studio] XAML Element Inspector with Visual Studio 2015 [vi-vn]">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2015-10-07">
+<meta property="article:tag" content="live visual tree">
+<meta property="article:tag" content="on the fly">
+<meta property="article:tag" content="property">
+<meta property="article:tag" content="Visual Studio">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#c4cad1;color:#14181c">
+    <div class="post-title">
+      <h1>[Visual Studio] XAML Element Inspector with Visual Studio 2015 [vi-vn]</h1>
+      <p><time datetime="2015-10-07">October 7, 2015</time></p>
+    </div>
+    <img src="/share/2015/10/07/visual-studio-xaml-element-inspector-with-visual-studio-2015-vi-vn/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <div class="prose">
+<p>In the newest version of Visual Studio (aka Visual Studio 2015), Microsoft introduced 2 extremely powerful features called “Live Visual Tree” and “Live Property Explorer”. With these 2 features you can easily view and edit XAML code while the app is running [insert jaw-dropping face]</p>
+<!-- more -->
+<h2 id="1-Live-Visual-Tree" tabindex="-1">1. Live Visual Tree</h2>
+<p>To use the Live Visual Tree, open any project with XAML code in it. It can be a Windows 8 or 8.1 App, a Windows Universal App, or a Universal Windows Platform app (UWP, aka an App built for Windows 10)</p>
+<p>Build and run the app, then go back to Visual Studio and you’ll see a small toolbar chunk called “Live Visual Tree”. Click it to open it</p>
+<figure class=""><img src="https://farm1.staticflickr.com/543/20216853242_f1655e2c2e_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Click the little pin icon to stick it there — it’s easier to use that way</p>
+<figure class=""><img src="http://cuoilennaocacban2.files.wordpress.com/2015/08/080215_1141_windowsxaml1.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>In this window, click the icon of a triangle pointing at a small rectangle. That is the Inspector, very much like Google Chrome’s Element Inspector. Go back to the running app and you’ll see that wherever the cursor goes, a red dotted rectangle wraps the element under the cursor.</p>
+<figure class=""><img src="http://cuoilennaocacban2.files.wordpress.com/2015/08/080215_1141_windowsxaml2.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>One click and the Live Visual Tree jumps to that element’s exact position</p>
+<figure class=""><img src="https://farm1.staticflickr.com/528/19602618384_1423c50319_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>You can also click other elements in the Live Visual Tree, and the red dotted frame jumps to that element in your running app. This way you understand exactly which elements are drawn in your app.</p>
+<p>You can also search for an element by its name or its type</p>
+<figure class=""><img src="https://farm1.staticflickr.com/438/20038725589_1b8097c624_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h2 id="2-Live-Property-Explorer" tabindex="-1">2. Live Property Explorer</h2>
+<p>With any element selected in the Live Visual Tree, look over to the right side of Visual Studio and you’ll see the “Live Property Explorer”; click it to open it, then click the pin to stick it there</p>
+<figure class=""><img src="https://farm1.staticflickr.com/425/20037363128_c89bbbe6d5_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Wait, why are there fewer properties than usual? Don’t worry — expand the “Default” group and you’ll see the remaining properties</p>
+<p>One nice thing about the Live Property Explorer is that you can change the values of the properties and see that change immediately in your running app.</p>
+<p>I’ll try changing Height to 100 and see what happens in the app</p>
+<figure class=""><img src="https://farm1.staticflickr.com/504/20199163156_3fc683e0c9_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Now over to the app</p>
+<figure class=""><img src="https://farm1.staticflickr.com/555/20231217491_5d41f98c4f_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Terrifying, isn’t it? You can change almost everything, except a few locked properties (the grayed-out ones) in the Live Property Explorer</p>
+<p>Awesome. So now you know how to use the Live Visual Tree to trace how your XAML code is rendered in the app, and the Live Property Explorer to change Property values and see that change immediately, right in the running app without rebuilding.</p>
+<p>See you in the next posts about Visual Studio 2015’s extremely powerful features</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/uncategorized/">uncategorized</a> <a href="/tags/live-visual-tree/">#live visual tree</a> <a href="/tags/on-the-fly/">#on the fly</a> <a href="/tags/property/">#property</a> <a href="/tags/Visual-Studio/">#Visual Studio</a> </p>
+  <nav aria-label="More posts"><a href="/2015/10/06/visual-studio-visual-studio-have-super-power-with-help-of-extensions/">Older<b lang="en">[Visual Studio] Visual Studio have Super Power with help of Extensions</b></a><a href="/2015/10/22/visual-studio-performance-performance-performance-with-the-help-of-visual-studio-perftips/">Newer<b lang="en">[Visual Studio] Performance, performance, performance (with the help of Visual Studio “PerfTips”)</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2015/10/07/visual-studio-xaml-element-inspector-with-visual-studio-2015-vi-vn/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

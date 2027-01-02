@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Windows] Implement In-App Purchase for Windows 10 | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="You have an app that is truly awesome, with unique, compelling features. Users can’t take their eyes off your app. And you decide to make money from it.">
+<link rel="canonical" href="https://huntertran.ca/2016/01/18/windows-implement-in-app-purchase-for-windows-10/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Windows] Implement In-App Purchase for Windows 10">
+<meta property="og:description" content="You have an app that is truly awesome, with unique, compelling features. Users can’t take their eyes off your app. And you decide to make money from it.">
+<meta property="og:url" content="https://huntertran.ca/2016/01/18/windows-implement-in-app-purchase-for-windows-10/">
+<meta property="og:image" content="https://huntertran.ca/share/2016/01/18/windows-implement-in-app-purchase-for-windows-10/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Windows] Implement In-App Purchase for Windows 10">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2016-01-18">
+<meta property="article:tag" content="iap">
+<meta property="article:tag" content="in-app purchase">
+<meta property="article:tag" content="monetization">
+<meta property="article:tag" content="windows 10">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>[Windows] Implement In-App Purchase for Windows 10</h1>
+      <p><time datetime="2016-01-18">January 18, 2016</time></p>
+    </div>
+    <img src="/share/2016/01/18/windows-implement-in-app-purchase-for-windows-10/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Official-Documents">1. Official Documents</a></li><li class="level-2"><a href="#2-Keywords">2. Keywords</a></li><li class="level-2"><a href="#3-The-Un-official-yet-worked-ways">3. The Un-official (yet worked) ways</a></li><li class="level-3"><a href="#3-1-Step-1-Publish-your-app-to-the-Store">3.1. Step 1: Publish your app to the Store</a></li><li class="level-3"><a href="#3-2-Step-2-Create-IAP-aka-In-App-Purchase">3.2. Step 2: Create IAP (aka In-App Purchase)</a></li><li class="level-3"><a href="#3-3-Step-3-The-tricky">3.3. Step 3: The tricky</a></li><li class="level-3"><a href="#3-4-Step-4-Change-the-test-code-to-actual-code">3.4. Step 4: Change the test code to actual code</a></li></ol>
+    </details>
+    <div class="prose">
+<p>You have an app that is truly awesome, with unique, compelling features. Users can’t take their eyes off your app. And you decide to make money from it. So you go read up on how to implement the In-App Purchase feature of Windows 10 and realize…it’s way too complicated. Let’s dive in together.</p>
+<!-- more -->
+<!-- TOC -->
+<!-- /TOC -->
+<h2 id="1-Official-Documents" tabindex="-1">1. Official Documents</h2>
+<p><a id="markdown-official-documents" name="official-documents"></a></p>
+<p>Microsoft has documentation for this, and even sample code, but it won’t help you at all. It’s all rather generic, hand-wavy and vague</p>
+<ul>
+<li>Enable In-App Purchase: <a href="https://msdn.microsoft.com/en-us/library/windows/apps/mt219684.aspx">https://msdn.microsoft.com/en-us/library/windows/apps/mt219684.aspx</a></li>
+<li>Enable consumable in-app product purchases: <a href="https://msdn.microsoft.com/en-us/library/windows/apps/mt219683.aspx">https://msdn.microsoft.com/en-us/library/windows/apps/mt219683.aspx</a></li>
+<li>Manage a large catalog of in-app products (Not really): <a href="https://msdn.microsoft.com/en-us/library/windows/apps/mt219686.aspx">https://msdn.microsoft.com/en-us/library/windows/apps/mt219686.aspx</a></li>
+</ul>
+<p>Read every single word of those 3 documents and the amount of code you can actually write is extremely small. Hopefully this changes in the future. For now let’s try another way</p>
+<h2 id="2-Keywords" tabindex="-1">2. Keywords</h2>
+<p><a id="markdown-keywords" name="keywords"></a></p>
+<p>This section holds the keywords people usually mix up when implementing this feature</p>
+<ul>
+<li>Consumables: users can buy this type as many times as they want (typical examples are in-game currency, or 6 months of access to a library of books – music – blah blah blah)</li>
+</ul>
+<figure class="landscape"><img src="/images/flickr/1479/24372150901_025d567d60_o.png" alt="" width="308" height="143" loading="lazy"><figcaption></figcaption></figure>
+<ul>
+<li>
+<p>Durables: users buy this type once and own it forever. For example a new level, a new stage, an item</p>
+</li>
+<li>
+<p>ProductID: your product’s ID. This is the first setting when creating a new In-App Purchase in the Dev Center</p>
+</li>
+</ul>
+<h2 id="3-The-Un-official-yet-worked-ways" tabindex="-1">3. The Un-official (yet worked) ways</h2>
+<p><a id="markdown-the-un-official-yet-worked-ways" name="the-un-official-yet-worked-ways"></a></p>
+<h3 id="3-1-Step-1-Publish-your-app-to-the-Store" tabindex="-1">3.1. Step 1: Publish your app to the Store</h3>
+<p><a id="markdown-step-1%3A-publish-your-app-to-the-store" name="step-1%3A-publish-your-app-to-the-store"></a></p>
+<p>The first thing you want to do is publish your app to the Store.</p>
+<p>“But the app is still in development, it can’t be published yet” – “The app has nothing in it” – “The app doesn’t have all its features finished”</p>
+<p>That’s fine. The Store lets you publish your app while hiding it from search. Only people with a deep link (a link pointing directly to your app) can download and use it. That way you prevent users from finding your app and downloading it to enjoy things they were supposed to pay obamas for.</p>
+<figure class="landscape"><img src="/images/flickr/1563/24454812865_46046851ea_o.png" alt="" width="1108" height="435" loading="lazy"><figcaption></figcaption></figure>
+<p>Hide this app in the Store</p>
+<h3 id="3-2-Step-2-Create-IAP-aka-In-App-Purchase" tabindex="-1">3.2. Step 2: Create IAP (aka In-App Purchase)</h3>
+<p><a id="markdown-step-2%3A-create-iap-aka-in-app-purchase" name="step-2%3A-create-iap-aka-in-app-purchase"></a></p>
+<p>The In-App Purchase is completely separate from your app. And it also gets reviewed like an app, though that usually takes about an hour (way too slow). The steps for creating an In-App Purchase, like publishing an app, change over time. In short, just follow the on-screen instructions</p>
+<figure class="landscape"><img src="/images/flickr/1538/24087084229_5b67cc60ea_o.png" alt="" width="653" height="498" loading="lazy"><figcaption></figcaption></figure>
+<p>Creating an In-App Purchase</p>
+<h3 id="3-3-Step-3-The-tricky" tabindex="-1">3.3. Step 3: The tricky</h3>
+<p><a id="markdown-step-3%3A-the-tricky" name="step-3%3A-the-tricky"></a></p>
+<p>The In-App Purchase won’t work if either of the following is true</p>
+<ul>
+<li>The In-App Purchase was just created and you’re already rushing to test it before it went live</li>
+<li>There is no product on the In-App Purchase in the Dev Center</li>
+</ul>
+<p>You’ll think: dead simple, just create the product on the In-App Purchase, wait an hour for it to go live, then go back into the app, switch to Release mode and you’re done. However</p>
+<ul>
+<li>Setting a Break-point on the lines related to the In-App Purchase shows no data</li>
+<li>Even with a product in place, nothing gets listed when displaying it on screen (count == 0)</li>
+</ul>
+<p>And here is how. Note: follow exactly the order laid out in this blog post</p>
+<h4 id="3-3-1-Using-CurrentAppSimulator" tabindex="-1">3.3.1. Using CurrentAppSimulator</h4>
+<p><a id="markdown-s%E1%BB%AD-d%E1%BB%A5ng-currentappsimulator" name="s%E1%BB%AD-d%E1%BB%A5ng-currentappsimulator"></a></p>
+<p>In your app’s constructor or data loading method, put the following code</p>
+<pre class="language-csharp"><code class="language-csharp">StaticData<span class="token punctuation">.</span>license <span class="token operator">=</span> CurrentAppSimulator<span class="token punctuation">.</span>LicenseInformation<span class="token punctuation">;</span> StaticData<span class="token punctuation">.</span>listings <span class="token operator">=</span> <span class="token keyword">await</span> CurrentAppSimulator<span class="token punctuation">.</span><span class="token function">LoadListingInformationAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>StaticData is a class holding Static variables, reachable from every other class. Right after this code runs, Visual Studio creates a fake XML file at C:UsersAppDataLocalPackagesLocalStateMicrosoftWindows StoreApiDataWindowsStoreProxy.xml</p>
+<p>Open it and change the following values</p>
+<pre class="language-xml"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>App</span><span class="token punctuation">></span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>IsActive</span><span class="token punctuation">></span></span>true<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>IsActive</span><span class="token punctuation">></span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>IsTrial</span><span class="token punctuation">></span></span>false<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>IsTrial</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>App</span><span class="token punctuation">></span></span></code></pre>
+<p>For the Product ID entry, change it to match the Product ID you set in the Dev Center</p>
+<h4 id="3-3-2-Showing-the-price-and-other-information-of-the-product" tabindex="-1">3.3.2. Showing the price (and other information) of the product</h4>
+<p><a id="markdown-hi%E1%BB%87n-gi%C3%A1-v%C3%A0-c%C3%A1c-th%C3%B4ng-tin-kh%C3%A1c-c%E1%BB%A7a-s%E1%BA%A3n-ph%E1%BA%A9m" name="hi%E1%BB%87n-gi%C3%A1-v%C3%A0-c%C3%A1c-th%C3%B4ng-tin-kh%C3%A1c-c%E1%BB%A7a-s%E1%BA%A3n-ph%E1%BA%A9m"></a></p>
+<p>As you clearly saw, StaticData.listings holds all of your In-App Purchases. Every product is in there. So to attach a price to some product, besides having a template and a model, you’ll need to run a loop</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">foreach</span><span class="token punctuation">(</span><span class="token class-name">KeyValuePair<span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">,</span> ProductListing<span class="token punctuation">></span></span> productListing <span class="token keyword">in</span> StaticData<span class="token punctuation">.</span>listings<span class="token punctuation">.</span>ProductListings<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>productListing<span class="token punctuation">.</span>Key<span class="token punctuation">.</span><span class="token function">TrimStart</span><span class="token punctuation">(</span><span class="token char">'0'</span><span class="token punctuation">)</span> <span class="token operator">==</span> issue<span class="token punctuation">.</span>id<span class="token punctuation">)</span>
+  <span class="token punctuation">{</span>
+    issue<span class="token punctuation">.</span>billing<span class="token punctuation">.</span>price <span class="token operator">=</span> productListing<span class="token punctuation">.</span>Value<span class="token punctuation">.</span>FormattedPrice<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>In the code above my Product ID is 0154 and issue.id is “154”. FormattedPrice includes the currency unit the system is using. You can also read other information like Description, Tag, and so on and so forth</p>
+<h4 id="3-3-3-Buying-the-In-App-Purchase" tabindex="-1">3.3.3. Buying the In-App Purchase</h4>
+<p><a id="markdown-mua-in-app-purchase" name="mua-in-app-purchase"></a></p>
+<p>Thanks to CurrentAppSimulator you can test purchases freely. Just tweak the values in the WindowsStoreProxy.xml file to test over and over. Basically the code for buying an item with an In-App Purchase looks like this</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>StaticData<span class="token punctuation">.</span>license<span class="token punctuation">.</span>ProductLicenses<span class="token punctuation">[</span>_selectedIssue<span class="token punctuation">.</span>billing<span class="token punctuation">.</span>iapKey<span class="token punctuation">]</span><span class="token punctuation">.</span>IsActive<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword">try</span>
+  <span class="token punctuation">{</span>
+    <span class="token comment">// The user has never bought this </span>
+    <span class="token comment">// Show the purchase dialog</span>
+    <span class="token keyword">await</span> CurrentAppSimulator<span class="token punctuation">.</span><span class="token function">RequestProductPurchaseAsync</span><span class="token punctuation">(</span>_selectedIssue<span class="token punctuation">.</span>billing<span class="token punctuation">.</span>iapKey<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">//Check again whether the purchase succeeded </span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>StaticData<span class="token punctuation">.</span>license<span class="token punctuation">.</span>ProductLicenses<span class="token punctuation">[</span>_selectedIssue<span class="token punctuation">.</span>billing<span class="token punctuation">.</span>iapKey<span class="token punctuation">]</span><span class="token punctuation">.</span>IsActive<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+      <span class="token comment">// If the purchase succeeded, do whatever </span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+  <span class="token keyword">catch</span><span class="token punctuation">(</span><span class="token class-name">Exception</span><span class="token punctuation">)</span>
+  <span class="token punctuation">{</span>
+    <span class="token comment">// The purchase failed </span>
+    <span class="token comment">// an error occurred. </span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">else</span>
+<span class="token punctuation">{</span>
+  <span class="token comment">// Already bought this, carry on </span>
+<span class="token punctuation">}</span></code></pre>
+<p>And when testing, as this code runs, a small dialog shows up letting you simulate the cases that can happen in real use</p>
+<figure class="landscape"><img src="/images/flickr/1616/23825747414_ddb694db19_o.png" alt="" width="497" height="276" loading="lazy"><figcaption></figcaption></figure>
+<p>Looks good. On to the last step</p>
+<h3 id="3-4-Step-4-Change-the-test-code-to-actual-code" tabindex="-1">3.4. Step 4: Change the test code to actual code</h3>
+<p><a id="markdown-step-4%3A-change-the-test-code-to-actual-code" name="step-4%3A-change-the-test-code-to-actual-code"></a></p>
+<p>This step is fairly simple: just replace everywhere that uses CurrentAppSimulator with CurrentApp. Run the app once more and this time, when you hit buy, a real dialog shows up asking for your PIN to complete the purchase. Reaching this step counts as success</p>
+<figure class="landscape"><img src="/images/flickr/1461/23829331723_6f852496b8_o.png" alt="" width="691" height="649" loading="lazy"><figcaption></figcaption></figure>
+<blockquote>
+<p>Tips: you should submit the In-App Purchase in the Dev Center 1-2 days ahead to make sure the real code will work (I once submitted, waited an hour for it to go live, then ran the real code and it reported that there were no in-app purchases in the dev center =.=)</p>
+</blockquote>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-10/Windows-Store-App/">CSharp / Windows 10 / Windows Store App</a> <a href="/tags/iap/">#iap</a> <a href="/tags/in-app-purchase/">#in-app purchase</a> <a href="/tags/monetization/">#monetization</a> <a href="/tags/windows-10/">#windows 10</a> </p>
+  <nav aria-label="More posts"><a href="/2016/01/17/visual-studio-online-tfs-love-slack-and-vice-versa/">Older<b lang="en">[Visual Studio Online] TFS love Slack, and vice versa</b></a><a href="/2016/02/23/windows-10-prevent-your-app-from-being-hidden-on-windows-store/">Newer<b lang="en">[Windows 10] Prevent your app from being hidden on Windows Store</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2016/01/18/windows-implement-in-app-purchase-for-windows-10/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

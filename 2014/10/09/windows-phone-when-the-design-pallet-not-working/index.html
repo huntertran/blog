@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Windows Store] When the property window in Visual Studio not responding | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="When working with Visual Studio 2012, VS2013 and later, especially when designing the UI in XAML, you may well run into an inconvenience: after a while of working fine, you can’t click, edit, or…">
+<link rel="canonical" href="https://huntertran.ca/2014/10/09/windows-phone-when-the-design-pallet-not-working/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Windows Store] When the property window in Visual Studio not responding">
+<meta property="og:description" content="When working with Visual Studio 2012, VS2013 and later, especially when designing the UI in XAML, you may well run into an inconvenience: after a while of working fine, you can’t click, edit, or…">
+<meta property="og:url" content="https://huntertran.ca/2014/10/09/windows-phone-when-the-design-pallet-not-working/">
+<meta property="og:image" content="https://huntertran.ca/share/2014/10/09/windows-phone-when-the-design-pallet-not-working/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Windows Store] When the property window in Visual Studio not responding">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2014-10-09">
+<meta property="article:tag" content="Visual Studio">
+<meta property="article:tag" content="windows phone">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>[Windows Store] When the property window in Visual Studio not responding</h1>
+      <p><time datetime="2014-10-09">October 9, 2014</time></p>
+    </div>
+    <img src="/share/2014/10/09/windows-phone-when-the-design-pallet-not-working/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#OLD-WAY-Restart-your-Visual-Studio">OLD WAY: Restart your Visual Studio</a></li><li class="level-2"><a href="#NEW-WAY-Run-a-piece-of-code">NEW WAY: Run a piece of code</a></li><li class="level-2"><a href="#More-details-What-does-Microsoft-say">More details: What does Microsoft say?</a></li></ol>
+    </details>
+    <div class="prose">
+<p>When working with Visual Studio 2012, VS2013 and later, especially when designing the UI in XAML, you may well run into an inconvenience: after a while of working fine, you can’t click, edit, or increase/decrease anything in the property window. So you have to edit directly in the code, which is fairly inconvenient and time-consuming.</p>
+<p>How do you fix this?</p>
+<!-- more -->
+<h2 id="OLD-WAY-Restart-your-Visual-Studio" tabindex="-1">OLD WAY: Restart your Visual Studio</h2>
+<p>Right — the famous line from Apple Supporters: “Have you tried turn it off and on again?” Closing and reopening Visual Studio will definitely solve the problem for you. But keep reading this blog post</p>
+<h2 id="NEW-WAY-Run-a-piece-of-code" tabindex="-1">NEW WAY: Run a piece of code</h2>
+<p>The code below lets you kill the designer task inside Visual Studio. After running it, go into Visual Studio and click the “Click here to reload Designer” link, and you’re done.</p>
+<p>Open notepad and copy paste the following code:</p>
+<pre class="language-s"><code class="language-s">taskkill /f /im XDesProc.exe</code></pre>
+<p>Save it with the .bat extension</p>
+<p>That’s it. Every time you hit the bug where you can’t edit in Visual Studio’s property pane, just double click this file.</p>
+<h2 id="More-details-What-does-Microsoft-say" tabindex="-1">More details: What does Microsoft say?</h2>
+<p>Microsoft’s engineers already know this bug exists. And they “tagged” it as Won’t-fix in this version. Which means that unless there is a newer Visual Studio version, this bug will not be fixed in 2012 or 2013.</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-Phone/Windows-Store-App/">CSharp / Windows Phone / Windows Store App</a> <a href="/tags/Visual-Studio/">#Visual Studio</a> <a href="/tags/windows-phone/">#windows phone</a> </p>
+  <nav aria-label="More posts"><a href="/2014/07/14/how-to-make-yourself-work-when-you-just-dont-want-to/">Older<b lang="vi">How to make yourself work when you just don’t want to?</b></a><a href="/2014/10/20/upgrade-your-apps-to-windows-8-1-tips-and-tricks/">Newer<b lang="en">Upgrade your apps to Windows 8.1 – Tips and tricks</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2014/10/09/windows-phone-when-the-design-pallet-not-working/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+    <title>Relay — Phone Link notifications, routed to your PC</title>
+
+    <!-- Favicon -->
+    <link rel="icon"
+          type="image/x-icon"
+          href="/tools/favicon.ico" />
+
+    <!-- Google / SEO -->
+    <meta name="description"
+          content="Relay routes Windows Phone Link notifications to the matching app or site on your PC. Introduction, how to use, and privacy policy." />
+    <meta name="author"
+          content="Hunter Tran" />
+    <link rel="canonical"
+          href="https://huntertran.ca/apps/relay.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type"
+          content="website" />
+    <meta property="og:url"
+          content="https://huntertran.ca/apps/relay.html" />
+    <meta property="og:title"
+          content="Relay — Phone Link notifications, routed to your PC" />
+    <meta property="og:description"
+          content="Relay routes Windows Phone Link notifications to the matching app or site on your PC. Introduction, how to use, and privacy policy." />
+
+    <!-- Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com" />
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
+          rel="stylesheet" />
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0b0d1a;
+            --bg-2: #11132a;
+            --panel: #161a35;
+            --panel-2: #1d2247;
+            --text: #e7f6e7;
+            --dim: #8a93c9;
+            --line: #2c3366;
+
+            --green: #39ff14;
+            --cyan: #00e5ff;
+            --magenta: #ff2e88;
+            --yellow: #ffe600;
+            --blue: #0078d4;
+
+            --shadow: 5px 5px 0 #000;
+
+            --font-pixel: "Press Start 2P", monospace;
+            --font-term: "VT323", "Courier New", monospace;
+        }
+
+        html {
+            color-scheme: dark;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-term);
+            font-size: 1.28rem;
+            line-height: 1.5;
+            color: var(--text);
+            background: var(--bg);
+            background-image:
+                linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+                radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0, 120, 212, 0.12), transparent 60%);
+            background-size: 32px 32px, 32px 32px, 100% 100%;
+            min-height: 100vh;
+            padding: 3rem 1.25rem 5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* CRT scanlines + vignette */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            pointer-events: none;
+            background: repeating-linear-gradient(to bottom,
+                    rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px,
+                    rgba(0, 0, 0, 0.18) 3px, rgba(0, 0, 0, 0.18) 4px);
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 9997;
+            pointer-events: none;
+            box-shadow: inset 0 0 160px 0 rgba(0, 0, 0, 0.6);
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 820px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .app-icon {
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 1.4rem;
+            border: 3px solid #000;
+            box-shadow: var(--shadow), 0 0 26px rgba(0, 120, 212, 0.55);
+            display: block;
+        }
+
+        h1 {
+            font-family: var(--font-pixel);
+            font-size: clamp(1.5rem, 6vw, 2.6rem);
+            line-height: 1.3;
+            text-shadow: 3px 3px 0 var(--magenta), -2px -2px 0 var(--cyan);
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            color: var(--cyan);
+            margin-top: 1.2rem;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: var(--font-pixel);
+            font-size: 0.5rem;
+            color: var(--dim);
+            border: 2px solid var(--line);
+            padding: 0.5rem 0.7rem;
+            margin-top: 1.4rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* Sticky in-page nav */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            max-width: 820px;
+            padding: 0.7rem;
+            margin-bottom: 2.5rem;
+            background: rgba(11, 13, 26, 0.92);
+            border: 3px solid var(--line);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(4px);
+        }
+
+        nav a {
+            font-family: var(--font-pixel);
+            font-size: 0.55rem;
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.55rem 0.8rem;
+            border: 2px solid transparent;
+        }
+
+        nav a:hover {
+            color: var(--green);
+            border-color: var(--green);
+        }
+
+        /* Sections */
+        section {
+            background: var(--panel);
+            border: 3px solid var(--line);
+            box-shadow: var(--shadow);
+            padding: 1.8rem 1.6rem 2rem;
+            margin-bottom: 2rem;
+            scroll-margin-top: 5rem;
+        }
+
+        h2 {
+            font-family: var(--font-pixel);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--accent, var(--green));
+            text-shadow: 2px 2px 0 #000;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.2rem;
+            border-bottom: 3px solid var(--accent, var(--green));
+        }
+
+        h3 {
+            font-family: var(--font-pixel);
+            font-size: 0.66rem;
+            line-height: 1.6;
+            color: var(--cyan);
+            margin: 1.6rem 0 0.8rem;
+        }
+
+        p {
+            margin: 0 0 1rem;
+        }
+
+        a.inline {
+            color: var(--yellow);
+            text-decoration: none;
+            border-bottom: 2px solid var(--yellow);
+        }
+
+        a.inline:hover {
+            color: var(--bg);
+            background: var(--yellow);
+        }
+
+        strong {
+            color: var(--text);
+        }
+
+        .muted {
+            color: var(--dim);
+        }
+
+        ul,
+        ol {
+            margin: 0 0 1rem 1.4rem;
+        }
+
+        li {
+            margin-bottom: 0.55rem;
+        }
+
+        ol.steps {
+            list-style: none;
+            counter-reset: step;
+            margin-left: 0;
+        }
+
+        ol.steps>li {
+            counter-increment: step;
+            position: relative;
+            padding: 0.2rem 0 0.2rem 3rem;
+            margin-bottom: 1rem;
+        }
+
+        ol.steps>li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-pixel);
+            font-size: 0.7rem;
+            color: var(--bg);
+            background: var(--green);
+            border: 2px solid #000;
+            box-shadow: 3px 3px 0 #000;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .feature {
+            border: 2px solid var(--line);
+            background: var(--bg-2);
+            padding: 1rem 1.1rem;
+        }
+
+        .feature .ico {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature .ttl {
+            font-family: var(--font-pixel);
+            font-size: 0.6rem;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .feature .txt {
+            color: var(--dim);
+            font-size: 1.15rem;
+            margin-top: 0.4rem;
+        }
+
+        code {
+            font-family: var(--font-term);
+            font-size: 1.1rem;
+            color: var(--green);
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+            padding: 0.05rem 0.4rem;
+        }
+
+        .callout {
+            border-left: 4px solid var(--cyan);
+            background: var(--bg-2);
+            padding: 0.9rem 1.1rem;
+            margin: 1.2rem 0;
+            color: var(--dim);
+        }
+
+        .callout.tldr {
+            border-left-color: var(--green);
+            color: var(--text);
+        }
+
+        table.data {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        table.data th,
+        table.data td {
+            border: 2px solid var(--line);
+            padding: 0.6rem 0.7rem;
+            text-align: left;
+            vertical-align: top;
+            font-size: 1.12rem;
+        }
+
+        table.data th {
+            font-family: var(--font-pixel);
+            font-size: 0.55rem;
+            color: var(--cyan);
+            line-height: 1.6;
+        }
+
+        footer {
+            margin-top: 2rem;
+            font-family: var(--font-pixel);
+            font-size: 0.55rem;
+            color: var(--dim);
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--yellow);
+            text-decoration: none;
+            border-bottom: 2px solid var(--yellow);
+        }
+
+        footer a:hover {
+            color: var(--bg);
+            background: var(--yellow);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 2.2rem 0.85rem 4rem;
+            }
+
+            body::after {
+                box-shadow: inset 0 0 90px 0 rgba(0, 0, 0, 0.4);
+            }
+
+            section {
+                padding: 1.4rem 1.1rem 1.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="wrap">
+        <!-- Relay app icon: chat bubble + wrench on a Windows-blue tile -->
+        <svg class="app-icon"
+             viewBox="0 0 100 100"
+             role="img"
+             aria-label="Relay app icon">
+            <rect x="0"
+                  y="0"
+                  width="100"
+                  height="100"
+                  rx="18"
+                  fill="#0078D4" />
+            <g fill="#ffffff"
+               fill-rule="evenodd">
+                <path d="M27,20 H57 A9,9 0 0 1 66,29 V45 A9,9 0 0 1 57,54 H27 A9,9 0 0 1 18,45 V29 A9,9 0 0 1 27,20 Z
+                         M29.6,37 a3.4,3.4 0 1 0 6.8,0 a3.4,3.4 0 1 0 -6.8,0 Z
+                         M38.6,37 a3.4,3.4 0 1 0 6.8,0 a3.4,3.4 0 1 0 -6.8,0 Z
+                         M47.6,37 a3.4,3.4 0 1 0 6.8,0 a3.4,3.4 0 1 0 -6.8,0 Z" />
+                <path d="M30,52 L25,64 L41,52 Z" />
+                <g transform="rotate(-40 70 64)">
+                    <rect x="46"
+                          y="58"
+                          width="22"
+                          height="12"
+                          rx="6" />
+                    <path d="M62,64 a12,12 0 1 0 24,0 a12,12 0 1 0 -24,0 Z
+                             M68,64 a6,6 0 1 0 12,0 a6,6 0 1 0 -12,0 Z
+                             M80,59 H88 V69 H80 Z" />
+                </g>
+            </g>
+        </svg>
+        <h1>RELAY</h1>
+        <p class="tagline">// Phone Link notifications, routed to your PC apps</p>
+        <div class="badge">WINDOWS 11 &nbsp;·&nbsp; LOCAL-ONLY &nbsp;·&nbsp; NO TRACKING</div>
+    </header>
+
+    <nav class="wrap">
+        <a href="#about">ABOUT</a>
+        <a href="#features">FEATURES</a>
+        <a href="#howto">HOW TO USE</a>
+        <a href="#privacy">PRIVACY</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+
+    <main class="wrap">
+
+        <!-- ABOUT -->
+        <section id="about"
+                 style="--accent: var(--cyan)">
+            <h2>What is Relay?</h2>
+            <p>
+                <strong>Relay</strong> is a small Windows&nbsp;11 desktop app that makes
+                <strong>Phone Link</strong> notifications useful on your PC. When a message arrives on your
+                phone, Phone Link shows a toast on your computer — but clicking it only opens Phone Link, not
+                the actual app the message came from.
+            </p>
+            <p>
+                Relay watches those notifications, figures out which app each one came from (WhatsApp,
+                Telegram, Discord, Slack, and more), and when you click it, opens the matching app or website
+                <strong>right on your PC</strong>. You decide the mapping — every source app can point to a
+                protocol link, a website, an installed program, or a Store app.
+            </p>
+            <div class="callout">
+                Relay is an independent project. It is <strong>not affiliated with, endorsed by, or
+                    sponsored by Microsoft</strong>. “Phone Link”, “Windows”, and related names are trademarks of
+                Microsoft Corporation, used here only to describe what Relay works with.
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="features"
+                 style="--accent: var(--green)">
+            <h2>Features</h2>
+            <div class="feature-grid">
+                <div class="feature">
+                    <span class="ico">🔀</span>
+                    <span class="ttl">Smart routing</span>
+                    <div class="txt">Detects the source app from each Phone Link toast and opens it on your PC.</div>
+                </div>
+                <div class="feature">
+                    <span class="ico">🧩</span>
+                    <span class="ttl">Editable mappings</span>
+                    <div class="txt">Map any app to a protocol, website, .exe, or Store app — tried in order.</div>
+                </div>
+                <div class="feature">
+                    <span class="ico">🔔</span>
+                    <span class="ttl">Cleaner toasts</span>
+                    <div class="txt">Replaces the Action Center entry with a clickable one that routes correctly.</div>
+                </div>
+                <div class="feature">
+                    <span class="ico">🚀</span>
+                    <span class="ttl">Runs in the tray</span>
+                    <div class="txt">Closes to the system tray and can start quietly at sign-in.</div>
+                </div>
+                <div class="feature">
+                    <span class="ico">🔒</span>
+                    <span class="ttl">Local-only</span>
+                    <div class="txt">Everything runs on your device. No accounts, no servers, no tracking.</div>
+                </div>
+                <div class="feature">
+                    <span class="ico">🪟</span>
+                    <span class="ttl">Native Windows</span>
+                    <div class="txt">Built with WinUI 3 / Windows App SDK using public Windows APIs.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW TO USE -->
+        <section id="howto"
+                 style="--accent: var(--yellow)">
+            <h2>How to use</h2>
+
+            <h3>Requirements</h3>
+            <ul>
+                <li>Windows&nbsp;11 with <strong>Phone Link</strong> set up and connected to your phone.</li>
+                <li>Notifications enabled for Phone Link.</li>
+            </ul>
+
+            <h3>First run</h3>
+            <ol class="steps">
+                <li>Install and launch Relay.</li>
+                <li>When Windows asks, <strong>allow Relay to access your notifications</strong>. This is
+                    required for it to see Phone Link toasts. You can revoke it any time in
+                    <code>Settings → Privacy &amp; security → Notifications</code>.
+                </li>
+                <li>Leave Phone Link running and connected. New phone notifications now appear in Relay.</li>
+            </ol>
+
+            <h3>Routing your apps</h3>
+            <ol class="steps">
+                <li>Open <strong>Settings</strong> inside Relay.</li>
+                <li>Each binding has a <strong>Source</strong> (the app name as it appears in the
+                    notification) and one or more <strong>targets</strong> tried top to bottom.</li>
+                <li>Pick a target type — <strong>Protocol</strong>, <strong>Website</strong>,
+                    <strong>Local app</strong>, or <strong>Store app (AUMID)</strong> — and set its value.
+                    For protocols, use <strong>Change</strong> to pick from the supported list.
+                </li>
+                <li>Click <strong>Save</strong>. Add new bindings for any app Phone Link reports.</li>
+            </ol>
+
+            <h3>Everyday use</h3>
+            <p>
+                When a notification arrives, click it (in Action Center or in Relay) and the matching app or
+                site opens on your PC. If no mapping matches, Relay falls back to a web search for the app
+                name so you can still reach it. Close the window to keep Relay running in the tray; use the
+                tray menu to reopen or exit. Enable <strong>Run at Windows startup</strong> in Settings to
+                have it ready after every sign-in.
+            </p>
+        </section>
+
+        <!-- PRIVACY -->
+        <section id="privacy"
+                 style="--accent: var(--magenta)">
+            <h2>Privacy Policy</h2>
+            <p class="muted">Last updated: June 16, 2026</p>
+
+            <div class="callout tldr">
+                <strong>The short version:</strong> Relay runs entirely on your device. It does not collect,
+                transmit, store on any server, sell, or share your data. There are no accounts, no analytics,
+                and no telemetry.
+            </div>
+
+            <h3>Who this covers</h3>
+            <p>
+                This policy describes how the <strong>Relay</strong> desktop application (“Relay”, “the app”,
+                “we”) handles information. It does not cover Microsoft Phone Link, Windows, or any third-party
+                app or website Relay may open — those are governed by their own policies.
+            </p>
+
+            <h3>Information the app accesses</h3>
+            <table class="data">
+                <tr>
+                    <th>Data</th>
+                    <th>Why</th>
+                    <th>Where it lives</th>
+                </tr>
+                <tr>
+                    <td>Notification content (the source app name and text of notifications, including Phone
+                        Link toasts), read via the Windows <em>UserNotificationListener</em> API</td>
+                    <td>To detect Phone Link notifications, infer which app each came from, and route your
+                        click to the right app or site</td>
+                    <td>Processed in memory on your PC while the app runs; shown in the in-app list during the
+                        session. Not written to disk by Relay and not sent anywhere.</td>
+                </tr>
+                <tr>
+                    <td>Your app-binding settings (source-name → how to open) and the “run at startup” toggle</td>
+                    <td>To remember how you want each app opened</td>
+                    <td>Saved locally in the app’s private storage on your PC
+                        (<code>bindings.json</code>). Never leaves your device.</td>
+                </tr>
+            </table>
+
+            <h3>What the app does NOT do</h3>
+            <ul>
+                <li>No data is sent to any server operated by Relay or its developer — there is no such server.</li>
+                <li>No analytics, telemetry, advertising, tracking, or fingerprinting.</li>
+                <li>No accounts, sign-in, or cloud sync.</li>
+                <li>Your information is never sold or shared with third parties.</li>
+            </ul>
+
+            <h3>Network activity</h3>
+            <p>
+                Relay makes no network requests on its own. The only outbound action happens
+                <strong>when you click a notification</strong> and Relay opens your chosen target — a
+                protocol handler, an installed app, a Store app, or a website in your default browser.
+            </p>
+            <p>
+                If a notification has no matching mapping, clicking it opens a <strong>web search</strong> for
+                the app’s name in your default browser. Only that app name is included, and only when you
+                choose to open an unmapped item. From that point the search is handled by your browser and
+                search provider under their own privacy policies — Relay is not involved further.
+            </p>
+
+            <h3>Permissions Relay requests</h3>
+            <ul>
+                <li><strong>Notification access</strong> (<code>userNotificationListener</code>) — requires
+                    your explicit consent; needed to see notifications. Revocable in Windows Settings at any
+                    time.</li>
+                <li><strong>Run full trust</strong> (<code>runFullTrust</code>) — needed to launch other apps
+                    and programs on your PC.</li>
+            </ul>
+
+            <h3>Data retention &amp; deletion</h3>
+            <p>
+                Notification data is not retained by Relay — it is cleared when the app closes. Your settings
+                persist on your device until you change them, use <strong>Reset to defaults</strong>, or
+                uninstall the app. Uninstalling Relay removes its locally stored settings.
+            </p>
+
+            <h3>Children</h3>
+            <p>Relay is a general-purpose utility and is not directed to children under 13.</p>
+
+            <h3>Changes to this policy</h3>
+            <p>
+                This policy may be updated as the app evolves. Material changes will be reflected here with a
+                new “Last updated” date.
+            </p>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact"
+                 style="--accent: var(--cyan)">
+            <h2>Contact</h2>
+            <p>
+                Questions, privacy requests, or bug reports? Email
+                <a class="inline"
+                   href="mailto:"></a>.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="wrap">
+        © <a href="https://huntertran.ca"
+           target="_blank"
+           rel="noopener noreferrer">HUNTER TRAN</a><br />
+        RELAY IS AN INDEPENDENT APP · NOT AFFILIATED WITH MICROSOFT
+    </footer>
+
+</body>
+
+</html>

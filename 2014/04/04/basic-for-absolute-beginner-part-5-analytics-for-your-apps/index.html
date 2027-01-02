@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Basic for Absolute Beginner] – [Part 5] – Analytics for your apps | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Analyzing user behavior is absolutely necessary and important for improving the quality of your app.">
+<link rel="canonical" href="https://huntertran.ca/2014/04/04/basic-for-absolute-beginner-part-5-analytics-for-your-apps/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Basic for Absolute Beginner] – [Part 5] – Analytics for your apps">
+<meta property="og:description" content="Analyzing user behavior is absolutely necessary and important for improving the quality of your app.">
+<meta property="og:url" content="https://huntertran.ca/2014/04/04/basic-for-absolute-beginner-part-5-analytics-for-your-apps/">
+<meta property="og:image" content="https://huntertran.ca/share/2014/04/04/basic-for-absolute-beginner-part-5-analytics-for-your-apps/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Basic for Absolute Beginner] – [Part 5] – Analytics for your apps">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2014-04-04">
+<meta property="article:tag" content="analytics">
+<meta property="article:tag" content="windows phone">
+<meta property="article:tag" content="windows store">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>[Basic for Absolute Beginner] – [Part 5] – Analytics for your apps</h1>
+      <p><time datetime="2014-04-04">April 4, 2014</time></p>
+    </div>
+    <img src="/share/2014/04/04/basic-for-absolute-beginner-part-5-analytics-for-your-apps/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#In-the-same-series">In the same series:</a></li><li class="level-2"><a href="#Table-of-contents">Table of contents</a></li><li class="level-2"><a href="#1-In-the-Project">1. In the Project</a></li><li class="level-3"><a href="#1-1-Installing-the-SDK">1.1. Installing the SDK</a></li><li class="level-3"><a href="#1-2-Filling-in-the-information">1.2. Filling in the information</a></li><li class="level-2"><a href="#2-On-Google-Analytics">2. On Google Analytics</a></li><li class="level-2"><a href="#3-Setting-up-tracking">3. Setting up tracking</a></li><li class="level-3"><a href="#3-1-Coding">3.1. Coding</a></li><li class="level-2"><a href="#4-Viewing-the-Analytics">4. Viewing the Analytics</a></li></ol>
+    </details>
+    <div class="prose">
+<p>Analyzing user behavior is absolutely necessary and important for improving the quality of your app.</p>
+<p>And this time we’ll lean on the most terrifying user tracking and analytics tool in the world: Google Analytics</p>
+<figure class="landscape"><img src="/images/2014/04/13573942035_b413d8924a_o.png" alt="" width="440" height="330" loading="lazy"><figcaption></figcaption></figure>
+<p>That’s right — Windows Phone and Windows 8 using the “competitor’s” Analytics service. Weird, isn’t it :3</p>
+<!-- more -->
+<h2 id="In-the-same-series" tabindex="-1">In the same series:</h2>
+<p><a id="markdown-trong-c%C3%B9ng-series%3A" name="trong-c%C3%B9ng-series%3A"></a></p>
+<p><a href="https://huntertran.ca/2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/">[Basic for Absolute Beginner] – [Part 1] – Layout with XAML 1</a></p>
+<p><a href="/2014/01/20/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/">[Basic for Absolute Beginner] – [Part 2] – Layout with XAML 2</a></p>
+<p><a href="https://huntertran.ca/2014/02/26/basic-for-absolute-beginner-part-3-apps-structure-and-how-customized-it/">[Basic for Absolute Beginner] – [Part 3] – App’s Structure and how to customize it</a></p>
+<p><a href="https://huntertran.ca/2014/03/31/basic-for-absolute-beginner-part-4-basic-steps-for-a-new-app/">[Basic for Absolute Beginner] – [Part 4] – Basic Steps for a new app</a></p>
+<p><a href="https://huntertran.ca/2014/04/04/basic-for-absolute-beginner-part-5-analytics-for-your-apps/">[Basic for Absolute Beginner] – [Part 5] – Analytics for your apps</a></p>
+<p><a href="https://huntertran.ca/2014/05/02/basic-for-absolute-beginner-part-6-source-control/">[Basic for Absolute Beginner] - [Part 6] - Source Control</a></p>
+<h2 id="Table-of-contents" tabindex="-1">Table of contents</h2>
+<p><a id="markdown-m%E1%BB%A5c-l%E1%BB%A5c" name="m%E1%BB%A5c-l%E1%BB%A5c"></a></p>
+<!-- TOC -->
+<!-- /TOC -->
+<h2 id="1-In-the-Project" tabindex="-1">1. In the Project</h2>
+<p><a id="markdown-tr%C3%AAn-project" name="tr%C3%AAn-project"></a></p>
+<h3 id="1-1-Installing-the-SDK" tabindex="-1">1.1. Installing the SDK</h3>
+<p><a id="markdown-c%C3%A0i-sdk" name="c%C3%A0i-sdk"></a></p>
+<p>Open your project, go to Tools &gt; NuGet Package Manager &gt; Package Manager Console</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7070/13574117965_55d85b93db_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>A cute little box shows up; type the following command</p>
+<pre class="language-shell"><code class="language-shell">Install-Package GoogleAnalyticsSDK</code></pre>
+<figure class=""><img src="http://farm3.staticflickr.com/2835/13574223523_c343351607_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Wait a moment for it to run</p>
+<h3 id="1-2-Filling-in-the-information" tabindex="-1">1.2. Filling in the information</h3>
+<p><a id="markdown-khai-b%C3%A1o-th%C3%B4ng-tin" name="khai-b%C3%A1o-th%C3%B4ng-tin"></a></p>
+<p>Once it finishes, your Project has a few new things in it</p>
+<p>The analytics.xml file</p>
+<p>This file holds the settings Google Analytics needs to track your app.</p>
+<p>The file has extremely thorough comments in it; you can comment them out and fill in the settings you want</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7185/13574595064_28071ab5ae_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>The analytics.xsd file</p>
+<p>This is the compiled version of the file above; you don’t need to care about it</p>
+<h2 id="2-On-Google-Analytics" tabindex="-1">2. On Google Analytics</h2>
+<p><a id="markdown-tr%C3%AAn-google-analytics" name="tr%C3%AAn-google-analytics"></a></p>
+<p>Go to this link: <a href="http://google.com/analytics">Google Analytics Account</a></p>
+<p>Click the Sign in button</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7316/13574390013_fc95019363_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Pick the Admin tab</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7026/13574407623_8c32c154eb_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Create a new property</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3781/13574432883_7b8b91df2f_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Pick the right settings. Note that for “What would you like to track”, pick Mobile app</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3819/13574765814_c96d25bb44_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>After that you get a tracking ID in the form UA-#######-##; copy that string and paste it into the analytics.xml file in your project</p>
+<h2 id="3-Setting-up-tracking" tabindex="-1">3. Setting up tracking</h2>
+<p><a id="markdown-thi%E1%BA%BFt-l%E1%BA%ADp-theo-d%C3%B5i" name="thi%E1%BA%BFt-l%E1%BA%ADp-theo-d%C3%B5i"></a></p>
+<p>Basically you can track a lot of things, including:</p>
+<ul>
+<li>App screens: which screen users use the most</li>
+<li>Event: which button gets clicked the most, which event happens the most</li>
+<li>Exception: which error gets caught the most</li>
+<li>Transaction: payments, purchases, In-app Purchase</li>
+<li>Social: sharing on social networks</li>
+<li>Timing: how long the app takes to run some task</li>
+</ul>
+<p>And of course you get these numbers:</p>
+<ul>
+<li>Number of users</li>
+<li>New users who installed it that day</li>
+<li>Users currently using the app (Realtime)</li>
+<li>Loyalty</li>
+<li>App exit rate</li>
+<li>App version (this one has to be configured in the XML file)</li>
+</ul>
+<h3 id="3-1-Coding" tabindex="-1">3.1. Coding</h3>
+<p><a id="markdown-coding" name="coding"></a></p>
+<p>In the <code>RootFrame_NavigationFailed</code> event, add the following code</p>
+<pre class="language-csharp"><code class="language-csharp">GoogleAnalytics<span class="token punctuation">.</span>EasyTracker<span class="token punctuation">.</span><span class="token function">GetTracker</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">SendException</span><span class="token punctuation">(</span>e<span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">,</span> <span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>This code tracks the Exceptions from failed page navigation</p>
+<p>In the <code>Application_UnhandledException</code> event, add the following code:</p>
+<pre class="language-csharp"><code class="language-csharp">GoogleAnalytics<span class="token punctuation">.</span>EasyTracker<span class="token punctuation">.</span><span class="token function">GetTracker</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">SendException</span><span class="token punctuation">(</span>e<span class="token punctuation">.</span>ExceptionObject<span class="token punctuation">.</span>Message<span class="token punctuation">,</span> <span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>This code tracks the Exceptions for all other errors</p>
+<p>In the <code>InitializePhoneApplication()</code> method, declare an Event Handler:</p>
+<p><code>csharp // Track Navigation RootFrame.Navigated += RootFrame_Navigated; </code></p>
+<p>In the Event Handler, add the following code:</p>
+<p><code>csharp if (e.Content != null) { GoogleAnalytics.EasyTracker.GetTracker().SendView(e.Content.ToString()); } </code></p>
+<h2 id="4-Viewing-the-Analytics" tabindex="-1">4. Viewing the Analytics</h2>
+<p><a id="markdown-xem-analytics" name="xem-analytics"></a></p>
+<p>Viewing the Analytics results is quite interesting, because it shows you a lot of information — the nicest one is probably the number of users currently using the app</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3726/13575637933_a49df7e626_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>You can explore more in your own Google Analytics page.</p>
+<p>Note that only an app with many users and network access will show you any Analytics.</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-Phone/Windows-Store-App/">CSharp / Windows Phone / Windows Store App</a> <a href="/tags/analytics/">#analytics</a> <a href="/tags/windows-phone/">#windows phone</a> <a href="/tags/windows-store/">#windows store</a> </p>
+  <nav aria-label="More posts"><a href="/2014/03/31/basic-for-absolute-beginner-part-4-basic-steps-for-a-new-app/">Older<b lang="en">[Basic for Absolute Beginner] – [Part 4] – Basic Steps for a new app</b></a><a href="/2014/04/13/windows-store-universal-apps-across-all-windows-devices/">Newer<b lang="en">[Windows Store] Universal Apps across all Windows devices</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2014/04/04/basic-for-absolute-beginner-part-5-analytics-for-your-apps/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

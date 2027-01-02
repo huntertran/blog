@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ASP.NET Core] - Razor Page - Let&#39;s think straight | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="When you need to build a website with the pages you need very quickly, without worrying about complex issues like patterns, security or scaling, Razor Page is the answer">
+<link rel="canonical" href="https://huntertran.ca/2018/03/03/asp-net-core-razor-page-lets-think-straight/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[ASP.NET Core] - Razor Page - Let&#39;s think straight">
+<meta property="og:description" content="When you need to build a website with the pages you need very quickly, without worrying about complex issues like patterns, security or scaling, Razor Page is the answer">
+<meta property="og:url" content="https://huntertran.ca/2018/03/03/asp-net-core-razor-page-lets-think-straight/">
+<meta property="og:image" content="https://huntertran.ca/share/2018/03/03/asp-net-core-razor-page-lets-think-straight/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[ASP.NET Core] - Razor Page - Let&#39;s think straight">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2018-03-03">
+<meta property="article:tag" content="page">
+<meta property="article:tag" content="razor">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#1f7a8c;color:#fff">
+    <div class="post-title">
+      <h1>[ASP.NET Core] - Razor Page - Let&#39;s think straight</h1>
+      <p><time datetime="2018-03-03">March 3, 2018</time></p>
+    </div>
+    <img src="/share/2018/03/03/asp-net-core-razor-page-lets-think-straight/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Requirements">1. Requirements</a></li><li class="level-2"><a href="#2-The-development-pattern">2. The development pattern</a></li><li class="level-2"><a href="#3-MVC’s-problems">3. MVC’s problems</a></li><li class="level-3"><a href="#3-1-Fat-Controller">3.1. Fat Controller</a></li><li class="level-3"><a href="#3-2-Nesting-levels">3.2. Nesting levels</a></li><li class="level-3"><a href="#3-3-Duplicate">3.3. Duplicate</a></li><li class="level-2"><a href="#4-Razor-Page-Coding-conventions">4. Razor Page Coding conventions</a></li><li class="level-2"><a href="#5-The-future-is-now">5. The future is now?</a></li></ol>
+    </details>
+    <div class="prose">
+<p>When you need to build a website with the pages you need very quickly, without worrying about complex issues like patterns, security or scaling, Razor Page is the answer</p>
+<!-- more -->
+<h2 id="1-Requirements" tabindex="-1">1. Requirements</h2>
+<ul>
+<li><a href="https://www.microsoft.com/net/download">.NET Core 2.0 or later</a></li>
+<li><a href="https://code.visualstudio.com/">Visual Studio Code</a></li>
+<li>A quick read on <a href="https://docs.microsoft.com/en-us/aspnet/core/mvc/razor-pages/?tabs=visual-studio">Razor Page</a></li>
+</ul>
+<h2 id="2-The-development-pattern" tabindex="-1">2. The development pattern</h2>
+<p>If you are a long-time ASP.NET warrior, you’re surely familiar with the MVC pattern, short for Model-View-Controller. With Razor Page you meet a completely new and extremely simple pattern (so simple there is nothing to learn)</p>
+<p><strong>The MVC pattern</strong></p>
+<figure class="landscape"><img src="/images/flickr/794/39482986360_fe3ba6ff76_o.png" alt="mvc pattern" width="1457" height="241" loading="lazy"><figcaption>mvc pattern</figcaption></figure>
+<blockquote>
+<p>If you want to get familiar with the MVC pattern, you can read <a href="https://huntertran.ca/2018/03/04/asp-net-for-beginner-part-1-mvc/">[ASP.NET for Beginner] – Part 1 – MVC</a></p>
+</blockquote>
+<p><strong>The Razor Page ‘pattern’</strong></p>
+<figure class="landscape"><img src="/images/flickr/822/40395935845_bdb4073f2f_o.png" alt="razor page pattern" width="1382" height="243" loading="lazy"><figcaption>razor page pattern</figcaption></figure>
+<h2 id="3-MVC’s-problems" tabindex="-1">3. MVC’s problems</h2>
+<h3 id="3-1-Fat-Controller" tabindex="-1">3.1. Fat Controller</h3>
+<p>Say you have a controller handling tasks related to money transfers between accounts, call it <code>TransactionController</code></p>
+<p>There are 4 basic operations on a row of data: Create-Read-Update-Delete — so far so good, no problem</p>
+<p>Bam, you also want to handle phone top-ups, paying electricity, water and internet bills =&gt; add methods like <code>NapTheCao</code>, <code>TraTienDien</code>, <code>TraTienNuoc</code>, <code>TraTienInternet</code>. 2 weeks later you want a few more features, all related to transactions.</p>
+<p>Over time <code>TransactionController</code> gets longer and longer, and it has officially earned the name Fat Controller.</p>
+<h3 id="3-2-Nesting-levels" tabindex="-1">3.2. Nesting levels</h3>
+<p>The MVC pattern gives you a folder named <code>Controllers</code> to hold all your controllers. This corresponds to 1 level in the URL</p>
+<p>With the transaction example above, your URL looks like: <code>domain/transaction/create</code></p>
+<p>What if you want one level deeper, like <code>domain/transaction/phones/create</code>? You have to either customize the route or create an <code>Area</code> named <code>Transaction</code> and split the related functions into separate controllers.</p>
+<h3 id="3-3-Duplicate" tabindex="-1">3.3. Duplicate</h3>
+<p>For any form, in the mvc pattern there must always be 2 actions matching the 2 verbs, Get and post, and people usually give these 2 actions the same name so they’re easy to tell apart from the other features in the same controller. This is sometimes inconvenient, and you are required to declare the <code>[HttpGet]</code> and <code>[HttpPost]</code> attributes</p>
+<h2 id="4-Razor-Page-Coding-conventions" tabindex="-1">4. Razor Page Coding conventions</h2>
+<p>Like MVC, Razor Page also has some coding conventions</p>
+<p>Conventions</p>
+<p>MVC</p>
+<p>RAZOR PAGES</p>
+<p>Default View</p>
+<p>Index.cshtml</p>
+<p>Index.cshtml</p>
+<p>return default view</p>
+<p>return View();</p>
+<p>return Page();</p>
+<p>Http Verbs</p>
+<p>[HttpGet]<br>
+[HttpPost]</p>
+<p>OnGet();<br>
+OnPost();</p>
+<p>Binding data</p>
+<p>ViewModel</p>
+<p>[BindProperty]</p>
+<p>Generate Link</p>
+<p>Url.Action(…)</p>
+<p>Url.Page(…)</p>
+<p>multiple action for form submit</p>
+<p>Not built-in</p>
+<p>asp-page-handler=“TestHandler”<br>
+OnTestHandler()</p>
+<h2 id="5-The-future-is-now" tabindex="-1">5. The future is now?</h2>
+<p>Razor Page, in my judgment, only fits small and medium projects with views that are simple in logic.</p>
+<p>As of .NET CORE 2.0, Razor Page still doesn’t support some features MVC has:</p>
+<ul>
+<li>IActionFilter</li>
+<li>Output Cache</li>
+<li>The IgnoreAntiforgeryToken attribute (you can read <a href="https://github.com/aspnet/Mvc/issues/7012">this github issue</a> to learn how to disable it <strong>entirely</strong>)</li>
+</ul>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/ASP-NET/">CSharp / ASP.NET</a> <a href="/tags/page/">#page</a> <a href="/tags/razor/">#razor</a> </p>
+  <nav aria-label="More posts"><a href="/2018/03/03/asp-net-core-auto-anti-forgery-token/">Older<b lang="en">[ASP.NET Core] Auto Anti-forgery Token</b></a><a href="/2018/03/04/asp-net-for-beginner-part-1-mvc/">Newer<b lang="en">[ASP.NET for Beginner] - Part 1 - MVC</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2018/03/03/asp-net-core-razor-page-lets-think-straight/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

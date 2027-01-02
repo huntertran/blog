@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Basic for Absolute Beginner] - [Part 2] - Layout with XAML | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="This is part 2 of the Layout with XAML – Basic for Absolute Beginner series">
+<link rel="canonical" href="https://huntertran.ca/2014/01/20/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Basic for Absolute Beginner] - [Part 2] - Layout with XAML">
+<meta property="og:description" content="This is part 2 of the Layout with XAML – Basic for Absolute Beginner series">
+<meta property="og:url" content="https://huntertran.ca/2014/01/20/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/">
+<meta property="og:image" content="https://huntertran.ca/share/2014/01/20/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Basic for Absolute Beginner] - [Part 2] - Layout with XAML">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2014-01-20">
+<meta property="article:tag" content="layout">
+<meta property="article:tag" content="listbox">
+<meta property="article:tag" content="template">
+<meta property="article:tag" content="windows phone">
+<meta property="article:tag" content="xaml">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>[Basic for Absolute Beginner] - [Part 2] - Layout with XAML</h1>
+      <p><time datetime="2014-01-20">January 20, 2014</time></p>
+    </div>
+    <img src="/share/2014/01/20/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#In-the-same-series">In the same series:</a></li><li class="level-2"><a href="#Table-of-contents">Table of contents</a></li><li class="level-2"><a href="#1-LISTBOX-CONTROL">1. LISTBOX CONTROL</a></li><li class="level-3"><a href="#1-1-The-important-properties">1.1. The important properties</a></li><li class="level-3"><a href="#1-2-Trying-it-out">1.2. Trying it out</a></li><li class="level-2"><a href="#2-DataBinding-–-a-wonderful-way-to-display-data">2. DataBinding – a wonderful way to display data</a></li><li class="level-3"><a href="#2-1-Preparation">2.1. Preparation</a></li><li class="level-3"><a href="#2-2-The-data-type">2.2. The data type</a></li><li class="level-3"><a href="#2-3-The-data-source">2.3. The data source</a></li><li class="level-3"><a href="#2-4-Loading-the-data">2.4. Loading the data</a></li><li class="level-3"><a href="#2-5-Binding">2.5. Binding</a></li><li class="level-3"><a href="#2-6-DataTemplate">2.6. DataTemplate</a></li><li class="level-2"><a href="#3-Event-Handling">3. Event Handling</a></li></ol>
+    </details>
+    <div class="prose">
+<p>This is part 2 of the Layout with XAML – Basic for Absolute Beginner series</p>
+<p>Part 1 is here: <a href="http://cuoilennaocacban2.wordpress.com/2013/11/22/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/" title="[Windows Phone – Silverlight] Layout with XAML–Basic for AbsoluteBeginner - Part 1">[Windows Phone – Silverlight] Layout with XAML – Basic for AbsoluteBeginner - Part 1</a></p>
+<figure class=""><img src="http://farm8.staticflickr.com/7369/11949617853_c885ed2f42_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>As you already know, besides the Stackpanel and the Grid, XAML has another basic control: the ListBox (and GridView, ListView, if you are writing for Windows 8 or WPF apps)</p>
+<p>Within the scope of this post, I will cover the ListBox and how to design it in the UI.</p>
+<!-- more -->
+<h2 id="In-the-same-series" tabindex="-1">In the same series:</h2>
+<p><a id="markdown-trong-c%C3%B9ng-series%3A" name="trong-c%C3%B9ng-series%3A"></a></p>
+<p><a href="https://huntertran.ca/2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/">[Basic for Absolute Beginner] – [Part 1] – Layout with XAML 1</a></p>
+<p><a href="/2014/01/20/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/">[Basic for Absolute Beginner] – [Part 2] – Layout with XAML 2</a></p>
+<p><a href="https://huntertran.ca/2014/02/26/basic-for-absolute-beginner-part-3-apps-structure-and-how-customized-it/">[Basic for Absolute Beginner] – [Part 3] – App’s Structure and how to customize it</a></p>
+<p><a href="https://huntertran.ca/2014/03/31/basic-for-absolute-beginner-part-4-basic-steps-for-a-new-app/">[Basic for Absolute Beginner] – [Part 4] – Basic Steps for a new app</a></p>
+<p><a href="https://huntertran.ca/2014/04/04/basic-for-absolute-beginner-part-5-analytics-for-your-apps/">[Basic for Absolute Beginner] – [Part 5] – Analytics for your apps</a></p>
+<p><a href="https://huntertran.ca/2014/05/02/basic-for-absolute-beginner-part-6-source-control/">[Basic for Absolute Beginner] - [Part 6] - Source Control</a></p>
+<h2 id="Table-of-contents" tabindex="-1">Table of contents</h2>
+<p><a id="markdown-m%E1%BB%A5c-l%E1%BB%A5c" name="m%E1%BB%A5c-l%E1%BB%A5c"></a></p>
+<!-- TOC -->
+<!-- /TOC -->
+<h2 id="1-LISTBOX-CONTROL" tabindex="-1">1. LISTBOX CONTROL</h2>
+<p><a id="markdown-listbox-control" name="listbox-control"></a></p>
+<p>The ListBox control is used to display a list of items.</p>
+<p>That list has a certain look and a certain data type, whichever you pick</p>
+<p>For example: “Top 30 most watched videos on youtube” is the kind of data we would use a ListBox to display</p>
+<h3 id="1-1-The-important-properties" tabindex="-1">1.1. The important properties</h3>
+<p><a id="markdown-c%C3%A1c-thu%E1%BB%99c-t%C3%ADnh-quan-tr%E1%BB%8Dng" name="c%C3%A1c-thu%E1%BB%99c-t%C3%ADnh-quan-tr%E1%BB%8Dng"></a></p>
+<figure class=""><img src="http://farm8.staticflickr.com/7352/11957902726_0aa577d3c4_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h4 id="1-1-1-ItemsSource" tabindex="-1">1.1.1. ItemsSource</h4>
+<p><a id="markdown-itemssource" name="itemssource"></a></p>
+<p>ItemsSource is the data source. Where does this Listbox get its data from?</p>
+<p>ItemsSource can be a List or an ObservableCollection; we’ll talk about it later on</p>
+<h4 id="1-1-2-SelectedIndex" tabindex="-1">1.1.2. SelectedIndex</h4>
+<p><a id="markdown-selectedindex" name="selectedindex"></a></p>
+<p>The name says it all. This is the item currently selected in your listbox. During construction this value is -1</p>
+<p>Note that items start at 0. If you have 5 items, they are numbered from 0 to 4</p>
+<h4 id="1-1-3-SelectedItem" tabindex="-1">1.1.3. SelectedItem</h4>
+<p><a id="markdown-selecteditem" name="selecteditem"></a></p>
+<p>This is yet another property. Its value is null at construction. And when the user picks some item in the listbox, that item is reflected into this property.</p>
+<p>This property’s data type is Object, so when using it you have to cast it to the list’s data type</p>
+<h4 id="1-1-4-DataConext-–-the-data-context" tabindex="-1">1.1.4. DataConext – the data context</h4>
+<p><a id="markdown-dataconext-%E2%80%93-ng%E1%BB%AF-c%E1%BA%A3nh-d%E1%BB%AF-li%E1%BB%87u" name="dataconext-%E2%80%93-ng%E1%BB%AF-c%E1%BA%A3nh-d%E1%BB%AF-li%E1%BB%87u"></a></p>
+<p>DataContext is used in some advanced binding cases; for now you don’t need to worry about it</p>
+<h3 id="1-2-Trying-it-out" tabindex="-1">1.2. Trying it out</h3>
+<p><a id="markdown-th%E1%BB%AD-nghi%E1%BB%87m" name="th%E1%BB%AD-nghi%E1%BB%87m"></a></p>
+<p>Create a Windows Phone project</p>
+<p>In the LayoutRootGrid, create a Listbox</p>
+<figure class=""><img src="http://farm3.staticflickr.com/2858/11958105964_af2da41349_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Pick the Property tab while this listbox is selected</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3749/11957691795_1e3ce3c8ef_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>In the Items section, add a few new items to the listbox</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3665/11958004856_387a1bbb07_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Then pick Listbox Item and hit the Add button</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3717/11958010686_b3baba9d9d_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>As you can see, an item with index = shows up along with its properties</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3679/11957481983_4c4a040752_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Then add the content as in the picture below:</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7414/11957661595_36e5271615_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Hit run and you will see how the listbox behaves</p>
+<p><a href="http://youtu.be/8cu_REIkxPQ">http://youtu.be/8cu_REIkxPQ</a></p>
+<p>Now you know the most basic way the Listbox works. Let’s “dig deeper” into the XAML world</p>
+<h2 id="2-DataBinding-–-a-wonderful-way-to-display-data" tabindex="-1">2. DataBinding – a wonderful way to display data</h2>
+<p><a id="markdown-databinding-%E2%80%93-ph%C6%B0%C6%A1ng-ph%C3%A1p-tuy%E1%BB%87t-v%E1%BB%9Di-%C4%91%E1%BB%83-hi%E1%BB%83n-th%E1%BB%8B-d%E1%BB%AF-li%E1%BB%87u" name="databinding-%E2%80%93-ph%C6%B0%C6%A1ng-ph%C3%A1p-tuy%E1%BB%87t-v%E1%BB%9Di-%C4%91%E1%BB%83-hi%E1%BB%83n-th%E1%BB%8B-d%E1%BB%AF-li%E1%BB%87u"></a></p>
+<p>The Listbox is used most of all with this DataBinding technique</p>
+<p>This technique lets you display data from some source onto the listbox. That source can be a List, or an Observable Collection</p>
+<p>Many people, when they think of DataBinding, immediately think of the MVVM pattern.</p>
+<p>Hold on — as someone just starting out, you probably don’t know what MVVM is or what it looks like.</p>
+<p>So let’s look at a few basic concepts and techniques first</p>
+<h3 id="2-1-Preparation" tabindex="-1">2.1. Preparation</h3>
+<p><a id="markdown-chu%E1%BA%A9n-b%E1%BB%8B" name="chu%E1%BA%A9n-b%E1%BB%8B"></a></p>
+<p>To follow along with this post, you need these tools:</p>
+<p>Visual Studio — you surely have this one already</p>
+<p>ReSharper: helps you automate the boring but necessary work. Note that this is commercial software</p>
+<p>Once ReSharper is installed, let’s continue</p>
+<h3 id="2-2-The-data-type" tabindex="-1">2.2. The data type</h3>
+<p><a id="markdown-ki%E1%BB%83u-d%E1%BB%AF-li%E1%BB%87u" name="ki%E1%BB%83u-d%E1%BB%AF-li%E1%BB%87u"></a></p>
+<p>To bind data onto a ListBox we need a “data source”, and that data source has to be built from some data type, since it is a list of items</p>
+<p>For example: a list of strings, a list of integers</p>
+<p>But you can also create your own data type, like a “list of dishes” type</p>
+<p>So how do we create a data type?</p>
+<p>Create a new Folder and name it Model</p>
+<figure class=""><img src="http://farm6.staticflickr.com/5535/11958266823_83eee63384_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Create a new class file in that folder named DataStructure</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7418/11958284923_ed6b439987_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>A new DataStructure class is created. You can delete it and start defining your own class</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3769/11958468354_7b160fd49c_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>As in the picture above, you have 3 private fields. Hold on — private members can’t be accessed outside the class, so we need to create public properties for them</p>
+<p>Before creating the public properties, we should do something else first: implement the <code>INotifyPropertyChanged</code> Interface</p>
+<p>This Interface makes binding data to the UI “continuous”. That is, when the data in the data source changes, that change is immediately shown on the UI.</p>
+<p>Say you have 5 FoodItems with 5 different names. You want to change the name of the 2nd item: you just reach item 2 and change the value of the foodName property, and the UI updates automatically without a single extra line of code</p>
+<p>Okay, let’s declare the properties</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7448/11958537464_42bf1c99d6_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>After implementing the Interface, you are required to declare 1 event and one Method in your class</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">protected</span> <span class="token keyword">virtual</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">OnPropertyChanged</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">CallerMemberName</span></span><span class="token punctuation">]</span> <span class="token class-name"><span class="token keyword">string</span></span> propertyName <span class="token operator">=</span> <span class="token keyword">null</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name">PropertyChangedEventHandler</span> handler <span class="token operator">=</span> PropertyChanged<span class="token punctuation">;</span>
+
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>handler <span class="token operator">!=</span> <span class="token keyword">null</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+      <span class="token function">handler</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">,</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">PropertyChangedEventArgs</span><span class="token punctuation">(</span>propertyName<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>If you have ReSharper, everything is much simpler</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7353/11958604664_35f1789b07_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Then pick Yes</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7389/11958614374_ec6174c194_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>And you will see the result</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7396/11958478293_516b79813d_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Note that ReSharper adds a file to the Properties of the Project you are writing</p>
+<figure class=""><img src="http://farm3.staticflickr.com/2886/11958202385_53fea80434_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>A Dropbox file for those of you without ReSharper: <a href="https://db.tt/ycsvjt1S">https://db.tt/ycsvjt1S</a></p>
+<p>Right, now let’s create the Public Properties</p>
+<p>Once again, ReSharper helps us out.</p>
+<p>Put the cursor below the Private fields, pick ReSharper &gt; Edit &gt; Generate Code…</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7350/11958249665_5a3716b5f1_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Pick Property in the dialog that shows up</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3771/11958694544_91d3348748_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Check all 3 fields, and check the “Notify on Property Changes” option too</p>
+<figure class=""><img src="http://farm3.staticflickr.com/2884/11958705564_54415bb772_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>And you end up with 3 properly written properties like this</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7290/11958720644_183a2247f4_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h3 id="2-3-The-data-source" tabindex="-1">2.3. The data source</h3>
+<p><a id="markdown-ngu%E1%BB%93n-d%E1%BB%AF-li%E1%BB%87u" name="ngu%E1%BB%93n-d%E1%BB%AF-li%E1%BB%87u"></a></p>
+<p>You have a data type, now you need a data source</p>
+<p>Create a new Folder named Data</p>
+<figure class=""><img src="http://farm6.staticflickr.com/5471/11959227656_5759b227f4_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Create a new class named StaticData in that Folder</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3671/11958698323_1b848ffb0a_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Declare a static ObservableCollection variable</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7447/11959251496_b5da65d4fc_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>With ReSharper it automatically adds the Namespaces you need. Here the FoodItem class belongs to the TestAd.Model namespace</p>
+<p>The result looks like this:</p>
+<figure class=""><img src="http://farm3.staticflickr.com/2879/11958878734_06cb55d64e_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h3 id="2-4-Loading-the-data" tabindex="-1">2.4. Loading the data</h3>
+<p><a id="markdown-n%E1%BA%A1p-d%E1%BB%AF-li%E1%BB%87u" name="n%E1%BA%A1p-d%E1%BB%AF-li%E1%BB%87u"></a></p>
+<p>Now let’s load data into this ObservableCollection</p>
+<p>Open the code behind file of the page that holds the listbox you created in part 1</p>
+<p>Write it as follows — this style should look familiar from the post: <a href="http://cuoilennaocacban.blogspot.com/2013/11/windows-phone-where-to-put-load-data.html">[Windows Phone] Where to put LoadData method</a></p>
+<figure class=""><img src="http://farm6.staticflickr.com/5472/11961364684_421975edb5_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Step 1: check whether the data already exists</p>
+<p>The basic characteristic of declaring LoadData this way is that when we navigate to this page, or when the elements on the UI change, the OnLoaded event gets called again.</p>
+<p>So we adjust the OnLoaded event to prevent reloading the data, like this:</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">private</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">OnLoaded</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">object</span></span> sender<span class="token punctuation">,</span> <span class="token class-name">RoutedEventArgs</span> routedEventArgs<span class="token punctuation">)</span>
+<span class="token punctuation">{</span> 
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>StaticData<span class="token punctuation">.</span>FoodItemCollection<span class="token punctuation">.</span>Count <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
+  <span class="token punctuation">{</span>
+    <span class="token function">LoadData</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Add the following code to the LoadData function</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">private</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">LoadData</span><span class="token punctuation">(</span><span class="token punctuation">)</span> 
+<span class="token punctuation">{</span> 
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> i <span class="token operator">=</span><span class="token number">0</span><span class="token punctuation">;</span>i <span class="token operator">&lt;</span><span class="token number">5</span><span class="token punctuation">;</span>i<span class="token operator">++</span><span class="token punctuation">)</span>
+  <span class="token punctuation">{</span> 
+    <span class="token class-name">FoodItem</span> foodItem <span class="token operator">=</span><span class="token keyword">new</span> <span class="token constructor-invocation class-name">FoodItem</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    foodItem<span class="token punctuation">.</span>Id <span class="token operator">=</span> i<span class="token punctuation">;</span>
+    foodItem<span class="token punctuation">.</span>FoodName <span class="token operator">=</span><span class="token string">"Food Name is "</span> <span class="token operator">+</span>i<span class="token punctuation">;</span>
+    foodItem<span class="token punctuation">.</span>ImageLink <span class="token operator">=</span><span class="token string">"FoodItem_"</span> <span class="token operator">+</span> i <span class="token operator">+</span> <span class="token string">"_imageLink"</span><span class="token punctuation">;</span>
+    StaticData<span class="token punctuation">.</span>FoodItemCollection<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span>foodItem<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>The goal of the code above is to add 5 fake items to the FoodItemCollection.</p>
+<h3 id="2-5-Binding" tabindex="-1">2.5. Binding</h3>
+<p><a id="markdown-binding" name="binding"></a></p>
+<p>So we have the data, the data source and the listbox — now let’s bind this data to the listbox</p>
+<p>This is done with a single line of code.</p>
+<p>Give your listbox a name:</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3740/11961472144_46f86145ef_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Change the OnLoaded event to this:</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">private</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">OnLoaded</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">object</span></span> sender<span class="token punctuation">,</span> <span class="token class-name">RoutedEventArgs</span> routedEventArgs<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>StaticData<span class="token punctuation">.</span>FoodItemCollection<span class="token punctuation">.</span>Count <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
+  <span class="token punctuation">{</span> 
+    <span class="token function">LoadData</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    FoodListBox<span class="token punctuation">.</span>ItemsSource <span class="token operator">=</span> StaticData<span class="token punctuation">.</span>FoodItemCollection<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Then run it on the Emulator or on a Device, whichever you prefer</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3712/11961887436_8c77ca2cce_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>And this is your result</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3826/11961917396_bb27d31e3c_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h3 id="2-6-DataTemplate" tabindex="-1">2.6. DataTemplate</h3>
+<p><a id="markdown-datatemplate" name="datatemplate"></a></p>
+<p>So the data is now shown on the UI, but not the way you want it</p>
+<p>That’s why we create a DataTemplate for the Listbox — to “define” how the data is displayed</p>
+<p>Go into your XAML code and click Document Outline</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7314/11961424713_95b6a4b3de_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Document Outline is where everything on your UI is shown as a tree</p>
+<p>Right click on your ListBox and pick</p>
+<figure class=""><img src="http://farm6.staticflickr.com/5535/11961470493_0b1b86675f_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<figure class=""><img src="http://farm4.staticflickr.com/3666/11962019876_076607132c_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Name your DataTemplate and hit OK</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7324/11961488143_d9af248312_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>If you pick Define in Application, this DataTemplate can be used on every page in your project without declaring it again</p>
+<p>While designing, you can see your design rendered visually</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7405/11961742983_933fc0557f_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Hit run one more time and everything is exactly the way you want it</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7397/11961908164_dfe6879e28_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h2 id="3-Event-Handling" tabindex="-1">3. Event Handling</h2>
+<p><a id="markdown-event-handling" name="event-handling"></a></p>
+<p>So you have a listbox — now let’s wire up some events on it to tell the user which Listbox item they picked</p>
+<p>In FoodListBox’s Property panel, click the Event button</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3678/11961483605_78ff2960f3_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Double Click the “Selection Changed” event to declare the event</p>
+<p>Add the following code into the newly created event</p>
+<pre class="language-csharp"><code class="language-csharp"><span class="token keyword">if</span> <span class="token punctuation">(</span>FoodListBox<span class="token punctuation">.</span>SelectedIndex <span class="token operator">!=</span> –<span class="token number">1</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token class-name">FoodItem</span> foodItem <span class="token operator">=</span> FoodListBox<span class="token punctuation">.</span>SelectedItem <span class="token keyword">as</span> <span class="token class-name">FoodItem</span><span class="token punctuation">;</span>
+  MessageBox<span class="token punctuation">.</span><span class="token function">Show</span><span class="token punctuation">(</span>foodItem<span class="token punctuation">.</span>FoodName<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>Run it and pick any item</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3751/11962377686_6b9e9bdb79_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Pretty great, isn’t it</p>
+<p>That’s all — see you in the next episode of the Absolute Beginner Series</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-Phone/">CSharp / Windows Phone</a> <a href="/tags/layout/">#layout</a> <a href="/tags/listbox/">#listbox</a> <a href="/tags/template/">#template</a> <a href="/tags/windows-phone/">#windows phone</a> <a href="/tags/xaml/">#xaml</a> </p>
+  <nav aria-label="More posts"><a href="/2014/01/20/imagine-cup-2014-brain-game-january-quiz-1-now-open-2/">Older<b lang="vi">[Imagine Cup 2014 – Brain game] January Quiz #1 Now Open</b></a><a href="/2014/02/26/basic-for-absolute-beginner-part-3-apps-structure-and-how-customized-it/">Newer<b lang="en">[Basic for Absolute Beginner] – [Part 3] – App’s Structure and how customized it</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2014/01/20/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

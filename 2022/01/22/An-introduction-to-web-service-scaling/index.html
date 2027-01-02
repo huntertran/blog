@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An introduction to web service scaling | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Designing a system that could serve millions of requests will always be a big challenge. Fortunately, there are multiple solutions to this problem.">
+<link rel="canonical" href="https://huntertran.ca/2022/01/22/An-introduction-to-web-service-scaling/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="An introduction to web service scaling">
+<meta property="og:description" content="Designing a system that could serve millions of requests will always be a big challenge. Fortunately, there are multiple solutions to this problem.">
+<meta property="og:url" content="https://huntertran.ca/2022/01/22/An-introduction-to-web-service-scaling/">
+<meta property="og:image" content="https://huntertran.ca/share/2022/01/22/An-introduction-to-web-service-scaling/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An introduction to web service scaling">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2022-01-22">
+<meta property="article:tag" content="system design">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<link rel="stylesheet" href="/designs/20220122-An-introduction-to-web-service-scaling/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  
+<header class="scaling">
+  <div class="scaling-title">
+    <h1>An introduction to web service scaling</h1>
+    <p><time datetime="2022-01-22">January 22, 2022</time></p>
+  </div>
+  <div class="traffic">
+    <label for="traffic"><output for="traffic">2,000</output> requests every second</label>
+    <input id="traffic" type="range" min="0" max="6" value="2" autocomplete="off" disabled>
+    <p>9 of 10 are <span class="key reads">reads</span>, the rest are <span class="key writes">writes</span>. What <span class="key spilled">doesn't fit</span> is dropped.</p>
+  </div>
+  <section class="tier servers" aria-label="Servers">
+    <div class="rack" aria-hidden="true">
+      <div class="balancer" hidden>Load balancer</div>
+      <div class="machines"><div class="machine over"><i class="spill"></i><div class="box"><i class="writes" style="height:10%"></i><i class="reads" style="height:90%"></i></div></div></div>
+    </div>
+    <div class="panel">
+      <h2>Servers <span class="load over">200% full</span></h2>
+      <div class="steps">
+<div class="step" role="group" aria-label="Size" data-key="serverSize">
+  <span>Size</span>
+  <button type="button" aria-label="Less" hidden>−</button>
+  <output>1×</output>
+  <button type="button" aria-label="More" hidden>+</button>
+</div>
+<div class="step" role="group" aria-label="Servers" data-key="servers">
+  <span>Servers</span>
+  <button type="button" aria-label="Less" hidden>−</button>
+  <output>1</output>
+  <button type="button" aria-label="More" hidden>+</button>
+</div></div>
+    </div>
+  </section>
+  <section class="tier cache" aria-label="Cache">
+    <div class="rack" aria-hidden="true"><div class="machines"><div class="machine off"><div class="box"><i class="reads"></i></div></div></div></div>
+    <div class="panel">
+      <h2>Cache <span class="load">off</span></h2>
+      <div class="steps"><label class="step"><span>Use it</span><input type="checkbox" role="switch" autocomplete="off" disabled></label></div>
+    </div>
+  </section>
+  <section class="tier database" aria-label="Database">
+    <div class="rack" aria-hidden="true">
+      <div class="shards"><div class="shard"><div class="machines"><div class="machine"><i class="spill"></i><div class="box"><i class="writes" style="height:6.7%"></i><i class="reads" style="height:60%"></i></div></div></div></div></div>
+    </div>
+    <div class="panel">
+      <h2>Database <span class="load">67% full</span></h2>
+      <div class="steps">
+<div class="step" role="group" aria-label="Size" data-key="dbSize">
+  <span>Size</span>
+  <button type="button" aria-label="Less" hidden>−</button>
+  <output>1×</output>
+  <button type="button" aria-label="More" hidden>+</button>
+</div>
+<div class="step" role="group" aria-label="Replicas" data-key="replicas">
+  <span>Replicas</span>
+  <button type="button" aria-label="Less" hidden>−</button>
+  <output>0</output>
+  <button type="button" aria-label="More" hidden>+</button>
+</div>
+<div class="step" role="group" aria-label="Shards" data-key="shards">
+  <span>Shards</span>
+  <button type="button" aria-label="Less" hidden>−</button>
+  <output>1</output>
+  <button type="button" aria-label="More" hidden>+</button>
+</div></div>
+    </div>
+  </section>
+  <p class="verdict over" role="status">The server is full. 1,000 requests dropped every second.</p>
+</header>
+
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Some-basic-concepts">1. Some basic concepts</a></li><li class="level-3"><a href="#1-1-What-to-scale">1.1. What to scale?</a></li><li class="level-3"><a href="#1-2-Scaling-directions">1.2. Scaling directions</a></li><li class="level-2"><a href="#2-Getting-scaled">2. Getting scaled</a></li><li class="level-3"><a href="#2-1-Database-scaling">2.1. Database scaling</a></li><li class="level-3"><a href="#2-2-Server-Scaling">2.2. Server Scaling</a></li><li class="level-2"><a href="#3-What-about-the-client">3. What about the client?</a></li></ol>
+    </details>
+    <div class="prose">
+<p>Designing a system that could serve millions of requests will always be a big challenge. Fortunately, there are multiple solutions to this problem. Depending on how large your system could be, you could utilize these solutions or combine them for a better result.</p>
+<!--more-->
+<blockquote>
+<p>Disclaimer: I learned this knowledge from the book “<a href="https://www.amazon.ca/System-Design-Interview-insiders-Second/dp/B08CMF2CQF">System Design Interview: An Insider’s Guide</a>” by Alex Xu.</p>
+<p>This post covers a tiny part of the book. Please read the book for more information.</p>
+</blockquote>
+<!-- TOC -->
+<!-- /TOC -->
+<h2 id="1-Some-basic-concepts" tabindex="-1">1. Some basic concepts</h2>
+<p><a id="markdown-some-basic-concepts" name="some-basic-concepts"></a></p>
+<h3 id="1-1-What-to-scale" tabindex="-1">1.1. What to scale?</h3>
+<p><a id="markdown-what-to-scale%3F" name="what-to-scale%3F"></a></p>
+<p>A web service is a composite of multiple components. In the most straightforward system, they are:</p>
+<ul>
+<li>Database</li>
+<li>Server</li>
+<li>Client</li>
+</ul>
+<p>When we talk about scaling up the web service, we focus on database and server only. We can do nothing from the client side since we cannot force the client to use a specific device to access the web service.</p>
+<p>Depending on the nature of your system and/or where the bottleneck is, you could choose which component to scale up to serve more requests.</p>
+<p>For example, if your system stores a vast amount of data and accesses them frequently, you may want to scale up the database. However, if your system is heavy on the calculation, then you may want to scale up the server. Of course, you can scale up both components. It is always the price/performance problem.</p>
+<h3 id="1-2-Scaling-directions" tabindex="-1">1.2. Scaling directions</h3>
+<p><a id="markdown-scaling-directions" name="scaling-directions"></a></p>
+<p>There are 2 ways to scale a system:</p>
+<ul>
+<li>Scale-up: Adding more processing power (CPU, RAM, Storage)</li>
+<li>Scale-out: Adding more servers</li>
+</ul>
+<p>You cannot add an unlimited amount of CPU power, RAM, or storage. Adding more servers to a system also adds new problems like data consistency, choosing the server, concurrent access, etc. They are challenging, but fear not, there are solutions.</p>
+<h2 id="2-Getting-scaled" tabindex="-1">2. Getting scaled</h2>
+<p><a id="markdown-geting-scaled" name="geting-scaled"></a></p>
+<h3 id="2-1-Database-scaling" tabindex="-1">2.1. Database scaling</h3>
+<p><a id="markdown-database-scaling" name="database-scaling"></a></p>
+<p>A database has 4 basic operations: CREATE-READ-UPDATE-DELETE. For each operation, there are specific ways to scale.</p>
+<h4 id="2-1-1-Database-Replication" tabindex="-1">2.1.1. Database Replication</h4>
+<p><a id="markdown-database-replication" name="database-replication"></a></p>
+<p>For example, when you need to read a lot but write sometimes, you can use Database Replication, with one master database and multiple slaves.</p>
+<figure class="landscape"><img src="/images/2022/01/database_replication.svg" alt="The master takes all the writes, the slaves take the reads" width="560" height="535" loading="lazy"><figcaption>The master takes all the writes, the slaves take the reads</figcaption></figure>
+<h4 id="2-1-2-Database-sharding" tabindex="-1">2.1.2. Database sharding</h4>
+<p><a id="markdown-database-sharding" name="database-sharding"></a></p>
+<p>Sharding, or partitioning, is another approach to database scaling. You still use multiple databases, but different from replication, each database holds a portion of the data. A sharding strategy could be used to determine which data belong to which database.</p>
+<blockquote>
+<p>For example, you can store all records with odd id to a database and even id to another.</p>
+</blockquote>
+<p>However, this will introduce some new problems:</p>
+<ul>
+<li>What if all databases are used up to their limit, and you need to add a new database?</li>
+<li>What if the data of a query is allocated to multiple databases?</li>
+<li>What if you need to remove a shard and copy its data to all other operational shards?</li>
+</ul>
+<blockquote>
+<p>There are other clever ways to scale the database, suitable for very specific systems. The key is to split and conquer.</p>
+</blockquote>
+<h4 id="2-1-3-Use-a-different-type-of-database-technology" tabindex="-1">2.1.3. Use a different type of database technology</h4>
+<p><a id="markdown-use-a-different-type-of-database-technology" name="use-a-different-type-of-database-technology"></a></p>
+<p>To SQL or NoSQL? Graph or table? Free or commercial? There are multiple database technologies out there. Based on the project’s business logic, the architect must choose the best database technology.</p>
+<p>For example, you can store all kinds of data in MongoDB and read them with extremely high performance and low cost. However, MongoDB doesn’t have join operation, Transaction, or Trigger.</p>
+<h3 id="2-2-Server-Scaling" tabindex="-1">2.2. Server Scaling</h3>
+<p><a id="markdown-server-scaling" name="server-scaling"></a></p>
+<p>The ultimate goal of scaling is to handle increasing traffic, or to reduce the response time of a single request. To do so, there are some solutions</p>
+<h4 id="2-2-1-Cache" tabindex="-1">2.2.1. Cache</h4>
+<p><a id="markdown-cache" name="cache"></a></p>
+<p>If the data will not change for a relatively long time, we can use cache to store that data. Whenever the data is needed, the server reads it directly from the cache, without calculation or a trip to the database.</p>
+<figure class="landscape"><img src="/images/2022/01/cache.svg" alt="If the cache doesn't have the data, you still need a trip to the database" width="560" height="497" loading="lazy"><figcaption>If the cache doesn't have the data, you still need a trip to the database</figcaption></figure>
+<h4 id="2-2-2-Stateless-and-multiple-servers" tabindex="-1">2.2.2. Stateless and multiple servers</h4>
+<p><a id="markdown-stateless-and-multiple-servers" name="stateless-and-multiple-servers"></a></p>
+<p>Stateless means the server does not store the state of the request. Every request is treated the same. This is important: because the servers don’t save the state of the request, we can easily add more identical servers to increase the performance.</p>
+<p>However, to use multiple servers for a web service, we need a way to direct the request to the idle server. We call it the Load Balancer.</p>
+<p><strong>Load Balancer</strong></p>
+<p>How exactly does the load balancer balance the requests between servers? By using some algorithm, the load balancer can evenly distribute the requests.</p>
+<p>For example: The round robin algorithm. All servers sit on a circle. The load balancer distributes one request to a server, then distributes the next request to the next server on the circle.</p>
+<h4 id="2-2-3-Microservice-Architecture" tabindex="-1">2.2.3. Microservice Architecture</h4>
+<p><a id="markdown-microservice-architecture" name="microservice-architecture"></a></p>
+<p>What if only one component gets extremely high traffic? Is there any way to scale components of the system separately?</p>
+<p>Microservice is an architecture that splits the components of the server into smaller, stand-alone services. These services communicate with each other internally.</p>
+<p>When using Microservice architecture, developers can develop each service at a different pace. For example, authentication service will not change much, but feature service will change over time.</p>
+<p>However, Microservice Architecture introduces some problems. If not used correctly, it could become a mess for the development.</p>
+<blockquote>
+<p>An excellent post about these problems: <a href="https://world.hey.com/joaoqalves/disasters-i-ve-seen-in-a-microservices-world-a9137a51">Disasters I’ve seen in a microservices world</a></p>
+</blockquote>
+<h2 id="3-What-about-the-client" tabindex="-1">3. What about the client?</h2>
+<p><a id="markdown-what-about-the-client%3F" name="what-about-the-client%3F"></a></p>
+<p>If we know for sure that our client is not some 1992 machine with limited CPU power and memory, then we can use the REST architecture.</p>
+<p>In short, the rendering (displaying text and image, animation, etc) jobs could be handled by the client. This way, the server only cares about serving the data requested by the client.</p>
+<p>To increase the download speed of the client, we could use CDN (Content Delivery Network) to serve static resources like JavaScript library, images, videos and audios, as well as CSS libraries.</p>
+<p>That’s it. See you in next post</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/system-design/">system design</a> <a href="/tags/system-design/">#system design</a> </p>
+  <nav aria-label="More posts"><a href="/2021/09/18/how-do-i-get-10-reputation-on-stackoverflow-everyday/">Older<b lang="en">How do I get +10 reputations on StackOverflow everyday</b></a><a href="/2022/04/17/Count-down-timer-with-VBA-in-PowerPoint/">Newer<b lang="en">Count down timer with VBA in PowerPoint</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2022/01/22/An-introduction-to-web-service-scaling/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+<script type="module" src="/designs/20220122-An-introduction-to-web-service-scaling/script.js"></script>
+</body>
+</html>

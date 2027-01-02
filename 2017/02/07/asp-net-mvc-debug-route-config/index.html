@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ASP.NET MVC] Debug Route Config | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="The Route Map is a table. When you run an ASP.NET app, this table is compared against the URL you typed in the browser’s address bar">
+<link rel="canonical" href="https://huntertran.ca/2017/02/07/asp-net-mvc-debug-route-config/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[ASP.NET MVC] Debug Route Config">
+<meta property="og:description" content="The Route Map is a table. When you run an ASP.NET app, this table is compared against the URL you typed in the browser’s address bar">
+<meta property="og:url" content="https://huntertran.ca/2017/02/07/asp-net-mvc-debug-route-config/">
+<meta property="og:image" content="https://huntertran.ca/share/2017/02/07/asp-net-mvc-debug-route-config/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[ASP.NET MVC] Debug Route Config">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2017-02-07">
+<meta property="article:tag" content="route">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#f2b134;color:#1b1202">
+    <div class="post-title">
+      <h1>[ASP.NET MVC] Debug Route Config</h1>
+      <p><time datetime="2017-02-07">February 7, 2017</time></p>
+    </div>
+    <img src="/share/2017/02/07/asp-net-mvc-debug-route-config/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <div class="prose">
+<p>The Route Map is a table. When you run an ASP.NET app, this table is compared against the URL you typed in the browser’s address bar</p>
+<p>Because it’s walked table-style like that, it’s very hard to debug. But a thick coconut shell meets a sharp knife — there is still a way to tame it</p>
+<!-- more -->
+<h2 id="1-Installing-the-nuget-package" tabindex="-1">1. Installing the nuget package</h2>
+<p>First you have to install a package named routedebugger</p>
+<figure class="landscape"><img src="/images/flickr/469/31947372973_69489bcb72_o.png" alt="" width="952" height="336" loading="lazy"><figcaption></figcaption></figure>
+<p>Then add a config line to Web.config</p>
+<add key="RouteDebugger:Enabled" value="true" />
+<figure class="landscape"><img src="/images/flickr/595/31947453593_6bbc0ddf77_o.png" alt="" width="699" height="170" loading="lazy"><figcaption></figcaption></figure>
+<h2 id="2-Debugging-the-route" tabindex="-1">2. Debugging the route</h2>
+<p>After the 2 steps above, hit Debug, scroll to the very bottom of the website and you’ll see the route analysis table</p>
+<figure class="portrait"><img src="/images/flickr/586/31947500953_e3538ee6b5_o.png" alt="" width="706" height="917" loading="lazy"><figcaption></figcaption></figure>
+<p>This table shows you which config the route you typed in the address bar got stuck to</p>
+<p>And there you go, you can debug it now</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/ASP-NET/">CSharp / ASP.NET</a> <a href="/tags/route/">#route</a> </p>
+  <nav aria-label="More posts"><a href="/2017/01/17/159ed254b7a4692a166335dc1f20f50b/">Older<b lang="vi">Luong Anh - 2017-01-17 22:19:01</b></a><a href="/2017/04/12/front-end-tu-dong-reload-browser-khi-dang-code/">Newer<b lang="en">[Front-end] Tự động reload browser khi đang code</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2017/02/07/asp-net-mvc-debug-route-config/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

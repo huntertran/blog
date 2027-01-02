@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Basic for Absolute Beginner] – [Part 3] – App’s Structure and how customized it | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Hi everyone,">
+<link rel="canonical" href="https://huntertran.ca/2014/02/26/basic-for-absolute-beginner-part-3-apps-structure-and-how-customized-it/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Basic for Absolute Beginner] – [Part 3] – App’s Structure and how customized it">
+<meta property="og:description" content="Hi everyone,">
+<meta property="og:url" content="https://huntertran.ca/2014/02/26/basic-for-absolute-beginner-part-3-apps-structure-and-how-customized-it/">
+<meta property="og:image" content="https://huntertran.ca/share/2014/02/26/basic-for-absolute-beginner-part-3-apps-structure-and-how-customized-it/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Basic for Absolute Beginner] – [Part 3] – App’s Structure and how customized it">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2014-02-26">
+<meta property="article:tag" content="app">
+<meta property="article:tag" content="beginner">
+<meta property="article:tag" content="structure">
+<meta property="article:tag" content="windows phone">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#101010;color:#fff">
+    <div class="post-title">
+      <h1>[Basic for Absolute Beginner] – [Part 3] – App’s Structure and how customized it</h1>
+      <p><time datetime="2014-02-26">February 26, 2014</time></p>
+    </div>
+    <img src="/share/2014/02/26/basic-for-absolute-beginner-part-3-apps-structure-and-how-customized-it/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#In-the-same-series">In the same series:</a></li><li class="level-2"><a href="#Table-of-contents">Table of contents</a></li><li class="level-2"><a href="#1-How-an-app-works-on-the-device">1. How an app works on the device</a></li><li class="level-2"><a href="#2-The-structure-of-an-app">2. The structure of an app</a></li><li class="level-3"><a href="#2-1-The-parts">2.1 The parts</a></li></ol>
+    </details>
+    <div class="prose">
+<p><img src="/images/2014/02/12789845873_f26035990e_o.png" alt=""> Hi everyone,</p>
+<p>After the long holiday break, today I’m bringing you part 3 of the [Basic for Absolute Beginner] series</p>
+<p>Part 1 covered the basic controls, Grid and StackPanel: <a href="http://cuoilennaocacban2.wordpress.com/2013/11/22/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/">[Windows Phone–Silverlight] Layout with XAML–Basic for Absolute Beginner – Part 1</a></p>
+<p>Part 2 covered designing the UI with XAML: <a href="http://cuoilennaocacban2.wordpress.com/2014/01/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/">[Windows Phone – Silverlight] Layout with XAML – Basic for Absolute Beginner – Part 2</a></p>
+<p>Why did I cover those 2 parts before the App’s Structure? Because the controls are the most basic thing — even if a project’s Structure changes later on, you will figure it out quickly. When you create a new Windows Phone project, Visual Studio already opens the Mainpage.xaml file for you to edit.</p>
+<p>Now, going back upstream, you will learn about the structure of an app in Windows Phone</p>
+<!-- more -->
+<h2 id="In-the-same-series" tabindex="-1">In the same series:</h2>
+<p><a href="https://huntertran.ca/2013/11/21/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner/">[Basic for Absolute Beginner] – [Part 1] – Layout with XAML 1</a></p>
+<p><a href="/2014/01/20/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/">[Basic for Absolute Beginner] – [Part 2] – Layout with XAML 2</a></p>
+<p><a href="https://huntertran.ca/2014/02/26/basic-for-absolute-beginner-part-3-apps-structure-and-how-customized-it/">[Basic for Absolute Beginner] – [Part 3] – App’s Structure and how to customize it</a></p>
+<p><a href="https://huntertran.ca/2014/03/31/basic-for-absolute-beginner-part-4-basic-steps-for-a-new-app/">[Basic for Absolute Beginner] – [Part 4] – Basic Steps for a new app</a></p>
+<p><a href="https://huntertran.ca/2014/04/04/basic-for-absolute-beginner-part-5-analytics-for-your-apps/">[Basic for Absolute Beginner] – [Part 5] – Analytics for your apps</a></p>
+<p><a href="https://huntertran.ca/2014/05/02/basic-for-absolute-beginner-part-6-source-control/">[Basic for Absolute Beginner] - [Part 6] - Source Control</a></p>
+<h2 id="Table-of-contents" tabindex="-1">Table of contents</h2>
+<h2 id="1-How-an-app-works-on-the-device" tabindex="-1"><strong>1. How an app works on the device</strong></h2>
+<p>When you install an app on a device, you get a model like this:</p>
+<p>This applies to Windows Phone 7 and Windows Phone 8. Big changes are promised in Windows Phone 8.1</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3834/12789771723_b7d84196a3_o.png" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>The yellow arrows stand for access rights</p>
+<p>Looking at the picture above, you see your app is only allowed to access its own Isolated Storage (the name Isolated means exactly that)</p>
+<p>On top of that, if it wants to reach the memory card, your app must go through the operating system’s API. Right now Windows Phone only lets you read and write media files (music, pictures, video) on the memory card.</p>
+<h2 id="2-The-structure-of-an-app" tabindex="-1"><strong>2. The structure of an app</strong></h2>
+<p>Open Visual Studio 2013 and you see this:</p>
+<figure class=""><img src="http://farm6.staticflickr.com/5497/12791385094_05d22bf96d_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Click New Project, pick Windows Phone &gt; Windows Phone App</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7351/12790972835_528e1f2515_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>You will get a chance to practice with some of the other Project types later</p>
+<p>Down below there are 2 rather fun options</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3810/12791424864_1cb8e8fe4a_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<ul>
+<li>Create directory for Solution: your Solution goes into a “parent” folder, and the Project goes into a “child” folder</li>
+</ul>
+<p>A bit more about the Project types in Visual Studio: when you create something new, you create a Solution (a .sln file). And all of your Projects live in that Solution. One Solution can hold many Projects.</p>
+<p>So why would you need many Projects in 1 Solution? Because each Project produces a different module of the system. Your main Project might be a music player, and a secondary Project might be a module that silently and automatically updates song info, album art and so on</p>
+<ul>
+<li>Add to source control: Source Control is the term for a kind of tool that helps you manage your code effectively. Microsoft has a Source Control tool called Team Foundation Server. Later posts will cover it</li>
+</ul>
+<p>Hit Ok to create the Project</p>
+<figure class=""><img src="http://farm3.staticflickr.com/2812/12792547075_8aaa4aa9d4_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>That is the UI after creating it (yours may not look exactly the same)</p>
+<h3 id="2-1-The-parts" tabindex="-1"><strong>2.1 The parts</strong></h3>
+<h4 id="2-1-1-The-main-UI" tabindex="-1"><strong>2.1.1 The main UI</strong></h4>
+<figure class=""><img src="http://farm3.staticflickr.com/2842/12792570385_36061d5837_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>This is the designer, which visually renders what you write in the XAML file</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7427/12793026714_6bcf6ec07b_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>XAML, the code that defines your UI. The column on the right is the improved scroll bar introduced in Visual 2012</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3673/12792616615_8cea25525e_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>These 3 buttons change the layout. Press them and you’ll see</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7301/12792644865_d7f85b1efd_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>And this is the Solution Explorer, which holds the file structure of your Project</p>
+<h4 id="2-1-2-Properties" tabindex="-1"><strong>2.1.2 Properties</strong></h4>
+<p>Open Properties and you’ll see 3 files</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7292/12793106684_21d1a2cd0f_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>As a beginner, you only need to care about “WMAppManifest.xml”. Double click it to open it</p>
+<p>The Application UI section defines the app’s name and its Icons</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3783/12792710505_cd2f45bfd7_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>The Capabilities section defines the resources the app uses, like the Camera, the music, picture and video libraries, the various sensors, the Internet, etc.</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3810/12793179894_6ec2e78465_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Tick whatever your app needs. Don’t tick extras</p>
+<p>Requirements are the resources your app “demands” in order to run at all, for example NFC or a Gyroscope</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3681/12792917443_60e514fc62_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Why? Because not all Windows Phone devices are the same. Some have a front camera, some don’t, blah blah blah. If your app absolutely requires those resources, tick these boxes. On the Windows Phone Store, every device whose specs don’t meet your requirements won’t be able to download it.</p>
+<p>And the last one is for packaging and multi-language support. You don’t need to care about it right now</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7379/12792874415_005fd92688_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h4 id="2-1-3-References" tabindex="-1"><strong>2.1.3 References</strong></h4>
+<p>References is the folder holding the libraries your app will use</p>
+<figure class=""><img src="http://farm6.staticflickr.com/5528/12792993413_7876c769c3_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>Most of these libraries can be installed with NuGet</p>
+<p>See this post: <a href="http://cuoilennaocacban2.wordpress.com/2013/11/11/visual-studio-nuget-the-magician/">[Visual Studio] NUGET the Magician</a></p>
+<p>Double clicking a library shows you every class and method in that library (if your machine is weak, don’t click it — it will hang)</p>
+<p>This feature is called the Object Explorer and has been around for a long time</p>
+<figure class=""><img src="http://farm8.staticflickr.com/7422/12793098413_e19c21cbe5_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<h4 id="2-1-4-Assets" tabindex="-1"><strong>2.1.4 Assets</strong></h4>
+<p>The Assets folder holds the image, icon, sound and video files your app will use. You aren’t actually required to put those files in this folder, but do it anyway to stay organized</p>
+<p>Right click a file and hit Property to see that file’s properties. The most important properties are Build Action and Copy to output folder</p>
+<figure class=""><img src="http://farm4.staticflickr.com/3818/12793481294_7d345a6ec2_o.png%22" alt="" loading="lazy"><figcaption></figcaption></figure>
+<p>See this post to understand them properly: <a href="http://cuoilennaocacban2.wordpress.com/2013/09/07/wp-sl-khac-nhau-resource-content/">[Windows Phone – Silverlight] - The difference between “resource” and “content”</a></p>
+<p>To add some file to this folder, simply right click &gt; Add &gt; Existing Item…</p>
+<h4 id="2-1-5-Resource" tabindex="-1"><strong>2.1.5 Resource</strong></h4>
+<p>The Resource folder holds the app’s Resource file.</p>
+<p>The Resource file is usually used to store the app’s settings, properties and so on. Its biggest use, however, is turning your app into a multi-language app. We’ll talk about it later</p>
+<h4 id="2-1-6-App-xaml-and-App-xaml-cs" tabindex="-1"><strong>2.1.6 App.xaml and App.xaml.cs</strong></h4>
+<p>Every XAML file comes with a matching XAML.CS file.</p>
+<p>The XAML file defines the UI, the CS file defines the behavior</p>
+<p>App.xaml and App.xaml.cs define how your app starts up, what happens when it opens, what happens when it closes, and so on.</p>
+<p>You will need them in some cases later on. You can open them up and take a look</p>
+<h4 id="2-1-7-LocalizedString-cs" tabindex="-1"><strong>2.1.7 LocalizedString.cs</strong></h4>
+<p>This file lets the app support multiple languages. The code in this file is generated by Visual Studio; you don’t have to edit it</p>
+<h4 id="2-1-8-MainPage-xaml-and-MainPage-xaml-cs" tabindex="-1"><strong>2.1.8 MainPage.xaml and MainPage.xaml.cs</strong></h4>
+<p>Finally, this is the app’s first UI page. The MainPage.xaml file is opened for you right after you create the app</p>
+<p>So now you understand the parts that make up a Windows Phone app. Apply posts 1 and 2 and get started designing some useful Windows Phone app of your own</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/CSharp/Windows-Phone/">CSharp / Windows Phone</a> <a href="/tags/app/">#app</a> <a href="/tags/beginner/">#beginner</a> <a href="/tags/structure/">#structure</a> <a href="/tags/windows-phone/">#windows phone</a> </p>
+  <nav aria-label="More posts"><a href="/2014/01/20/windows-phone-silverlight-layout-with-xaml-basic-for-absolute-beginner-part-2/">Older<b lang="en">[Basic for Absolute Beginner] - [Part 2] - Layout with XAML</b></a><a href="/2014/03/31/basic-for-absolute-beginner-part-4-basic-steps-for-a-new-app/">Newer<b lang="en">[Basic for Absolute Beginner] – [Part 4] – Basic Steps for a new app</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2014/02/26/basic-for-absolute-beginner-part-3-apps-structure-and-how-customized-it/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>

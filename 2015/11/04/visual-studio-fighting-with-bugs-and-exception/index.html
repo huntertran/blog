@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" class="post">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Visual Studio] Fighting with Bugs and Exceptions | Hunter Tran&#39;s Blog</title>
+<meta name="description" content="Programming in Visual Studio, sooner or later everyone runs into bugs and Exceptions.">
+<link rel="canonical" href="https://huntertran.ca/2015/11/04/visual-studio-fighting-with-bugs-and-exception/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunter Tran&#39;s Blog">
+<meta property="og:title" content="[Visual Studio] Fighting with Bugs and Exceptions">
+<meta property="og:description" content="Programming in Visual Studio, sooner or later everyone runs into bugs and Exceptions.">
+<meta property="og:url" content="https://huntertran.ca/2015/11/04/visual-studio-fighting-with-bugs-and-exception/">
+<meta property="og:image" content="https://huntertran.ca/share/2015/11/04/visual-studio-fighting-with-bugs-and-exception/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Visual Studio] Fighting with Bugs and Exceptions">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2015-11-04">
+<meta property="article:tag" content="advanced">
+<meta property="article:tag" content="bugs">
+<meta property="article:tag" content="exception">
+<meta property="article:tag" content="Visual Studio">
+<meta name="msvalidate.01" content="1CB8DB019C58E7852A318AAB16B1ABE5">
+<meta name="yandex-verification" content="92d8d8e521a054f7">
+<link rel="alternate" type="application/atom+xml" title="Hunter Tran&#39;s Blog" href="/atom.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/theme/favicon-32x32.png">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/400.css">
+<link rel="stylesheet" href="/fonts/be-vietnam-pro/600.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/400.css">
+<link rel="stylesheet" href="/fonts/jetbrains-mono/700.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/post.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1B7RFCX8ET"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-1B7RFCX8ET");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/images/theme/avatar.png" alt="" width="36" height="36">Hunter Tran&#39;s Blog</a>
+  <nav aria-label="Site">
+    <a href="/">Posts</a>
+    <a href="/archives/">Search</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+
+<article>
+  <header class="post-head" style="background:#c4cad1;color:#14181c">
+    <div class="post-title">
+      <h1>[Visual Studio] Fighting with Bugs and Exceptions</h1>
+      <p><time datetime="2015-11-04">November 4, 2015</time></p>
+    </div>
+    <img src="/share/2015/11/04/visual-studio-fighting-with-bugs-and-exception/cover.svg" alt="" width="1200" height="630" fetchpriority="high">
+  </header>
+  <div class="post-body">
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol><li class="level-2"><a href="#1-Advanced-Debugging">1. Advanced Debugging</a></li><li class="level-3"><a href="#1-1-Output-Log-with-Breakpoint">1.1. Output Log with Breakpoint</a></li><li class="level-3"><a href="#1-2-Condition-Breakpoint">1.2. Condition Breakpoint</a></li><li class="level-2"><a href="#2-The-new-Exception-Settings">2. The new Exception Settings</a></li></ol>
+    </details>
+    <div class="prose">
+<p>Programming in Visual Studio, sooner or later everyone runs into bugs and Exceptions. For some exceptions Visual Studio highlights the code that caused the exception in yellow, but for other exceptions Visual Studio jumps somewhere else entirely. Why? Why won’t it tell me where the broken code is.</p>
+<p>Visual Studio 2015 has a valuable improvement that lets developers know exactly where the exception happened, plus several other extremely valuable improvements when debugging code</p>
+<!-- more -->
+<h2 id="1-Advanced-Debugging" tabindex="-1">1. Advanced Debugging</h2>
+<p>Everybody knows that to debug some code you usually set a break point. When the code runs there, it stops right at that Breakpoint. The end. Roll credits. However, if you read this blog post: <a href="https://cuoilennaocacban2.wordpress.com/2015/10/22/visual-studio-performance-performance-performance-with-the-help-of-visual-studio-perftips/">[Visual Studio] Performance, performance, performance (with the help of Visual Studio “PerfTips”)</a>, you’ll see another use of the Breakpoint: measuring how long a piece of code takes to run. Breakpoints have a few other uses too</p>
+<h3 id="1-1-Output-Log-with-Breakpoint" tabindex="-1">1.1. Output Log with Breakpoint</h3>
+<figure class="landscape"><img src="/images/flickr/5628/22152610574_b5e8c867c4_o.png" alt="" width="915" height="382" loading="lazy"><figcaption></figcaption></figure>
+<p>In the loop above you’ll see a “Debug.WriteLine” line used to print some information to the Output window. This information tells you the code reached this line, and prints the values you wanted.</p>
+<figure class="landscape"><img src="/images/flickr/618/22152668514_87a33835e7_o.png" alt="" width="510" height="208" loading="lazy"><figcaption></figcaption></figure>
+<p>From now on you don’t have to do it by hand like that anymore.</p>
+<p>Move the mouse near the Breakpoint and a tiny menu shows up; click the gear icon</p>
+<figure class="landscape"><img src="/images/flickr/706/22775443405_64dfbcf543_o.png" alt="" width="474" height="158" loading="lazy"><figcaption></figcaption></figure>
+<p>A window shows up, wedged into the middle of the code where your breakpoint is. Tick the Action box. You’ll see the “Log a message to output Windows” feature</p>
+<figure class="landscape"><img src="/images/flickr/5649/22761956172_d042077119_o.png" alt="" width="1569" height="438" loading="lazy"><figcaption></figcaption></figure>
+<p>Type into that box whatever you want printed to the output window. Variables go in curly braces. That’s it</p>
+<figure class="landscape"><img src="/images/flickr/5813/22154779113_ab9acf18e1_o.png" alt="" width="585" height="279" loading="lazy"><figcaption></figcaption></figure>
+<p>When you run the app again, the output window shows</p>
+<figure class="landscape"><img src="/images/flickr/5803/22762522502_765d5041fe_o.png" alt="" width="299" height="267" loading="lazy"><figcaption></figcaption></figure>
+<p>The number appears in quotes because it is a string, not an int. So when displaying it, Visual Studio puts it in quotes</p>
+<p>Now let’s compare a bit</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Breakpoint “Action”</strong></th>
+<th><strong>Debug.WriteLine()</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pros</strong></td>
+<td>Fast and simple<br><br>Doesn’t change the code<br>Can be edited while the app is running<br>Can be combined with the Breakpoint’s Condition<br>Can be managed centrally in the Debug window</td>
+<td>Flexible to use<br><br>Visual and easy to understand<br>Can print many lines</td>
+</tr>
+<tr>
+<td><strong>Cons</strong></td>
+<td>Can only print 1 line (I haven’t found a way to break lines)</td>
+<td>You have to change the code<br><br>Can’t be edited while the app is running<br>Use Debug.WriteLineIf() to add a condition<br>To find them you have to use Ctrl + F and search for the phrase as usual<br>Costs performance (negligible, and no impact in Release)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-2-Condition-Breakpoint" tabindex="-1">1.2. Condition Breakpoint</h3>
+<p>Now also tick the Condition box, and the window expands to reveal more options for you</p>
+<figure class="landscape"><img src="/images/flickr/757/22588283440_b481c716fc_o.png" alt="" width="423" height="338" loading="lazy"><figcaption></figcaption></figure>
+<p>You have many options to decide whether Visual Studio stops at this Breakpoint. Among them are</p>
+<ul>
+<li>
+<p>Conditional Expression: stops at the breakpoint when the condition is true</p>
+</li>
+<li>
+<p>Hit Count: every time the code runs past this breakpoint, Visual Studio counts a hit. When it reaches the hit count you set, it stops.</p>
+</li>
+<li>
+<p>Filter: stops at the Breakpoint when some special conditions are met (for example MachineName, ProcessId, and so on)</p>
+</li>
+</ul>
+<p>For Windows Apps you’ll use the first two the most</p>
+<p>Say I want to stop on the 9th run and print the variable on that run — the setup is:</p>
+<figure class="landscape"><img src="/images/flickr/5675/22787742791_38aeba8663_o.png" alt="" width="868" height="423" loading="lazy"><figcaption></figcaption></figure>
+<h2 id="2-The-new-Exception-Settings" tabindex="-1">2. The new Exception Settings</h2>
+<p>Have you ever hit an error on some completely unfamiliar line like this?</p>
+<figure class="landscape"><img src="/images/flickr/778/22155676943_b38eeef94c_o.png" alt="" width="1346" height="437" loading="lazy"><figcaption></figcaption></figure>
+<p>DISABLE_XAML_BREAK_ON_UNHANDLED_EXCEPTION</p>
+<p>Global::System.Diagnostics.Debugger.Break();</p>
+<p>What is this</p>
+<p>Or an error like this</p>
+<figure class="landscape"><img src="/images/flickr/5810/22776832185_80b555ab2f_o.png" alt="" width="1326" height="603" loading="lazy"><figcaption></figcaption></figure>
+<p>“An exception of type “Blah blah blah” occurred in Yourappname.exe but was not handled in user code”, and along with it Visual Studio stops on some unfamiliar line, and you know for sure the error happened somewhere else, not on this line.</p>
+<p>That is why we use Exception Settings to jump to the exact code that raised the error</p>
+<p>Go to Debug &gt; Windows &gt; Exception Settings…</p>
+<figure class="landscape"><img src="/images/flickr/750/22788116721_a7e75bc800_o.png" alt="" width="853" height="293" loading="lazy"><figcaption></figcaption></figure>
+<p>Copy the Exception’s name — in the case above, “System.Exception” — and paste it into the search box. Tick the result that shows up</p>
+<figure class="landscape"><img src="/images/flickr/592/22588970370_394a956f21_o.png" alt="" width="1058" height="297" loading="lazy"><figcaption></figcaption></figure>
+<p>Run the app again. And now Visual Studio jumps to the exact broken line</p>
+<figure class="landscape"><img src="/images/flickr/5829/22763429822_fe3f21d523_o.png" alt="" width="901" height="501" loading="lazy"><figcaption></figcaption></figure>
+<p>Great, isn’t it</p>
+<p>Stay tuned for the next blog posts about Visual Studio’s extremely cute features.</p>
+
+    </div>
+  </div>
+</article>
+<script type="module" src="/js/sections.js"></script>
+<script type="module" src="/js/copy-code.js"></script>
+
+</main>
+<aside class="post-end">
+  <p><a href="/categories/uncategorized/">uncategorized</a> <a href="/tags/advanced/">#advanced</a> <a href="/tags/bugs/">#bugs</a> <a href="/tags/exception/">#exception</a> <a href="/tags/Visual-Studio/">#Visual Studio</a> </p>
+  <nav aria-label="More posts"><a href="/2015/10/26/uwp-create-image-assets-for-your-apps/">Older<b lang="en">[UWP] Create image assets for your apps</b></a><a href="/2015/11/13/3b32afebb58ae7f1f05a25abbe5a3552/">Newer<b lang="vi">Nguyễn Ngọc Tiến - 2015-11-13 15:03:02</b></a>
+  </nav>
+</aside>
+
+<section class="comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <script src="https://utteranc.es/client.js" repo="huntertran/huntertran-blog-comments" issue-term="pathname" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+  <button id="load-disqus" type="button" data-path="2015/11/04/visual-studio-fighting-with-bugs-and-exception/">Show older comments from Disqus</button>
+  <script type="module" src="/js/disqus.js"></script>
+</section>
+<footer class="site-footer">
+  <p>© 2011–2027 Hunter Tran. Posts are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  <p><a href="https://github.com/huntertran">GitHub</a> <a href="https://twitter.com/huntertrantuan">Twitter</a> <a href="https://stackoverflow.com/users/4506315/tuan-tran">Stack Overflow</a> <a href="/atom.xml">RSS</a></p>
+</footer>
+</body>
+</html>
